@@ -1,319 +1,1007 @@
 <!DOCTYPE html>
-<html lang="en" dir="ltr">
+<html lang="ar" dir="rtl">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-  <title>The Arena - Saudi Team</title>
+  <title>اكتشاف الترتيب السري - Secret Arrangement</title>
   
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
   
   <style>
     :root {
       --bg-color: #050505;
-      --panel-bg: #0a0a0a;
+      --panel-bg: rgba(14, 14, 14, 0.94);
+      --card-bg: #141414;
       --gold: #c5a059;
-      --gold-muted: rgba(197, 160, 89, 0.4);
+      --gold-light: #e3c483;
+      --gold-muted: rgba(197, 160, 89, 0.35);
       --text-main: #ffffff;
-      --text-muted: #888888;
-      --border-color: #222222;
-      --input-bg: #0d0d0d;
-      --glow-gold: rgba(197, 160, 89, 0.4);
-      --team-a: #2d5a3f; /* لون الفريق الأول أخضر */
-      --team-b: #8a2be2; /* لون الفريق الثاني وردي/بنفسجي */
+      --text-muted: #999999;
+      --border-color: #262626;
+      --input-bg: #0c0c0c;
+      --success: #2ecc71;
+      --danger: #ff4d6d;
+      --glow-gold: rgba(197, 160, 89, 0.35);
     }
 
-    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
-    html, body { width: 100%; max-width: 100%; overflow-x: hidden; }
+    *, *::before, *::after {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      width: 100%;
+      max-width: 100%;
+      overflow-x: hidden;
+    }
 
     body {
       min-height: 100vh;
-      background-image: linear-gradient(to bottom, rgba(0,0,0,0.3) 0%, rgba(0,0,0,0.6) 100%), url('bg.jpg'); 
-      background-size: cover; background-position: center center; background-color: var(--bg-color);
-      background-attachment: fixed; font-family: 'Inter', sans-serif; color: var(--text-main); 
-      display: flex; flex-direction: column; padding: 20px;
+      background: radial-gradient(circle at top, #18140c 0%, #050505 70%);
+      background-color: var(--bg-color);
+      font-family: 'Cairo', sans-serif;
+      color: var(--text-main);
+      display: flex;
+      flex-direction: column;
+      padding: 16px;
     }
 
-    .top-left-actions { position: fixed; top: 30px; left: 30px; display: none; flex-direction: column; gap: 15px; z-index: 50; }
-    .icon-btn { background: var(--panel-bg); backdrop-filter: blur(10px); border: 1px solid var(--border-color); width: 50px; height: 50px; border-radius: 14px; color: var(--text-muted); cursor: pointer; font-size: 20px; transition: all 0.3s ease; display: flex; justify-content: center; align-items: center; }
-    .icon-btn:hover { color: var(--gold); border-color: var(--gold); box-shadow: 0 0 15px var(--glow-gold); }
+    /* Header & User Bar */
+    .top-bar {
+      width: 100%;
+      max-width: 680px;
+      margin: 0 auto 16px auto;
+      display: none;
+      justify-content: space-between;
+      align-items: center;
+      background: var(--panel-bg);
+      border: 1px solid var(--border-color);
+      border-radius: 16px;
+      padding: 10px 18px;
+      box-shadow: 0 8px 25px rgba(0,0,0,0.6);
+    }
+    body.is-logged-in .top-bar { display: flex; }
 
-    .sidebar { width: 300px; margin-left: 50px; display: none; flex-direction: column; z-index: 10; }
-    .logo-container { margin-bottom: 50px; }
-    .logo-container i { font-size: 35px; color: var(--gold); }
-    .welcome-text { margin-bottom: 40px; }
-    .welcome-text p { color: var(--gold); font-size: 12px; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 10px; font-weight: 600; }
-    .player-header-desktop { display: flex; align-items: center; gap: 15px; margin-top: 10px; }
-    .player-header-desktop img { width: 48px; height: 48px; border-radius: 50%; border: 2px solid var(--gold); object-fit: cover; box-shadow: 0 0 10px var(--glow-gold); }
-    .player-header-desktop h1 { font-family: 'Playfair Display', serif; font-size: 32px; font-weight: 700; line-height: 1.2; color: var(--gold); }
-    .dashboard-menu { display: flex; flex-direction: column; gap: 15px; margin-top: 20px; }
-    .dash-item { display: flex; justify-content: space-between; align-items: center; padding: 15px 20px; color: var(--text-muted); cursor: pointer; font-size: 15px; border-radius: 12px; transition: all 0.3s ease; border: 1px solid transparent; background: transparent; }
-    .dash-item:hover { color: var(--text-main); background: rgba(255,255,255,0.02); }
-    .dash-item.active { border: 1px solid var(--border-color); background: rgba(197, 160, 89, 0.05); color: var(--gold); }
-
-    .forms-wrapper { width: 100%; max-width: 440px; margin: auto; position: relative; z-index: 10; }
-
-    @media (min-width: 901px) {
-      body { flex-direction: row; justify-content: center; }
-      body.is-player { justify-content: space-between; align-items: center; }
-      body.is-player .forms-wrapper { margin-right: 10%; margin-left: auto; }
+    .user-badge {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .user-badge img {
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      border: 2px solid var(--gold);
+      object-fit: cover;
+    }
+    .user-badge span {
+      font-weight: 700;
+      color: var(--gold);
+      font-size: 16px;
     }
 
-    .glass-panel { display: none; width: 100%; position: relative; background: var(--panel-bg); border: 1px solid var(--border-color); border-radius: 20px; padding: 40px 30px; box-shadow: 0 15px 40px rgba(0,0,0,0.8); }
-    .glass-panel::before { content: ''; position: absolute; top: 0; left: 50%; transform: translateX(-50%); width: 60%; height: 1px; background: linear-gradient(90deg, transparent, var(--gold), transparent); }
-    .glass-panel.show { display: block; animation: fadeInPanel 0.4s ease forwards; }
-
-    @keyframes fadeInPanel { from { opacity: 0; transform: translateY(15px); } to { opacity: 1; transform: translateY(0); } }
-
-    .panel-header { text-align: center; margin-bottom: 30px; width: 100%; }
-    .panel-header h2 { font-family: 'Playfair Display', serif; font-size: 32px; color: var(--gold); font-weight: 500; margin-bottom: 8px; letter-spacing: 0.5px; }
-    .panel-header p { color: var(--text-muted); font-size: 14px; }
-
-    .input-group { margin-bottom: 20px; text-align: left; width: 100%; }
-    .input-group label { display: block; font-size: 13px; color: #ccc; margin-bottom: 8px; font-weight: 400; }
-    .input-box { display: flex; align-items: center; background: var(--input-bg); border: 1px solid var(--border-color); border-radius: 12px; padding: 0 15px; height: 52px; width: 100%; transition: all 0.3s; }
-    .input-box:focus-within { border-color: var(--gold-muted); box-shadow: 0 0 10px rgba(197, 160, 89, 0.05); }
-    .input-box i { color: var(--text-muted); font-size: 16px; margin-right: 12px; width: 20px; text-align: center; flex-shrink: 0; }
-    .input-box input { flex: 1; background: transparent; border: none; color: var(--text-main); font-family: 'Inter', sans-serif; font-size: 14px; outline: none; width: 100%; }
-    .eye-icon { cursor: pointer; color: var(--gold) !important; opacity: 0.7; }
-    .split-row { display: flex; gap: 15px; width: 100%; }
-    .split-row .input-group { flex: 1; margin-bottom: 0; }
-
-    .avatars-section { margin-bottom: 25px; text-align: left; width: 100%; }
-    .avatars-section h3 { font-size: 14px; color: #ccc; margin-bottom: 15px; font-weight: 400; }
-    .avatars-row { display: flex; justify-content: space-between; gap: 10px; overflow-x: auto; padding: 10px 0; scrollbar-width: none; width: 100%; }
-    .avatar-box { position: relative; width: 55px; height: 55px; border-radius: 50%; border: 1px solid var(--border-color); cursor: pointer; transition: all 0.3s ease; flex-shrink: 0; }
-    .avatar-box img { width: 100%; height: 100%; border-radius: 50%; object-fit: cover; filter: brightness(0.3) grayscale(100%); transition: all 0.3s; }
-    .avatar-box.selected { border: 2px solid var(--gold); box-shadow: 0 0 15px var(--glow-gold); transform: scale(1.1); z-index: 5; }
-    .avatar-box.selected img { filter: brightness(1.1) grayscale(0%); }
-    .avatar-check { position: absolute; bottom: -2px; right: -2px; background: var(--gold); color: #000; width: 20px; height: 20px; border-radius: 50%; display: none; align-items: center; justify-content: center; font-size: 10px; border: 2px solid var(--panel-bg); }
-    .avatar-box.selected .avatar-check { display: flex; }
-
-    .submit-btn { width: 100%; height: 52px; background: linear-gradient(180deg, rgba(30,30,30,1) 0%, rgba(10,10,10,1) 100%); border: 1px solid var(--gold-muted); border-radius: 12px; color: var(--gold); font-size: 18px; font-family: 'Playfair Display', serif; font-weight: 500; cursor: pointer; margin-top: 20px; transition: all 0.3s; }
-    .submit-btn:hover { background: rgba(197, 160, 89, 0.1); border-color: var(--gold); }
-    .btn-outline { width: 100%; height: 52px; background: transparent; border: 1px solid var(--border-color); border-radius: 12px; color: var(--text-main); font-size: 16px; cursor: pointer; margin-top: 15px; transition: all 0.3s; }
-    .btn-outline:hover { border-color: var(--gold); color: var(--gold); }
-    .bottom-text { text-align: center; margin-top: 25px; font-size: 13px; color: var(--text-muted); width: 100%; }
-    .bottom-text span { color: var(--gold); cursor: pointer; font-weight: 500; }
-
-    .mobile-top-bar, .mobile-nav { display: none; }
-
-    /* ========================================= */
-    /* واجهات اللعبة (Lobby & Scoreboard) */
-    /* ========================================= */
-    .pin-display { font-size: 40px; font-weight: 700; color: var(--gold); letter-spacing: 5px; text-align: center; margin: 20px 0; background: rgba(197, 160, 89, 0.1); padding: 15px; border-radius: 15px; border: 1px dashed var(--gold-muted); }
-    .player-list-item { display: flex; align-items: center; gap: 15px; padding: 12px; background: var(--input-bg); border: 1px solid var(--border-color); border-radius: 12px; margin-bottom: 10px; }
-    .player-list-item img { width: 40px; height: 40px; border-radius: 50%; border: 1px solid var(--gold-muted); object-fit: cover; }
-    .player-list-item span { font-size: 15px; font-weight: 500; color: #fff; }
-    .host-crown { color: var(--gold); margin-left: auto; }
-
-    .scoreboard-wrapper {
-      display: flex; justify-content: space-between; align-items: center;
-      background: rgba(10,10,10,0.9); border: 1px solid var(--border-color);
-      border-radius: 20px; padding: 15px 25px; margin-bottom: 25px;
-      box-shadow: 0 10px 30px rgba(0,0,0,0.8);
+    .nav-actions {
+      display: flex;
+      gap: 8px;
     }
-    .team-score { text-align: center; }
-    .team-score.team-a h3 { color: var(--team-a); }
-    .team-score.team-b h3 { color: var(--team-b); }
-    .team-score h3 { font-size: 14px; text-transform: uppercase; margin-bottom: 5px; letter-spacing: 1px; }
-    .team-score .points { font-size: 36px; font-weight: 700; font-family: 'Playfair Display', serif; }
-    .round-timer { text-align: center; }
-    .round-timer .time { font-size: 28px; font-weight: bold; color: var(--gold); }
-    .round-timer span { display: block; font-size: 11px; color: var(--text-muted); text-transform: uppercase; }
-
-    /* ========================================= */
-    /* تصميم الجوال */
-    /* ========================================= */
-    @media (max-width: 900px) {
-      body { padding: 15px; }
-      body.is-player { padding-bottom: 90px; }
-      .top-left-actions { top: 15px; left: 15px; flex-direction: row; }
-      .sidebar { display: none !important; } 
-      
-      body.is-player .mobile-top-bar { display: flex; flex-direction: column; justify-content: center; align-items: center; gap: 15px; width: 100%; margin: 20px auto 30px auto; }
-      body.is-player .mobile-top-bar img { width: 80px; height: 80px; border-radius: 50%; border: 2px solid var(--gold); object-fit: cover; box-shadow: 0 0 15px var(--glow-gold); }
-      .mobile-name-wrapper { position: relative; display: flex; justify-content: center; }
-      .mobile-name-wrapper h1 { font-family: 'Playfair Display', serif; font-size: 32px; font-weight: 700; color: var(--text-main); margin: 0; }
-      .tilted-crown { position: absolute; top: -20px; left: -20px; color: var(--gold); font-size: 24px; transform: rotate(-25deg); filter: drop-shadow(0 0 8px rgba(197, 160, 89, 0.6)); }
-
-      .forms-wrapper, body.is-player .forms-wrapper { width: 100%; max-width: 420px; margin: 0 auto auto auto; }
-      .glass-panel { width: 100%; position: relative; padding: 30px 20px; border-radius: 20px; background: linear-gradient(145deg, rgba(15,15,15,0.9), rgba(5,5,5,0.95)); }
-      .glass-panel::before { display: none; } 
-      .split-row { flex-direction: column; gap: 15px; }
-
-      body.is-player .mobile-nav { display: flex; position: fixed; bottom: 15px; left: 5%; width: 90%; background: rgba(10, 10, 10, 0.9); backdrop-filter: blur(15px); -webkit-backdrop-filter: blur(15px); border: 1px solid rgba(197, 160, 89, 0.3); border-radius: 25px; z-index: 100; justify-content: space-around; padding: 12px 0; box-shadow: 0 10px 25px rgba(0,0,0,0.8); }
-      .mobile-nav-item { color: var(--text-muted); font-size: 11px; display: flex; flex-direction: column; align-items: center; gap: 5px; cursor: pointer; transition: 0.3s; width: 33%; }
-      .mobile-nav-item i { font-size: 18px; }
-      .mobile-nav-item.active { color: var(--gold); text-shadow: 0 0 10px rgba(197, 160, 89, 0.5); transform: translateY(-2px); }
-
-      /* تصغير السكوربورد للجوال */
-      .scoreboard-wrapper { padding: 15px; margin-bottom: 20px; }
-      .team-score .points { font-size: 28px; }
-      .round-timer .time { font-size: 22px; }
+    .icon-btn {
+      background: var(--input-bg);
+      border: 1px solid var(--border-color);
+      color: var(--text-muted);
+      width: 40px;
+      height: 40px;
+      border-radius: 12px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: 0.25s;
     }
+    .icon-btn:hover, .icon-btn.active {
+      border-color: var(--gold);
+      color: var(--gold);
+    }
+
+    /* Main Container */
+    .app-container {
+      width: 100%;
+      max-width: 680px;
+      margin: auto;
+      position: relative;
+    }
+
+    .panel {
+      display: none;
+      width: 100%;
+      background: var(--panel-bg);
+      border: 1px solid var(--border-color);
+      border-radius: 22px;
+      padding: 28px 22px;
+      box-shadow: 0 20px 50px rgba(0,0,0,0.85);
+      position: relative;
+      overflow: hidden;
+    }
+    .panel::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 55%;
+      height: 2px;
+      background: linear-gradient(90deg, transparent, var(--gold), transparent);
+    }
+    .panel.show {
+      display: block;
+      animation: slideUp 0.35s ease forwards;
+    }
+
+    @keyframes slideUp {
+      from { opacity: 0; transform: translateY(14px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .panel-title {
+      text-align: center;
+      margin-bottom: 22px;
+    }
+    .panel-title h1, .panel-title h2 {
+      color: var(--gold);
+      font-size: 26px;
+      font-weight: 800;
+      margin-bottom: 6px;
+    }
+    .panel-title p {
+      color: var(--text-muted);
+      font-size: 14px;
+    }
+
+    /* Forms & Inputs */
+    .form-group {
+      margin-bottom: 16px;
+      text-align: right;
+    }
+    .form-group label {
+      display: block;
+      font-size: 13px;
+      color: #cccccc;
+      margin-bottom: 6px;
+      font-weight: 600;
+    }
+    .input-box {
+      display: flex;
+      align-items: center;
+      background: var(--input-bg);
+      border: 1px solid var(--border-color);
+      border-radius: 12px;
+      padding: 0 14px;
+      height: 48px;
+      transition: 0.25s;
+    }
+    .input-box:focus-within {
+      border-color: var(--gold);
+      box-shadow: 0 0 12px rgba(197, 160, 89, 0.12);
+    }
+    .input-box i {
+      color: var(--text-muted);
+      margin-left: 10px;
+      width: 18px;
+      text-align: center;
+    }
+    .input-box input, .input-box select {
+      flex: 1;
+      background: transparent;
+      border: none;
+      color: var(--text-main);
+      font-family: 'Cairo', sans-serif;
+      font-size: 14px;
+      outline: none;
+      width: 100%;
+    }
+    .input-box select option {
+      background: #111;
+      color: #fff;
+    }
+
+    /* Buttons */
+    .btn-gold {
+      width: 100%;
+      height: 50px;
+      background: linear-gradient(135deg, #d4af37 0%, #9e7b32 100%);
+      border: none;
+      border-radius: 12px;
+      color: #050505;
+      font-family: 'Cairo', sans-serif;
+      font-size: 16px;
+      font-weight: 800;
+      cursor: pointer;
+      transition: 0.25s;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      margin-top: 10px;
+    }
+    .btn-gold:hover {
+      filter: brightness(1.08);
+      transform: translateY(-1px);
+      box-shadow: 0 6px 20px var(--glow-gold);
+    }
+    .btn-gold:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+      transform: none;
+      box-shadow: none;
+    }
+
+    .btn-outline {
+      width: 100%;
+      height: 48px;
+      background: var(--input-bg);
+      border: 1px solid var(--border-color);
+      border-radius: 12px;
+      color: var(--text-main);
+      font-family: 'Cairo', sans-serif;
+      font-size: 15px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: 0.25s;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      margin-top: 10px;
+    }
+    .btn-outline:hover {
+      border-color: var(--gold);
+      color: var(--gold);
+    }
+
+    .btn-danger {
+      border-color: rgba(255, 77, 109, 0.35);
+      color: var(--danger);
+    }
+    .btn-danger:hover {
+      background: rgba(255, 77, 109, 0.1);
+      border-color: var(--danger);
+    }
+
+    /* Avatars */
+    .avatars-row {
+      display: flex;
+      justify-content: center;
+      gap: 12px;
+      margin-bottom: 18px;
+      flex-wrap: wrap;
+    }
+    .avatar-opt {
+      width: 54px;
+      height: 54px;
+      border-radius: 50%;
+      border: 2px solid var(--border-color);
+      cursor: pointer;
+      overflow: hidden;
+      transition: 0.25s;
+    }
+    .avatar-opt img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      filter: grayscale(80%) brightness(0.6);
+    }
+    .avatar-opt.selected {
+      border-color: var(--gold);
+      transform: scale(1.12);
+      box-shadow: 0 0 15px var(--glow-gold);
+    }
+    .avatar-opt.selected img {
+      filter: grayscale(0%) brightness(1.05);
+    }
+
+    /* Mode Cards */
+    .mode-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+    @media (max-width: 520px) {
+      .mode-grid { grid-template-columns: 1fr; }
+    }
+    .mode-card {
+      background: var(--card-bg);
+      border: 1px solid var(--border-color);
+      border-radius: 16px;
+      padding: 20px 15px;
+      text-align: center;
+      cursor: pointer;
+      transition: 0.25s;
+    }
+    .mode-card:hover {
+      border-color: var(--gold);
+      background: rgba(197, 160, 89, 0.06);
+      transform: translateY(-2px);
+    }
+    .mode-card i {
+      font-size: 32px;
+      color: var(--gold);
+      margin-bottom: 10px;
+    }
+    .mode-card h3 {
+      font-size: 16px;
+      margin-bottom: 4px;
+    }
+    .mode-card p {
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    /* Setup Players List */
+    .players-setup-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+    .player-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--input-bg);
+      border: 1px solid var(--border-color);
+      border-radius: 12px;
+      padding: 6px 10px;
+    }
+    .player-row .order-num {
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      background: rgba(197, 160, 89, 0.15);
+      color: var(--gold);
+      font-size: 12px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .player-row input {
+      flex: 1;
+      background: transparent;
+      border: none;
+      color: #fff;
+      font-family: 'Cairo', sans-serif;
+      font-size: 14px;
+      outline: none;
+    }
+    .mini-btn {
+      background: #1c1c1c;
+      border: 1px solid #2e2e2e;
+      color: #ccc;
+      width: 30px;
+      height: 30px;
+      border-radius: 8px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 12px;
+    }
+    .mini-btn:hover { border-color: var(--gold); color: var(--gold); }
+    .mini-btn.organizer-active {
+      background: var(--gold);
+      color: #000;
+      border-color: var(--gold);
+      font-weight: 700;
+    }
+
+    /* Category Pills */
+    .cat-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+    .cat-pill {
+      background: var(--input-bg);
+      border: 1px solid var(--border-color);
+      border-radius: 12px;
+      padding: 10px;
+      text-align: center;
+      cursor: pointer;
+      font-size: 13px;
+      font-weight: 600;
+      transition: 0.2s;
+    }
+    .cat-pill.active {
+      border-color: var(--gold);
+      background: rgba(197, 160, 89, 0.12);
+      color: var(--gold);
+    }
+
+    /* ========================================= */
+    /* BOARD & SLOTS (Interactive Arrangement)   */
+    /* ========================================= */
+    .game-status-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: var(--input-bg);
+      border: 1px solid var(--border-color);
+      border-radius: 14px;
+      padding: 12px 16px;
+      margin-bottom: 18px;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    .turn-indicator {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .turn-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: var(--success);
+      box-shadow: 0 0 10px var(--success);
+      animation: pulse 1.5s infinite;
+    }
+    @keyframes pulse {
+      0%, 100% { transform: scale(1); opacity: 1; }
+      50% { transform: scale(1.3); opacity: 0.6; }
+    }
+    .stats-pill {
+      background: rgba(197, 160, 89, 0.12);
+      border: 1px solid var(--gold-muted);
+      color: var(--gold);
+      padding: 4px 12px;
+      border-radius: 20px;
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    .section-label {
+      font-size: 13px;
+      color: var(--text-muted);
+      margin-bottom: 8px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    /* Slots Row */
+    .slots-container {
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      gap: 8px;
+      margin-bottom: 20px;
+    }
+    .slots-container.cols-4 { grid-template-columns: repeat(4, 1fr); }
+    .slots-container.cols-5 { grid-template-columns: repeat(5, 1fr); }
+    .slots-container.cols-6 { grid-template-columns: repeat(6, 1fr); }
+
+    @media (max-width: 500px) {
+      .slots-container.cols-6 { grid-template-columns: repeat(3, 1fr); }
+      .slots-container.cols-5 { grid-template-columns: repeat(3, 1fr); }
+    }
+
+    .slot-box {
+      aspect-ratio: 1 / 1.1;
+      background: var(--input-bg);
+      border: 2px dashed #333;
+      border-radius: 14px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      cursor: pointer;
+      transition: 0.2s;
+      padding: 6px;
+      user-select: none;
+    }
+    .slot-box.drag-over {
+      border-color: var(--gold);
+      background: rgba(197, 160, 89, 0.12);
+      transform: scale(1.04);
+    }
+    .slot-box.filled {
+      border-style: solid;
+      border-color: var(--gold-muted);
+      background: #171510;
+    }
+    .slot-box.selected-slot {
+      border-color: #fff;
+      box-shadow: 0 0 14px rgba(255,255,255,0.3);
+    }
+    .slot-index {
+      position: absolute;
+      top: 5px;
+      right: 7px;
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--text-muted);
+    }
+    .slot-remove {
+      position: absolute;
+      top: 4px;
+      left: 5px;
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      background: rgba(255, 77, 109, 0.2);
+      color: var(--danger);
+      font-size: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border: none;
+      cursor: pointer;
+    }
+    .slot-remove:hover {
+      background: var(--danger);
+      color: #fff;
+    }
+
+    /* Available Items Pool */
+    .pool-container {
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      gap: 8px;
+      background: #090909;
+      border: 1px solid var(--border-color);
+      border-radius: 16px;
+      padding: 12px;
+      margin-bottom: 18px;
+    }
+    .pool-container.cols-4 { grid-template-columns: repeat(4, 1fr); }
+    .pool-container.cols-5 { grid-template-columns: repeat(5, 1fr); }
+    .pool-container.cols-6 { grid-template-columns: repeat(6, 1fr); }
+
+    @media (max-width: 500px) {
+      .pool-container.cols-6 { grid-template-columns: repeat(3, 1fr); }
+      .pool-container.cols-5 { grid-template-columns: repeat(3, 1fr); }
+    }
+
+    .item-chip {
+      aspect-ratio: 1 / 1.05;
+      background: var(--card-bg);
+      border: 1px solid #2c2c2c;
+      border-radius: 12px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      cursor: grab;
+      transition: 0.2s;
+      padding: 6px;
+      user-select: none;
+    }
+    .item-chip:hover:not(.used) {
+      border-color: var(--gold);
+      transform: translateY(-2px);
+    }
+    .item-chip.selected-chip {
+      border: 2px solid var(--gold);
+      background: rgba(197, 160, 89, 0.16);
+      box-shadow: 0 0 15px var(--glow-gold);
+      transform: scale(1.05);
+    }
+    .item-chip.used {
+      opacity: 0.22;
+      cursor: not-allowed;
+      filter: grayscale(100%);
+    }
+
+    .item-emoji {
+      font-size: 26px;
+      line-height: 1.2;
+      margin-bottom: 4px;
+    }
+    .item-name {
+      font-size: 11px;
+      font-weight: 600;
+      color: #ddd;
+      text-align: center;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      max-width: 100%;
+    }
+
+    /* Last Attempt Feedback Banner */
+    .feedback-banner {
+      display: none;
+      background: linear-gradient(135deg, rgba(197, 160, 89, 0.18), rgba(20, 20, 20, 0.95));
+      border: 1px solid var(--gold);
+      border-radius: 14px;
+      padding: 14px;
+      text-align: center;
+      margin-bottom: 18px;
+      animation: popIn 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    }
+    @keyframes popIn {
+      from { transform: scale(0.9); opacity: 0; }
+      to { transform: scale(1); opacity: 1; }
+    }
+    .feedback-banner .score-big {
+      font-size: 28px;
+      font-weight: 800;
+      color: var(--gold);
+    }
+
+    /* Attempts History Log */
+    .history-section {
+      margin-top: 22px;
+      border-top: 1px solid var(--border-color);
+      padding-top: 16px;
+    }
+    .history-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      max-height: 280px;
+      overflow-y: auto;
+      padding-left: 4px;
+    }
+    .history-card {
+      background: var(--input-bg);
+      border: 1px solid var(--border-color);
+      border-radius: 12px;
+      padding: 10px 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
+    .history-meta {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+    .history-player {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--gold);
+    }
+    .history-items {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+    .mini-badge {
+      background: #181818;
+      border: 1px solid #2a2a2a;
+      border-radius: 8px;
+      padding: 2px 7px;
+      font-size: 12px;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+    .history-score {
+      background: rgba(197, 160, 89, 0.14);
+      border: 1px solid var(--gold-muted);
+      color: var(--gold);
+      font-weight: 800;
+      font-size: 15px;
+      padding: 6px 12px;
+      border-radius: 10px;
+      white-space: nowrap;
+    }
+    .history-score.perfect {
+      background: rgba(46, 204, 113, 0.18);
+      border-color: var(--success);
+      color: var(--success);
+    }
+
+    /* Win Screen */
+    .win-trophy {
+      font-size: 56px;
+      color: var(--gold);
+      margin-bottom: 10px;
+      filter: drop-shadow(0 0 15px var(--glow-gold));
+    }
+    .secret-reveal-row {
+      display: flex;
+      justify-content: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin: 18px 0;
+    }
+    .reveal-card {
+      background: #16130c;
+      border: 1px solid var(--gold);
+      border-radius: 12px;
+      padding: 10px 12px;
+      text-align: center;
+      min-width: 68px;
+    }
+    .reveal-card .pos {
+      font-size: 11px;
+      color: var(--gold);
+      font-weight: 700;
+    }
+
+    /* Online PIN Box */
+    .pin-box {
+      font-family: 'Playfair Display', serif;
+      font-size: 38px;
+      letter-spacing: 8px;
+      color: var(--gold);
+      background: var(--input-bg);
+      border: 1px dashed var(--gold);
+      border-radius: 14px;
+      padding: 14px;
+      text-align: center;
+      margin: 16px 0;
+      direction: ltr;
+    }
+
+    /* Scrollbar */
+    ::-webkit-scrollbar { width: 5px; height: 5px; }
+    ::-webkit-scrollbar-track { background: #0a0a0a; }
+    ::-webkit-scrollbar-thumb { background: #333; border-radius: 4px; }
   </style>
 </head>
 <body>
 
-  <div class="top-left-actions" id="topLeftActions">
-    <button class="icon-btn" onclick="openPanel('settingsPanel', this)"><i class="fa-solid fa-gear"></i></button>
-  </div>
-  <div class="sidebar" id="sidebar">
-    <div class="logo-container"><i class="fa-solid fa-crown"></i></div>
-    <div class="welcome-text">
-      <p>Player Hub</p>
-      <div class="player-header-desktop">
-        <img id="sidebarAvatar" src="">
-        <h1 id="sidebarPlayerName">Player</h1>
+  <!-- Top User Bar -->
+  <header class="top-bar" id="topBar">
+    <div class="user-badge">
+      <img id="headerAvatar" src="https://cdn.pfps.gg/pfps/5024-dark-aesthetic-anime-profile-avatar.png" alt="Avatar">
+      <span id="headerUsername">لاعب</span>
+    </div>
+    <div class="nav-actions">
+      <button class="icon-btn" onclick="goHome()" title="الرئيسية"><i class="fa-solid fa-house"></i></button>
+      <button class="icon-btn" onclick="showRules()" title="قوانين اللعبة"><i class="fa-solid fa-circle-question"></i></button>
+      <button class="icon-btn" onclick="logoutUser()" title="تسجيل الخروج" style="color: var(--danger);"><i class="fa-solid fa-right-from-bracket"></i></button>
+    </div>
+  </header>
+
+  <main class="app-container">
+
+    <!-- 1. LOGIN PANEL -->
+    <section class="panel show" id="loginPanel">
+      <div class="panel-title">
+        <h1>الترتيب السري</h1>
+        <p>سجّل دخولك لبدء التحدي الجماعي</p>
       </div>
-    </div>
-    <div class="dashboard-menu">
-      <div class="dash-item active" onclick="openPanel('homePanel', this)">The Arena <i class="fa-solid fa-chevron-right"></i></div>
-      <div class="dash-item" onclick="openPanel('profilePanel', this)">Profile <i class="fa-solid fa-chevron-right"></i></div>
-      <div class="dash-item" onclick="logoutUser()" style="margin-top: 30px; color: #ff4d6d; border-color: rgba(255, 77, 109, 0.2);">Logout <i class="fa-solid fa-arrow-right-from-bracket"></i></div>
-    </div>
-  </div>
-
-  <div class="mobile-top-bar" id="mobileTopBar">
-    <img id="mobileAvatar" src="">
-    <div class="mobile-name-wrapper">
-      <i class="fa-solid fa-crown tilted-crown"></i>
-      <h1 id="mobilePlayerName">Player</h1>
-    </div>
-  </div>
-
-  <div class="forms-wrapper">
-    
-    <div class="glass-panel show" id="loginPanel">
-      <div class="panel-header"><h2>Login</h2><p>Access your locker</p></div>
-      <div class="input-group" style="margin-top: 40px;"><label>Email</label><div class="input-box"><i class="fa-regular fa-envelope"></i><input type="email" id="loginEmail" placeholder="Enter your email"></div></div>
-      <div class="input-group"><label>Password</label><div class="input-box"><i class="fa-solid fa-lock"></i><input type="password" id="loginPass" placeholder="Enter your password"></div></div>
-      <button class="submit-btn" id="loginBtn" style="margin-top: 30px;">Login</button>
-      <div class="bottom-text">Don't have an account? <span onclick="openPanel('signupPanel')">Sign up</span></div>
-    </div>
-
-    <div class="glass-panel" id="signupPanel">
-      <div class="panel-header"><h2>Sign up</h2><p>Create your account</p></div>
-      <div class="avatars-section"><h3>Choose your avatar</h3><div class="avatars-row" id="signupAvatars"></div></div>
-      <div class="input-group"><label>Username</label><div class="input-box"><i class="fa-regular fa-user"></i><input type="text" id="regName" placeholder="Enter username"></div></div>
-      <div class="input-group"><label>Email</label><div class="input-box"><i class="fa-regular fa-envelope"></i><input type="email" id="regEmail" placeholder="Enter email"></div></div>
-      <div class="input-group"><label>Password</label><div class="input-box"><i class="fa-solid fa-lock"></i><input type="password" id="regPass" placeholder="Enter password"></div></div>
-      <div class="split-row">
-        <div class="input-group"><label>Jersey Name</label><div class="input-box"><i class="fa-solid fa-shirt"></i><input type="text" id="regJerseyName" maxlength="12"></div></div>
-        <div class="input-group"><label>Number</label><div class="input-box"><i class="fa-solid fa-hashtag"></i><input type="number" id="regJerseyNum"></div></div>
+      <div class="form-group">
+        <label>البريد الإلكتروني</label>
+        <div class="input-box"><i class="fa-regular fa-envelope"></i><input type="email" id="loginEmail" placeholder="example@mail.com"></div>
       </div>
-      <button class="submit-btn" id="signupBtn">Next</button>
-      <div class="bottom-text">Already have an account? <span onclick="openPanel('loginPanel')">Login</span></div>
-    </div>
+      <div class="form-group">
+        <label>كلمة المرور</label>
+        <div class="input-box"><i class="fa-solid fa-lock"></i><input type="password" id="loginPass" placeholder="••••••••"></div>
+      </div>
+      <button class="btn-gold" id="btnLogin"><i class="fa-solid fa-right-to-bracket"></i> دخول</button>
+      <button class="btn-outline" onclick="switchPanel('signupPanel')">إنشاء حساب جديد</button>
+    </section>
 
-    <div class="glass-panel" id="homePanel">
-      <div class="panel-header"><h2>The Arena</h2><p>Ready for the match.</p></div>
-      <button class="submit-btn" style="margin-bottom: 10px;" id="btnCreateGame">Create Game</button>
-      <button class="btn-outline" id="btnJoinGame">Join Game</button>
-    </div>
+    <!-- 2. SIGNUP PANEL -->
+    <section class="panel" id="signupPanel">
+      <div class="panel-title">
+        <h2>حساب جديد</h2>
+        <p>اختر صورتك واسمك في التحدي</p>
+      </div>
+      <div class="avatars-row" id="signupAvatars"></div>
+      <div class="form-group">
+        <label>اسم اللاعب</label>
+        <div class="input-box"><i class="fa-regular fa-user"></i><input type="text" id="regUsername" placeholder="اكتب اسمك هنا"></div>
+      </div>
+      <div class="form-group">
+        <label>البريد الإلكتروني</label>
+        <div class="input-box"><i class="fa-regular fa-envelope"></i><input type="email" id="regEmail" placeholder="example@mail.com"></div>
+      </div>
+      <div class="form-group">
+        <label>كلمة المرور</label>
+        <div class="input-box"><i class="fa-solid fa-lock"></i><input type="password" id="regPass" placeholder="6 أحرف على الأقل"></div>
+      </div>
+      <button class="btn-gold" id="btnSignup">إنشاء الحساب</button>
+      <button class="btn-outline" onclick="switchPanel('loginPanel')">العودة لتسجيل الدخول</button>
+    </section>
 
-    <div class="glass-panel" id="lobbyPanel">
-      <div class="panel-header"><h2>Lobby</h2><p>Waiting for players...</p></div>
-      <div class="pin-display" id="lobbyPin">------</div>
-      <div style="text-align: center; color: var(--gold); font-size: 13px; margin-bottom: 20px;" id="lobbyCount">0 / 7 Players Joined</div>
-      <div id="lobbyPlayersList" style="max-height: 250px; overflow-y: auto; padding-right: 5px;">
+    <!-- 3. HOME / MODE SELECTION -->
+    <section class="panel" id="homePanel">
+      <div class="panel-title">
+        <h1>اكتشاف الترتيب السري</h1>
+        <p>اختر طريقة اللعب المناسبة لجلسة اليوم</p>
+      </div>
+      <div class="mode-grid">
+        <div class="mode-card" onclick="openSetup('local')">
+          <i class="fa-solid fa-mobile-screen-button"></i>
+          <h3>جهاز واحد (محلي)</h3>
+          <p>تمرير الجهاز بين اللاعبين في نفس المكان مع حماية الترتيب السري</p>
         </div>
-      <button class="submit-btn" id="btnStartMatch" style="display: none; margin-top: 20px;">Start Match</button>
-      <button class="btn-outline" onclick="leaveLobby()" style="margin-top: 10px; border-color: #ff4d6d; color: #ff4d6d;">Leave Lobby</button>
-    </div>
-
-    <div class="glass-panel" id="matchPanel" style="max-width: 100%; padding: 20px;">
-      <div class="scoreboard-wrapper">
-        <div class="team-score team-a">
-          <h3>Team A</h3>
-          <div class="points" id="scoreTeamA">0</div>
-        </div>
-        <div class="round-timer">
-          <div class="time" id="roundTimer">00</div>
-          <span>Round <span id="roundNumber">1</span></span>
-        </div>
-        <div class="team-score team-b">
-          <h3>Team B</h3>
-          <div class="points" id="scoreTeamB">0</div>
+        <div class="mode-card" onclick="openSetup('online')">
+          <i class="fa-solid fa-globe"></i>
+          <h3>أونلاين (غرفة خاصة)</h3>
+          <p>كل لاعب من جهازه عبر كود الغرفة مع مقارنة آمنة في السحابة</p>
         </div>
       </div>
-      
-      <div id="gameContentArea" style="text-align: center; margin-top: 30px;">
-        <h2 style="color: var(--gold); margin-bottom: 10px;" id="roundTitle">Preparing...</h2>
-        <p style="color: #ccc; font-size: 14px; margin-bottom: 30px;" id="roundDesc">Waiting for host to start the round.</p>
-        <button class="submit-btn" id="btnReady" style="display:none;">I'm Ready!</button>
-      </div>
-    </div>
+      <button class="btn-outline" id="btnJoinOnline"><i class="fa-solid fa-key"></i> الانضمام لغرفة أونلاين برمز PIN</button>
+    </section>
 
-    <div class="glass-panel" id="profilePanel">
-      <div class="panel-header"><h2>Profile</h2><p>Edit your legacy</p></div>
+    <!-- 4. GAME SETUP PANEL -->
+    <section class="panel" id="setupPanel">
+      <div class="panel-title">
+        <h2 id="setupTitle">إعداد الجولة</h2>
+        <p>خصّص العناصر واللاعبين قبل الانطلاق</p>
+      </div>
+
+      <!-- عدد العناصر -->
+      <div class="form-group">
+        <label>عدد العناصر في الترتيب السري</label>
+        <div class="cat-grid" style="grid-template-columns: repeat(3, 1fr);">
+          <div class="cat-pill" data-count="4" onclick="selectItemCount(4, this)">4 عناصر</div>
+          <div class="cat-pill" data-count="5" onclick="selectItemCount(5, this)">5 عناصر</div>
+          <div class="cat-pill active" data-count="6" onclick="selectItemCount(6, this)">6 عناصر</div>
+        </div>
+      </div>
+
+      <!-- مجموعة العناصر -->
+      <div class="form-group">
+        <label>اختر مجموعة العناصر</label>
+        <div class="cat-grid" id="categoryGrid"></div>
+        <button class="btn-outline" style="height: 40px; font-size: 13px; margin-top: 6px;" onclick="addCustomCategory()">
+          <i class="fa-solid fa-plus"></i> إضافة مجموعة عناصر مخصصة
+        </button>
+      </div>
+
+      <!-- إعداد اللاعبين (يظهر في الوضع المحلي) -->
+      <div id="localPlayersSection">
+        <div class="section-label">
+          <span>اللاعبون وترتيب الأدوار (التاج = منظّم التحدي)</span>
+          <button class="mini-btn" style="width: auto; padding: 0 10px;" onclick="addLocalPlayer()"><i class="fa-solid fa-user-plus"></i> إضافة</button>
+        </div>
+        <div class="players-setup-list" id="localPlayersList"></div>
+      </div>
+
+      <button class="btn-gold" id="btnProceedSetup"><i class="fa-solid fa-arrow-left"></i> التالي: اختيار الترتيب السري</button>
+      <button class="btn-outline" onclick="goHome()">إلغاء</button>
+    </section>
+
+    <!-- 5. ONLINE LOBBY PANEL -->
+    <section class="panel" id="onlineLobbyPanel">
+      <div class="panel-title">
+        <h2>غرفة التحدي (أونلاين)</h2>
+        <p>شارك الرمز مع أصدقائك للانضمام</p>
+      </div>
+      <div class="pin-box" id="onlinePinDisplay">------</div>
+      <div class="section-label">
+        <span>اللاعبون المتصلون (يمكنك تغيير المنظّم أو ترتيب الأدوار)</span>
+        <span id="onlinePlayersCount" class="stats-pill">1 لاعب</span>
+      </div>
+      <div class="players-setup-list" id="onlineLobbyPlayers"></div>
+
+      <div id="hostLobbyControls" style="display:none;">
+        <button class="btn-gold" id="btnOnlineGoSecret"><i class="fa-solid fa-lock"></i> إعداد الترتيب السري</button>
+      </div>
+      <p id="guestWaitText" style="text-align:center; color:var(--text-muted); font-size:13px; margin-top:12px; display:none;">
+        بانتظار بدء الجولة من قبل صاحب الغرفة...
+      </p>
+      <button class="btn-outline btn-danger" onclick="leaveOnlineRoom()">مغادرة الغرفة</button>
+    </section>
+
+    <!-- 6. ORGANIZER SECRET SELECTION PANEL -->
+    <section class="panel" id="secretPanel">
+      <div class="panel-title">
+        <h2>الترتيب السري للمنظّم</h2>
+        <p id="organizerPrompt">رتّب العناصر سراً بعيداً عن أعين بقية اللاعبين</p>
+      </div>
+
+      <div class="section-label">
+        <span>خانات الترتيب السري (اسحب أو انقر لترتيبها)</span>
+        <button class="mini-btn" style="width:auto; padding:0 10px;" onclick="randomizeSecret()"><i class="fa-solid fa-shuffle"></i> عشوائي</button>
+      </div>
+      <div class="slots-container cols-6" id="secretSlots"></div>
+
+      <div class="section-label"><span>العناصر المتاحة</span></div>
+      <div class="pool-container cols-6" id="secretPool"></div>
+
+      <button class="btn-gold" id="btnLockSecret"><i class="fa-solid fa-shield-halved"></i> اعتماد الترتيب السري وبدء الجولة</button>
+      <button class="btn-outline" onclick="clearBoard('secret')">مسح الخانات</button>
+    </section>
+
+    <!-- 7. ACTIVE GAMEPLAY PANEL -->
+    <section class="panel" id="gamePanel">
+      <div class="game-status-bar">
+        <div class="turn-indicator">
+          <div class="turn-dot"></div>
+          <div>
+            <div style="font-size: 11px; color: var(--text-muted);">الدور الحالي</div>
+            <div style="font-size: 16px; font-weight: 800; color: var(--gold);" id="currentTurnName">أحمد</div>
+          </div>
+        </div>
+        <div style="display: flex; gap: 8px; align-items: center;">
+          <span class="stats-pill" id="attemptCounterBadge">المحاولة #1</span>
+          <span class="stats-pill" id="organizerBadge" style="background: transparent;"><i class="fa-solid fa-crown"></i> المنظّم: سارة</span>
+        </div>
+      </div>
+
+      <!-- Last Attempt Result Banner -->
+      <div class="feedback-banner" id="lastResultBanner">
+        <div style="font-size: 13px; color: #ccc;" id="lastResultPlayer">نتيجة محاولة أحمد</div>
+        <div class="score-big" id="lastResultScore">2 / 6</div>
+        <div style="font-size: 12px; color: var(--text-muted);">عدد العناصر الموجودة في مواقعها الصحيحة فقط</div>
+      </div>
+
+      <!-- Player Interaction Board -->
+      <div id="playerBoardArea">
+        <div class="section-label">
+          <span id="boardInstruction">رتّب العناصر ثم اضغط تأكيد المحاولة</span>
+          <button class="mini-btn" style="width:auto; padding:0 10px;" onclick="clearBoard('attempt')"><i class="fa-solid fa-rotate-left"></i> إفراغ</button>
+        </div>
+
+        <div class="slots-container cols-6" id="attemptSlots"></div>
+
+        <div class="section-label"><span>العناصر المتاحة (انقر لاختيار العنصر ثم انقر على الخانة، أو اسحب وأفلت)</span></div>
+        <div class="pool-container cols-6" id="attemptPool"></div>
+
+        <button class="btn-gold" id="btnSubmitAttempt"><i class="fa-solid fa-check-double"></i> تأكيد الترتيب</button>
+      </div>
+
+      <!-- Waiting message for other players in Online Mode -->
+      <div id="onlineWaitTurnArea" style="display:none; text-align:center; padding: 24px 10px; background: var(--input-bg); border-radius: 14px; border: 1px solid var(--border-color); margin-bottom: 16px;">
+        <i class="fa-solid fa-hourglass-half fa-spin" style="font-size: 28px; color: var(--gold); margin-bottom: 10px;"></i>
+        <h3 style="font-size: 16px; margin-bottom: 4px;" id="waitTurnTitle">بانتظار اللاعب...</h3>
+        <p style="font-size: 13px; color: var(--text-muted);">راقب سجل المحاولات بالأسفل لتحليل الترتيب الصحيح</p>
+      </div>
+
+      <!-- Organizer End Round Control -->
+      <div id="organizerControls" style="margin-top: 12px; display: none;">
+        <button class="btn-outline btn-danger" style="height: 40px; font-size: 13px;" id="btnForceEndRound">
+          <i class="fa-solid fa-flag-checkered"></i> إنهاء الجولة وكشف الترتيب (للمنظّم)
+        </button>
+      </div>
+
+      <!-- Attempts Log -->
+      <div class="history-section">
+        <div class="section-label">
+          <span><i class="fa-solid fa-clock-rotate-left"></i> سجل المحاولات السابقة</span>
+          <span id="totalAttemptsText">0 محاولات</span>
+        </div>
+        <div class="history-list" id="attemptsHistoryList">
+          <p style="text-align:center; color:var(--text-muted); font-size:13px; padding:15px;">لا توجد محاولات بعد. ابدأ التحدي!</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 8. WIN / END ROUND PANEL -->
+    <section class="panel" id="winPanel">
       <div style="text-align: center;">
-        <img id="profileAvatarDisplay" src="" style="width: 100px; height: 100px; border-radius: 50%; border: 2px solid var(--gold); object-fit: cover; margin-bottom: 15px;">
-        <div class="avatars-section" style="overflow: visible;">
-          <h3 style="text-align: center; font-size: 12px; margin-bottom: 15px; color: var(--gold);">Change Avatar</h3>
-          <div class="avatars-row" id="profileAvatars" style="justify-content: center; padding-bottom: 20px;"></div>
-        </div>
-        <div class="input-group"><label>Username</label><div class="input-box"><i class="fa-regular fa-user"></i><input type="text" id="profileNameInput"></div></div>
-        <button class="submit-btn" id="saveProfileBtn">Save Changes</button>
+        <div class="win-trophy"><i class="fa-solid fa-trophy"></i></div>
+        <h2 style="color: var(--gold); font-size: 28px; font-weight: 800;" id="winHeadline">مبروك الفوز!</h2>
+        <p style="color: #ccc; font-size: 15px; margin-top: 4px;" id="winSubtext">تم اكتشاف الترتيب السري بالكامل في المحاولة رقم 4</p>
       </div>
-    </div>
-  </div>
 
-  <div class="mobile-nav" id="mobileNav">
-    <div class="mobile-nav-item active" onclick="openPanel('homePanel')"><i class="fa-solid fa-house"></i><span>The Arena</span></div>
-    <div class="mobile-nav-item" onclick="openPanel('profilePanel')"><i class="fa-solid fa-user"></i><span>Profile</span></div>
-    <div class="mobile-nav-item" onclick="logoutUser()" style="color: #ff4d6d;"><i class="fa-solid fa-arrow-right-from-bracket"></i><span>Logout</span></div>
-  </div>
+      <div style="margin-top: 20px; text-align: center;">
+        <div style="font-size: 13px; color: var(--gold); font-weight: 700;">الترتيب السري الصحيح:</div>
+        <div class="secret-reveal-row" id="secretRevealContainer"></div>
+      </div>
+
+      <div class="history-section" style="margin-top: 10px;">
+        <div class="section-label"><span>ملخص محاولات الجولة</span></div>
+        <div class="history-list" id="winHistoryList" style="max-height: 180px;"></div>
+      </div>
+
+      <div id="replayControlsArea" style="margin-top: 18px;">
+        <button class="btn-gold" onclick="replaySameSettings()"><i class="fa-solid fa-rotate-right"></i> جولة جديدة (ترتيب سري جديد بنفس الإعدادات)</button>
+        <button class="btn-outline" onclick="replayEditSetup()"><i class="fa-solid fa-sliders"></i> تعديل الإعدادات (اللاعبين / العناصر / العدد)</button>
+        <button class="btn-outline" onclick="goHome()">العودة للقائمة الرئيسية</button>
+      </div>
+    </section>
+
+  </main>
 
   <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
-  <script>
-    const avatars = [
-      "https://cdn.pfps.gg/pfps/5024-dark-aesthetic-anime-profile-avatar.png",
-      "https://i.pinimg.com/736x/35/cd/4d/35cd4dd145c0aaa1027b37d3c910ace3.jpg",
-      "https://i.pinimg.com/736x/b8/6d/61/b86d610fbc909254943f3a262dd400b9.jpg",
-      "https://i.pinimg.com/736x/f7/4d/9c/f74d9c7191428e3a01f8a63739862c44.jpg",
-      "https://i.pinimg.com/736x/22/09/7a/22097abef6a3ebdae64e4811e931fece.jpg"
-    ];
-    let selectedAvatarUrl = avatars[2];
-    let profileSelectedAvatarUrl = avatars[2];
-    let currentUserData = {}; // لحفظ بيانات اللاعب المحلي
-
-    // Setup Avatars UI
-    function setupAvatars(containerId, isSignup) {
-      const container = document.getElementById(containerId);
-      avatars.forEach((url, index) => {
-        const div = document.createElement('div');
-        div.className = `avatar-box ${index === 2 ? 'selected' : ''}`;
-        div.id = isSignup ? `s-avatar-${index}` : `p-avatar-${index}`;
-        div.innerHTML = `<img src="${url}"><div class="avatar-check"><i class="fa-solid fa-check"></i></div>`;
-        div.onclick = () => {
-          document.querySelectorAll(`#${containerId} .avatar-box`).forEach(el => el.classList.remove('selected'));
-          div.classList.add('selected');
-          if(isSignup) selectedAvatarUrl = url; else profileSelectedAvatarUrl = url;
-        };
-        container.appendChild(div);
-      });
-    }
-    setupAvatars('signupAvatars', true);
-    setupAvatars('profileAvatars', false);
-
-    function openPanel(panelId, menuItem = null) {
-      document.querySelectorAll('.glass-panel').forEach(p => p.classList.remove('show'));
-      document.getElementById(panelId).classList.add('show');
-      if(menuItem && menuItem.classList.contains('dash-item')) {
-        document.querySelectorAll('.dash-item').forEach(m => m.classList.remove('active'));
-        menuItem.classList.add('active');
-      }
-      document.querySelectorAll('.mobile-nav-item').forEach((item, idx) => {
-        item.classList.remove('active');
-        if(panelId === 'homePanel' && idx === 0) item.classList.add('active');
-        if(panelId === 'profilePanel' && idx === 1) item.classList.add('active');
-      });
-    }
-  </script>
 
   <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-app.js";
@@ -323,6 +1011,7 @@
     const firebaseConfig = {
       apiKey: "AIzaSyCuSHbu2RqMl7-4DICZf8XyM9B4hzbpdOQ",
       authDomain: "ploska-ae755.firebaseapp.com",
+      databaseURL: "https://ploska-ae755-default-rtdb.firebaseio.com",
       projectId: "ploska-ae755",
       storageBucket: "ploska-ae755.firebasestorage.app",
       messagingSenderId: "115680839911",
@@ -333,205 +1022,1029 @@
     const auth = getAuth(app);
     const db = getFirestore(app);
 
-    // متغيرات اللعبة الأساسية
-    let currentGamePin = null;
-    let gameUnsubscribe = null;
+    // ==========================================
+    // 1. DATA & CATEGORIES LIBRARY
+    // ==========================================
+    const AVATARS = [
+      "https://cdn.pfps.gg/pfps/5024-dark-aesthetic-anime-profile-avatar.png",
+      "https://i.pinimg.com/736x/35/cd/4d/35cd4dd145c0aaa1027b37d3c910ace3.jpg",
+      "https://i.pinimg.com/736x/b8/6d/61/b86d610fbc909254943f3a262dd400b9.jpg",
+      "https://i.pinimg.com/736x/f7/4d/9c/f74d9c7191428e3a01f8a63739862c44.jpg",
+      "https://i.pinimg.com/736x/22/09/7a/22097abef6a3ebdae64e4811e931fece.jpg"
+    ];
 
-    // --- Authentication ---
-    document.getElementById('signupBtn').addEventListener('click', async () => {
-      const email = document.getElementById('regEmail').value; const pass = document.getElementById('regPass').value; const username = document.getElementById('regName').value;
-      if(!email || !pass || !username) return Swal.fire({ background: '#0a0a0a', color: '#c5a059', icon: 'warning', text: 'Fill all fields' });
+    const ITEM_CATEGORIES = {
+      shapes: {
+        label: "أشكال هندسية",
+        icon: "🔷",
+        items: [
+          { id: "star", name: "نجمة", emoji: "⭐" },
+          { id: "circle", name: "دائرة", emoji: "🔴" },
+          { id: "heart", name: "قلب", emoji: "💜" },
+          { id: "diamond", name: "معين", emoji: "🔷" },
+          { id: "triangle", name: "مثلث", emoji: "🔺" },
+          { id: "square", name: "مربع", emoji: "🟨" }
+        ]
+      },
+      drinks: {
+        label: "مشروبات",
+        icon: "☕",
+        items: [
+          { id: "coffee", name: "قهوة", emoji: "☕" },
+          { id: "tea", name: "شاي", emoji: "🫖" },
+          { id: "juice", name: "عصير", emoji: "🧃" },
+          { id: "milk", name: "حليب", emoji: "🥛" },
+          { id: "soda", name: "مشروب غازي", emoji: "🥤" },
+          { id: "matcha", name: "ماتشا", emoji: "🍵" }
+        ]
+      },
+      dishes: {
+        label: "أطباق ومأكولات",
+        icon: "🍔",
+        items: [
+          { id: "burger", name: "برجر", emoji: "🍔" },
+          { id: "pizza", name: "بيتزا", emoji: "🍕" },
+          { id: "sushi", name: "سوشي", emoji: "🍣" },
+          { id: "taco", name: "تاكو", emoji: "🌮" },
+          { id: "pasta", name: "باستا", emoji: "🍝" },
+          { id: "fries", name: "بطاطس", emoji: "🍟" }
+        ]
+      },
+      fruits: {
+        label: "فواكه",
+        icon: "🍓",
+        items: [
+          { id: "apple", name: "تفاح", emoji: "🍎" },
+          { id: "banana", name: "موز", emoji: "🍌" },
+          { id: "strawberry", name: "فراولة", emoji: "🍓" },
+          { id: "grapes", name: "عنب", emoji: "🍇" },
+          { id: "watermelon", name: "بطيخ", emoji: "🍉" },
+          { id: "pineapple", name: "أناناس", emoji: "🍍" }
+        ]
+      }
+    };
+
+    // ==========================================
+    // 2. CENTRAL GAME STATE
+    // ==========================================
+    let currentUser = null;
+    let selectedSignupAvatar = AVATARS[2];
+
+    // Closure-protected secret array for Local Mode so it's not exposed on window
+    let _localSecretArrangement = [];
+
+    const state = {
+      mode: 'local', // 'local' | 'online'
+      roomPin: null,
+      unsubRoom: null,
+      itemCount: 6,
+      categoryKey: 'shapes',
+      activeItems: [],
+      // Local Setup Players: { id, name, isOrganizer }
+      localPlayers: [
+        { id: 'p1', name: 'المنظّم (أنت)', isOrganizer: true },
+        { id: 'p2', name: 'أحمد', isOrganizer: false },
+        { id: 'p3', name: 'خالد', isOrganizer: false },
+        { id: 'p4', name: 'سارة', isOrganizer: false }
+      ],
+      // Active Game State
+      guessers: [], // Ordered list of players guessing
+      organizerName: '',
+      organizerUid: null,
+      currentTurnIndex: 0,
+      attempts: [], // { attemptNum, playerName, playerUid, arrangementIds, correctCount }
+      status: 'setup', // 'setup' | 'secret_select' | 'playing' | 'finished'
+      winnerName: null,
+      revealedSecretIds: [],
+      // Interactive Board State
+      secretSlots: [],
+      attemptSlots: [],
+      selectedPoolItemId: null,
+      selectedSlotIndex: null
+    };
+
+    // ==========================================
+    // 3. AUTHENTICATION & NAVIGATION
+    // ==========================================
+    const signupAvatarsEl = document.getElementById('signupAvatars');
+    AVATARS.forEach((url, idx) => {
+      const div = document.createElement('div');
+      div.className = `avatar-opt ${idx === 2 ? 'selected' : ''}`;
+      div.innerHTML = `<img src="${url}" alt="avatar">`;
+      div.onclick = () => {
+        document.querySelectorAll('.avatar-opt').forEach(el => el.classList.remove('selected'));
+        div.classList.add('selected');
+        selectedSignupAvatar = url;
+      };
+      signupAvatarsEl.appendChild(div);
+    });
+
+    window.switchPanel = (panelId) => {
+      document.querySelectorAll('.panel').forEach(p => p.classList.remove('show'));
+      document.getElementById(panelId).classList.add('show');
+    };
+
+    document.getElementById('btnLogin').onclick = async () => {
+      const email = document.getElementById('loginEmail').value.trim();
+      const pass = document.getElementById('loginPass').value;
+      if (!email || !pass) return toast('يرجى إدخال البريد الإلكتروني وكلمة المرور', 'warning');
       try {
-        Swal.fire({ background: '#0a0a0a', color: '#c5a059', didOpen: () => Swal.showLoading() });
-        const user = (await createUserWithEmailAndPassword(auth, email, pass)).user;
-        await setDoc(doc(db, "users", user.uid), { uid: user.uid, username, email, avatarUrl: selectedAvatarUrl });
-        Swal.fire({ background: '#0a0a0a', color: '#c5a059', icon: 'success', text: 'Draft successful.' });
-      } catch (error) { Swal.fire({ background: '#0a0a0a', color: '#ff4d6d', text: error.message }); }
-    });
+        Swal.fire({ title: 'جاري الدخول...', background: '#0e0e0e', color: '#c5a059', allowOutsideClick: false, didOpen: () => Swal.showLoading() });
+        await signInWithEmailAndPassword(auth, email, pass);
+        Swal.close();
+      } catch (e) {
+        Swal.fire({ background: '#0e0e0e', color: '#ff4d6d', icon: 'error', text: 'بيانات الدخول غير صحيحة' });
+      }
+    };
 
-    document.getElementById('loginBtn').addEventListener('click', async () => {
-      const email = document.getElementById('loginEmail').value; const pass = document.getElementById('loginPass').value;
-      if(!email || !pass) return;
-      try { Swal.showLoading(); await signInWithEmailAndPassword(auth, email, pass); Swal.close(); } 
-      catch (error) { Swal.fire({ background: '#0a0a0a', color: '#ff4d6d', text: 'Invalid credentials.' }); }
-    });
+    document.getElementById('btnSignup').onclick = async () => {
+      const username = document.getElementById('regUsername').value.trim();
+      const email = document.getElementById('regEmail').value.trim();
+      const pass = document.getElementById('regPass').value;
+      if (!username || !email || pass.length < 6) {
+        return toast('أدخل الاسم والبريد وكلمة مرور من 6 أحرف على الأقل', 'warning');
+      }
+      try {
+        Swal.fire({ title: 'جاري إنشاء الحساب...', background: '#0e0e0e', color: '#c5a059', allowOutsideClick: false, didOpen: () => Swal.showLoading() });
+        const cred = await createUserWithEmailAndPassword(auth, email, pass);
+        await setDoc(doc(db, "users", cred.user.uid), {
+          uid: cred.user.uid,
+          username,
+          email,
+          avatarUrl: selectedSignupAvatar
+        });
+        Swal.close();
+      } catch (e) {
+        Swal.fire({ background: '#0e0e0e', color: '#ff4d6d', icon: 'error', text: e.message });
+      }
+    };
 
-    window.logoutUser = async () => { await signOut(auth); window.location.reload(); };
+    window.logoutUser = async () => {
+      if (state.unsubRoom) state.unsubRoom();
+      await signOut(auth);
+      window.location.reload();
+    };
 
     onAuthStateChanged(auth, async (user) => {
       if (user) {
-        document.body.classList.add('is-player');
+        document.body.classList.add('is-logged-in');
         const snap = await getDoc(doc(db, "users", user.uid));
         if (snap.exists()) {
-          currentUserData = snap.data();
-          document.getElementById('sidebarPlayerName').innerText = currentUserData.username;
-          document.getElementById('mobilePlayerName').innerText = currentUserData.username;
-          document.getElementById('sidebarAvatar').src = currentUserData.avatarUrl;
-          document.getElementById('mobileAvatar').src = currentUserData.avatarUrl;
+          currentUser = snap.data();
+        } else {
+          currentUser = { uid: user.uid, username: user.email.split('@')[0], avatarUrl: AVATARS[2] };
         }
-        openPanel('homePanel');
+        document.getElementById('headerUsername').innerText = currentUser.username;
+        document.getElementById('headerAvatar').src = currentUser.avatarUrl;
+        state.localPlayers[0].name = currentUser.username;
+        switchPanel('homePanel');
       } else {
-        document.body.classList.remove('is-player');
-        openPanel('loginPanel');
+        document.body.classList.remove('is-logged-in');
+        switchPanel('loginPanel');
       }
     });
 
-    // --- Game Engine Phase 1: Lobby & Matchmaking ---
+    window.goHome = () => {
+      if (state.unsubRoom) {
+        state.unsubRoom();
+        state.unsubRoom = null;
+      }
+      state.roomPin = null;
+      switchPanel('homePanel');
+    };
 
-    // 1. Create Game
-    document.getElementById('btnCreateGame').addEventListener('click', async () => {
-      const pin = Math.floor(100000 + Math.random() * 900000).toString(); // Generate 6 digit PIN
-      try {
-        Swal.fire({ title: 'Creating Arena...', background: '#0a0a0a', color: '#c5a059', didOpen: () => Swal.showLoading() });
-        
-        // Create Game Document
-        await setDoc(doc(db, "games", pin), {
-          pin: pin,
-          hostUid: auth.currentUser.uid,
-          status: 'waiting', // waiting, playing, finished
-          players: [currentUserData], // Add host automatically
-          teamA: [], teamB: [], captains: {},
-          scores: { teamA: 0, teamB: 0 },
-          currentRound: 0
+    window.showRules = () => {
+      Swal.fire({
+        title: 'قوانين الترتيب السري',
+        html: `
+          <div style="text-align:right; font-size:14px; line-height:1.9; color:#ddd;">
+            1. يختار <b>منظّم التحدي</b> ترتيباً سرياً للعناصر ويخفيه.<br>
+            2. يتناوب اللاعبون في محاولة تخمين الترتيب الصحيح.<br>
+            3. بعد كل محاولة، تكشف اللعبة <b>عدد العناصر الموجودة في مكانها الصحيح فقط</b> دون تحديد أي عنصر منها.<br>
+            4. أول لاعب يحقق تطابقاً كاملاً (مثلاً 6/6) يفوز بالجولة!
+          </div>
+        `,
+        background: '#0e0e0e',
+        color: '#c5a059',
+        confirmButtonText: 'فهمت',
+        confirmButtonColor: '#c5a059'
+      });
+    };
+
+    function toast(msg, icon = 'info') {
+      Swal.fire({
+        toast: true,
+        position: 'top',
+        icon,
+        title: msg,
+        showConfirmButton: false,
+        timer: 2600,
+        background: '#141414',
+        color: '#fff'
+      });
+    }
+
+    // ==========================================
+    // 4. SETUP SCREEN LOGIC (LOCAL & ONLINE)
+    // ==========================================
+    window.openSetup = (mode) => {
+      state.mode = mode;
+      document.getElementById('setupTitle').innerText = mode === 'local' ? 'إعداد جولة (جهاز واحد)' : 'إعداد غرفة أونلاين';
+      document.getElementById('localPlayersSection').style.display = mode === 'local' ? 'block' : 'none';
+      renderCategoryGrid();
+      renderLocalPlayersList();
+      switchPanel('setupPanel');
+    };
+
+    window.selectItemCount = (count, el) => {
+      state.itemCount = count;
+      document.querySelectorAll('#setupPanel .cat-pill[data-count]').forEach(p => p.classList.remove('active'));
+      el.classList.add('active');
+    };
+
+    function renderCategoryGrid() {
+      const grid = document.getElementById('categoryGrid');
+      grid.innerHTML = '';
+      Object.entries(ITEM_CATEGORIES).forEach(([key, cat]) => {
+        const div = document.createElement('div');
+        div.className = `cat-pill ${state.categoryKey === key ? 'active' : ''}`;
+        div.innerHTML = `${cat.icon} ${cat.label}`;
+        div.onclick = () => {
+          state.categoryKey = key;
+          renderCategoryGrid();
+        };
+        grid.appendChild(div);
+      });
+    }
+
+    window.addCustomCategory = async () => {
+      const { value: formValues } = await Swal.fire({
+        title: 'إضافة مجموعة عناصر جديدة',
+        html: `
+          <input id="swal-cat-name" class="swal2-input" placeholder="اسم المجموعة (مثال: سيارات)" style="background:#111; color:#fff; border-color:#333;">
+          <input id="swal-cat-items" class="swal2-input" placeholder="6 عناصر مفصولة بفاصلة: 🚗, 🚕, 🚙, 🚌, 🏎️, 🚓" style="background:#111; color:#fff; border-color:#333; font-size:13px;">
+        `,
+        background: '#0e0e0e',
+        color: '#c5a059',
+        showCancelButton: true,
+        confirmButtonText: 'إضافة',
+        cancelButtonText: 'إلغاء',
+        confirmButtonColor: '#c5a059',
+        preConfirm: () => {
+          const name = document.getElementById('swal-cat-name').value.trim();
+          const raw = document.getElementById('swal-cat-items').value.trim();
+          const parts = raw.split(/[,،]/).map(s => s.trim()).filter(Boolean);
+          if (!name || parts.length < 6) {
+            Swal.showValidationMessage('أدخل اسم المجموعة و 6 عناصر على الأقل مفصولة بفاصلة');
+            return false;
+          }
+          return { name, parts: parts.slice(0, 6) };
+        }
+      });
+
+      if (formValues) {
+        const customKey = 'custom_' + Date.now();
+        ITEM_CATEGORIES[customKey] = {
+          label: formValues.name,
+          icon: "✨",
+          items: formValues.parts.map((p, i) => ({
+            id: `c_${i}_${Date.now()}`,
+            name: p,
+            emoji: p.length <= 3 ? p : "🔹"
+          }))
+        };
+        state.categoryKey = customKey;
+        renderCategoryGrid();
+        toast('تمت إضافة المجموعة بنجاح', 'success');
+      }
+    };
+
+    function renderLocalPlayersList() {
+      const list = document.getElementById('localPlayersList');
+      list.innerHTML = '';
+      state.localPlayers.forEach((p, idx) => {
+        const row = document.createElement('div');
+        row.className = 'player-row';
+        row.innerHTML = `
+          <span class="order-num">${idx + 1}</span>
+          <input type="text" value="${p.name}" onchange="updateLocalPlayerName(${idx}, this.value)" placeholder="اسم اللاعب">
+          <button class="mini-btn ${p.isOrganizer ? 'organizer-active' : ''}" onclick="setLocalOrganizer(${idx})" title="تعيين كمنظّم للتحدي">
+            <i class="fa-solid fa-crown"></i>
+          </button>
+          <button class="mini-btn" onclick="moveLocalPlayer(${idx}, -1)" title="تقديم الدور"><i class="fa-solid fa-arrow-up"></i></button>
+          <button class="mini-btn" onclick="moveLocalPlayer(${idx}, 1)" title="تأخير الدور"><i class="fa-solid fa-arrow-down"></i></button>
+          <button class="mini-btn" onclick="removeLocalPlayer(${idx})" style="color:var(--danger);" title="حذف"><i class="fa-solid fa-trash"></i></button>
+        `;
+        list.appendChild(row);
+      });
+    }
+
+    window.updateLocalPlayerName = (idx, val) => {
+      state.localPlayers[idx].name = val.trim() || `لاعب ${idx + 1}`;
+    };
+    window.setLocalOrganizer = (idx) => {
+      state.localPlayers.forEach((p, i) => p.isOrganizer = (i === idx));
+      renderLocalPlayersList();
+    };
+    window.moveLocalPlayer = (idx, dir) => {
+      const target = idx + dir;
+      if (target < 0 || target >= state.localPlayers.length) return;
+      [state.localPlayers[idx], state.localPlayers[target]] = [state.localPlayers[target], state.localPlayers[idx]];
+      renderLocalPlayersList();
+    };
+    window.addLocalPlayer = () => {
+      if (state.localPlayers.length >= 10) return toast('الحد الأقصى 10 لاعبين', 'warning');
+      state.localPlayers.push({ id: 'p_' + Date.now(), name: `لاعب ${state.localPlayers.length + 1}`, isOrganizer: false });
+      renderLocalPlayersList();
+    };
+    window.removeLocalPlayer = (idx) => {
+      if (state.localPlayers.length <= 2) return toast('يجب وجود لاعبين على الأقل (منظّم ومخمن)', 'warning');
+      const wasOrg = state.localPlayers[idx].isOrganizer;
+      state.localPlayers.splice(idx, 1);
+      if (wasOrg) state.localPlayers[0].isOrganizer = true;
+      renderLocalPlayersList();
+    };
+
+    // Proceed from Setup
+    document.getElementById('btnProceedSetup').onclick = async () => {
+      const cat = ITEM_CATEGORIES[state.categoryKey];
+      state.activeItems = cat.items.slice(0, state.itemCount);
+
+      if (state.mode === 'local') {
+        const org = state.localPlayers.find(p => p.isOrganizer) || state.localPlayers[0];
+        const guessers = state.localPlayers.filter(p => !p.isOrganizer);
+        if (guessers.length < 1) return toast('يجب وجود لاعب واحد على الأقل لتخمين الترتيب', 'warning');
+
+        state.organizerName = org.name;
+        state.guessers = guessers.map(g => ({ uid: g.id, name: g.name }));
+        openSecretSelectionScreen();
+      } else {
+        // Create Online Room
+        const pin = Math.floor(100000 + Math.random() * 900000).toString();
+        try {
+          Swal.fire({ title: 'جاري إنشاء الغرفة...', background: '#0e0e0e', color: '#c5a059', allowOutsideClick: false, didOpen: () => Swal.showLoading() });
+          await setDoc(doc(db, "secret_rooms", pin), {
+            pin,
+            hostUid: currentUser.uid,
+            organizerUid: currentUser.uid,
+            itemCount: state.itemCount,
+            categoryKey: state.categoryKey,
+            activeItems: state.activeItems,
+            status: 'lobby', // lobby | secret_select | playing | finished
+            players: [{ uid: currentUser.uid, name: currentUser.username, avatarUrl: currentUser.avatarUrl }],
+            guessers: [],
+            currentTurnIndex: 0,
+            attempts: [],
+            winnerName: null,
+            revealedSecretIds: []
+          });
+          Swal.close();
+          subscribeOnlineRoom(pin);
+        } catch (e) {
+          Swal.fire({ background: '#0e0e0e', color: '#ff4d6d', icon: 'error', text: 'تعذر إنشاء الغرفة' });
+        }
+      }
+    };
+
+    // ==========================================
+    // 5. ONLINE MULTIPLAYER ROOM SYNC
+    // ==========================================
+    document.getElementById('btnJoinOnline').onclick = async () => {
+      const { value: pin } = await Swal.fire({
+        title: 'أدخل رمز الغرفة (PIN)',
+        input: 'text',
+        inputPlaceholder: '123456',
+        background: '#0e0e0e',
+        color: '#c5a059',
+        showCancelButton: true,
+        confirmButtonText: 'انضمام',
+        cancelButtonText: 'إلغاء',
+        confirmButtonColor: '#c5a059'
+      });
+
+      if (!pin) return;
+      const cleanPin = pin.trim();
+      const roomRef = doc(db, "secret_rooms", cleanPin);
+      const snap = await getDoc(roomRef);
+      if (!snap.exists()) return toast('رمز الغرفة غير صحيح', 'error');
+
+      const data = snap.data();
+      if (data.status !== 'lobby' && !data.players.some(p => p.uid === currentUser.uid)) {
+        return toast('الجولة قد بدأت بالفعل في هذه الغرفة', 'warning');
+      }
+
+      if (!data.players.some(p => p.uid === currentUser.uid)) {
+        await updateDoc(roomRef, {
+          players: arrayUnion({ uid: currentUser.uid, name: currentUser.username, avatarUrl: currentUser.avatarUrl })
+        });
+      }
+      state.mode = 'online';
+      subscribeOnlineRoom(cleanPin);
+    };
+
+    function subscribeOnlineRoom(pin) {
+      if (state.unsubRoom) state.unsubRoom();
+      state.roomPin = pin;
+
+      state.unsubRoom = onSnapshot(doc(db, "secret_rooms", pin), (snap) => {
+        if (!snap.exists()) {
+          toast('تم إغلاق الغرفة', 'info');
+          return goHome();
+        }
+        const room = snap.data();
+        state.itemCount = room.itemCount;
+        state.categoryKey = room.categoryKey;
+        state.activeItems = room.activeItems;
+        state.organizerUid = room.organizerUid;
+        state.guessers = room.guessers || [];
+        state.currentTurnIndex = room.currentTurnIndex || 0;
+        state.attempts = room.attempts || [];
+        state.status = room.status;
+        state.winnerName = room.winnerName;
+        state.revealedSecretIds = room.revealedSecretIds || [];
+
+        const orgObj = room.players.find(p => p.uid === room.organizerUid);
+        state.organizerName = orgObj ? orgObj.name : 'المنظّم';
+
+        if (room.status === 'lobby') {
+          renderOnlineLobby(room);
+        } else if (room.status === 'secret_select') {
+          if (currentUser.uid === room.organizerUid) {
+            if (!document.getElementById('secretPanel').classList.contains('show')) {
+              openSecretSelectionScreen();
+            }
+          } else {
+            Swal.fire({
+              title: `بانتظار ${state.organizerName}`,
+              text: 'يقوم منظّم التحدي الآن باختيار الترتيب السري...',
+              background: '#0e0e0e',
+              color: '#c5a059',
+              allowOutsideClick: false,
+              showConfirmButton: false,
+              didOpen: () => Swal.showLoading()
+            });
+          }
+        } else if (room.status === 'playing') {
+          Swal.close();
+          renderActiveGame();
+        } else if (room.status === 'finished') {
+          Swal.close();
+          renderWinScreen();
+        }
+      });
+    }
+
+    function renderOnlineLobby(room) {
+      switchPanel('onlineLobbyPanel');
+      document.getElementById('onlinePinDisplay').innerText = room.pin;
+      document.getElementById('onlinePlayersCount').innerText = `${room.players.length} لاعبين`;
+
+      const isHost = currentUser.uid === room.hostUid;
+      document.getElementById('hostLobbyControls').style.display = isHost ? 'block' : 'none';
+      document.getElementById('guestWaitText').style.display = isHost ? 'none' : 'block';
+
+      const list = document.getElementById('onlineLobbyPlayers');
+      list.innerHTML = '';
+      room.players.forEach((p, idx) => {
+        const isOrg = p.uid === room.organizerUid;
+        const row = document.createElement('div');
+        row.className = 'player-row';
+        row.innerHTML = `
+          <span class="order-num">${idx + 1}</span>
+          <img src="${p.avatarUrl}" style="width:28px; height:28px; border-radius:50%; object-fit:cover;">
+          <span style="flex:1; font-size:14px; font-weight:600;">${p.name} ${isOrg ? '<span style="color:var(--gold); font-size:11px;">(المنظّم)</span>' : ''}</span>
+          ${isHost ? `
+            <button class="mini-btn ${isOrg ? 'organizer-active' : ''}" onclick="setOnlineOrganizer('${p.uid}')" title="تعيين كمنظّم"><i class="fa-solid fa-crown"></i></button>
+            <button class="mini-btn" onclick="moveOnlinePlayer(${idx}, -1)"><i class="fa-solid fa-arrow-up"></i></button>
+            <button class="mini-btn" onclick="moveOnlinePlayer(${idx}, 1)"><i class="fa-solid fa-arrow-down"></i></button>
+          ` : ''}
+        `;
+        list.appendChild(row);
+      });
+    }
+
+    window.setOnlineOrganizer = async (uid) => {
+      await updateDoc(doc(db, "secret_rooms", state.roomPin), { organizerUid: uid });
+    };
+
+    window.moveOnlinePlayer = async (idx, dir) => {
+      const roomRef = doc(db, "secret_rooms", state.roomPin);
+      const snap = await getDoc(roomRef);
+      const players = [...snap.data().players];
+      const target = idx + dir;
+      if (target < 0 || target >= players.length) return;
+      [players[idx], players[target]] = [players[target], players[idx]];
+      await updateDoc(roomRef, { players });
+    };
+
+    document.getElementById('btnOnlineGoSecret').onclick = async () => {
+      const roomRef = doc(db, "secret_rooms", state.roomPin);
+      const snap = await getDoc(roomRef);
+      const room = snap.data();
+      const guessers = room.players.filter(p => p.uid !== room.organizerUid).map(p => ({ uid: p.uid, name: p.name }));
+      if (guessers.length < 1) return toast('يجب انضمام لاعب واحد على الأقل غير المنظّم', 'warning');
+
+      await updateDoc(roomRef, {
+        status: 'secret_select',
+        guessers,
+        currentTurnIndex: 0,
+        attempts: [],
+        winnerName: null,
+        revealedSecretIds: []
+      });
+    };
+
+    window.leaveOnlineRoom = () => goHome();
+
+    // ==========================================
+    // 6. INTERACTIVE BOARD ENGINE (DRAG & TAP)
+    // ==========================================
+    function openSecretSelectionScreen() {
+      state.secretSlots = Array(state.itemCount).fill(null);
+      state.selectedPoolItemId = null;
+      state.selectedSlotIndex = null;
+      document.getElementById('organizerPrompt').innerText = `دور المنظّم (${state.organizerName}): اختر الترتيب السري وأخفه عن البقية`;
+      renderBoard('secret');
+      switchPanel('secretPanel');
+    }
+
+    window.randomizeSecret = () => {
+      const ids = state.activeItems.map(i => i.id).sort(() => Math.random() - 0.5);
+      state.secretSlots = ids;
+      state.selectedPoolItemId = null;
+      state.selectedSlotIndex = null;
+      renderBoard('secret');
+    };
+
+    window.clearBoard = (boardType) => {
+      if (boardType === 'secret') {
+        state.secretSlots = Array(state.itemCount).fill(null);
+      } else {
+        state.attemptSlots = Array(state.itemCount).fill(null);
+      }
+      state.selectedPoolItemId = null;
+      state.selectedSlotIndex = null;
+      renderBoard(boardType);
+    };
+
+    function renderBoard(boardType) {
+      const slotsArr = boardType === 'secret' ? state.secretSlots : state.attemptSlots;
+      const slotsEl = document.getElementById(boardType === 'secret' ? 'secretSlots' : 'attemptSlots');
+      const poolEl = document.getElementById(boardType === 'secret' ? 'secretPool' : 'attemptPool');
+
+      slotsEl.className = `slots-container cols-${state.itemCount}`;
+      poolEl.className = `pool-container cols-${state.itemCount}`;
+
+      // Render Slots
+      slotsEl.innerHTML = '';
+      slotsArr.forEach((itemId, slotIdx) => {
+        const slotDiv = document.createElement('div');
+        const item = state.activeItems.find(i => i.id === itemId);
+        slotDiv.className = `slot-box ${item ? 'filled' : ''} ${state.selectedSlotIndex === slotIdx ? 'selected-slot' : ''}`;
+
+        if (item) {
+          slotDiv.draggable = true;
+          slotDiv.innerHTML = `
+            <span class="slot-index">${slotIdx + 1}</span>
+            <button class="slot-remove" title="إزالة"><i class="fa-solid fa-xmark"></i></button>
+            <div class="item-emoji">${item.emoji}</div>
+            <div class="item-name">${item.name}</div>
+          `;
+          slotDiv.querySelector('.slot-remove').onclick = (e) => {
+            e.stopPropagation();
+            slotsArr[slotIdx] = null;
+            state.selectedSlotIndex = null;
+            renderBoard(boardType);
+          };
+
+          // Drag from slot (for swapping/moving)
+          slotDiv.ondragstart = (e) => {
+            e.dataTransfer.setData('text/plain', JSON.stringify({ source: 'slot', index: slotIdx, itemId: item.id }));
+          };
+        } else {
+          slotDiv.innerHTML = `
+            <span class="slot-index">${slotIdx + 1}</span>
+            <i class="fa-solid fa-plus" style="color:#333; font-size:18px;"></i>
+          `;
+        }
+
+        // Drop onto slot
+        slotDiv.ondragover = (e) => {
+          e.preventDefault();
+          slotDiv.classList.add('drag-over');
+        };
+        slotDiv.ondragleave = () => slotDiv.classList.remove('drag-over');
+        slotDiv.ondrop = (e) => {
+          e.preventDefault();
+          slotDiv.classList.remove('drag-over');
+          const raw = e.dataTransfer.getData('text/plain');
+          if (!raw) return;
+          const payload = JSON.parse(raw);
+
+          if (payload.source === 'pool') {
+            // Prevent duplicate
+            const existingIdx = slotsArr.indexOf(payload.itemId);
+            if (existingIdx !== -1) slotsArr[existingIdx] = null;
+            slotsArr[slotIdx] = payload.itemId;
+          } else if (payload.source === 'slot') {
+            // Swap two slots
+            const temp = slotsArr[slotIdx];
+            slotsArr[slotIdx] = slotsArr[payload.index];
+            slotsArr[payload.index] = temp;
+          }
+          state.selectedPoolItemId = null;
+          state.selectedSlotIndex = null;
+          renderBoard(boardType);
+        };
+
+        // Tap / Click interaction (Mobile & Desktop friendly)
+        slotDiv.onclick = () => {
+          if (state.selectedPoolItemId) {
+            // Place selected pool item into this slot
+            const existingIdx = slotsArr.indexOf(state.selectedPoolItemId);
+            if (existingIdx !== -1) slotsArr[existingIdx] = null;
+            slotsArr[slotIdx] = state.selectedPoolItemId;
+            state.selectedPoolItemId = null;
+            state.selectedSlotIndex = null;
+          } else if (state.selectedSlotIndex !== null) {
+            // Swap selected slot with clicked slot
+            const temp = slotsArr[slotIdx];
+            slotsArr[slotIdx] = slotsArr[state.selectedSlotIndex];
+            slotsArr[state.selectedSlotIndex] = temp;
+            state.selectedSlotIndex = null;
+          } else if (item) {
+            // Select this filled slot to swap/move
+            state.selectedSlotIndex = slotIdx;
+          }
+          renderBoard(boardType);
+        };
+
+        slotsEl.appendChild(slotDiv);
+      });
+
+      // Render Available Pool
+      poolEl.innerHTML = '';
+      state.activeItems.forEach((item) => {
+        const isUsed = slotsArr.includes(item.id);
+        const chip = document.createElement('div');
+        chip.className = `item-chip ${isUsed ? 'used' : ''} ${state.selectedPoolItemId === item.id ? 'selected-chip' : ''}`;
+        chip.innerHTML = `
+          <div class="item-emoji">${item.emoji}</div>
+          <div class="item-name">${item.name}</div>
+        `;
+
+        if (!isUsed) {
+          chip.draggable = true;
+          chip.ondragstart = (e) => {
+            e.dataTransfer.setData('text/plain', JSON.stringify({ source: 'pool', itemId: item.id }));
+          };
+          chip.onclick = () => {
+            state.selectedSlotIndex = null;
+            // Auto-place into first empty slot if user double-clicks or directly clicks, or select it
+            if (state.selectedPoolItemId === item.id) {
+              const firstEmpty = slotsArr.indexOf(null);
+              if (firstEmpty !== -1) {
+                slotsArr[firstEmpty] = item.id;
+                state.selectedPoolItemId = null;
+              }
+            } else {
+              // Convenient one-tap placement into next empty slot if preferred, or highlight
+              const firstEmpty = slotsArr.indexOf(null);
+              if (firstEmpty !== -1) {
+                slotsArr[firstEmpty] = item.id;
+                state.selectedPoolItemId = null;
+              } else {
+                state.selectedPoolItemId = item.id;
+              }
+            }
+            renderBoard(boardType);
+          };
+        }
+
+        poolEl.appendChild(chip);
+      });
+    }
+
+    // Lock Secret Arrangement
+    document.getElementById('btnLockSecret').onclick = async () => {
+      if (state.secretSlots.includes(null)) {
+        return toast(`يرجى ملء جميع الخانات الـ ${state.itemCount} قبل الاعتماد`, 'warning');
+      }
+      const uniqueCount = new Set(state.secretSlots).size;
+      if (uniqueCount !== state.itemCount) {
+        return toast('لا يُسمح بتكرار نفس العنصر', 'error');
+      }
+
+      const chosenSecret = [...state.secretSlots];
+      // Wipe visual secret board immediately
+      state.secretSlots = Array(state.itemCount).fill(null);
+      document.getElementById('secretSlots').innerHTML = '';
+
+      if (state.mode === 'local') {
+        _localSecretArrangement = chosenSecret;
+        state.attempts = [];
+        state.currentTurnIndex = 0;
+        state.status = 'playing';
+        state.winnerName = null;
+        state.revealedSecretIds = [];
+
+        await Swal.fire({
+          icon: 'success',
+          title: 'تم اعتماد الترتيب السري وإخفاؤه!',
+          text: `مرّر الجهاز الآن إلى اللاعب الأول: ${state.guessers[0].name}`,
+          background: '#0e0e0e',
+          color: '#c5a059',
+          confirmButtonText: 'بدء الدور الأول',
+          confirmButtonColor: '#c5a059'
         });
 
-        currentGamePin = pin;
-        listenToGame(pin);
-        Swal.close();
-      } catch (error) {
-        Swal.fire({ background: '#0a0a0a', color: '#ff4d6d', text: 'Error creating game.' });
-      }
-    });
-
-    // 2. Join Game
-    document.getElementById('btnJoinGame').addEventListener('click', async () => {
-      const { value: pin } = await Swal.fire({
-        title: 'Enter Arena PIN',
-        input: 'text',
-        background: '#0a0a0a', color: '#c5a059',
-        inputAttributes: { maxlength: 6, autocapitalize: 'off', autocorrect: 'off' },
-        showCancelButton: true, confirmButtonText: 'Join', confirmButtonColor: '#c5a059'
-      });
-
-      if (pin) {
-        Swal.fire({ title: 'Joining...', background: '#0a0a0a', color: '#c5a059', didOpen: () => Swal.showLoading() });
-        const gameRef = doc(db, "games", pin);
-        const gameSnap = await getDoc(gameRef);
-
-        if (gameSnap.exists()) {
-          const gameData = gameSnap.data();
-          if(gameData.status !== 'waiting') return Swal.fire({ background: '#0a0a0a', color: '#ff4d6d', text: 'Match already started!' });
-          if(gameData.players.length >= 7) return Swal.fire({ background: '#0a0a0a', color: '#ff4d6d', text: 'Arena is full (7/7).' });
-          
-          // Check if already in
-          const isAlreadyIn = gameData.players.find(p => p.uid === auth.currentUser.uid);
-          if(!isAlreadyIn) {
-            await updateDoc(gameRef, { players: arrayUnion(currentUserData) });
-          }
-          
-          currentGamePin = pin;
-          listenToGame(pin);
-          Swal.close();
-        } else {
-          Swal.fire({ background: '#0a0a0a', color: '#ff4d6d', text: 'Invalid PIN.' });
-        }
-      }
-    });
-
-    // 3. Game Listener (Real-time Sync)
-    function listenToGame(pin) {
-      if(gameUnsubscribe) gameUnsubscribe();
-      openPanel('lobbyPanel');
-
-      gameUnsubscribe = onSnapshot(doc(db, "games", pin), (docSnap) => {
-        if(!docSnap.exists()) { leaveLobby(); return; }
-        const game = docSnap.data();
-
-        if (game.status === 'waiting') {
-          // Update Lobby UI
-          document.getElementById('lobbyPin').innerText = game.pin;
-          document.getElementById('lobbyCount').innerText = `${game.players.length} / 7 Players Joined`;
-          
-          const list = document.getElementById('lobbyPlayersList');
-          list.innerHTML = '';
-          game.players.forEach(p => {
-            const isHost = p.uid === game.hostUid;
-            list.innerHTML += `
-              <div class="player-list-item">
-                <img src="${p.avatarUrl}">
-                <span>${p.username}</span>
-                ${isHost ? '<i class="fa-solid fa-crown host-crown"></i>' : ''}
-              </div>`;
+        renderActiveGame();
+      } else {
+        // Save secret in a separate Firestore document (not in public room document)
+        try {
+          Swal.fire({ title: 'جاري تشفير وحفظ الترتيب...', background: '#0e0e0e', color: '#c5a059', allowOutsideClick: false, didOpen: () => Swal.showLoading() });
+          await setDoc(doc(db, "secret_vault", state.roomPin), {
+            secretIds: chosenSecret
           });
-
-          // Show Start Button only to Host when ready (Can be modified to require exactly 7)
-          if(auth.currentUser.uid === game.hostUid && game.players.length >= 1) { // Changed to 1 for testing, should be 7
-            document.getElementById('btnStartMatch').style.display = 'block';
-          } else {
-            document.getElementById('btnStartMatch').style.display = 'none';
-          }
-
-        } else if (game.status === 'playing') {
-          // Switch to Match Panel
-          openPanel('matchPanel');
-          renderMatch(game);
+          await updateDoc(doc(db, "secret_rooms", state.roomPin), {
+            status: 'playing',
+            currentTurnIndex: 0,
+            attempts: [],
+            winnerName: null,
+            revealedSecretIds: []
+          });
+          Swal.close();
+        } catch (e) {
+          Swal.fire({ background: '#0e0e0e', color: '#ff4d6d', icon: 'error', text: 'حدث خطأ أثناء حفظ الترتيب' });
         }
-      });
-    }
-
-    // 4. Start Game & Split Teams (Host Only)
-    document.getElementById('btnStartMatch').addEventListener('click', async () => {
-      const gameRef = doc(db, "games", currentGamePin);
-      const snap = await getDoc(gameRef);
-      const game = snap.data();
-
-      // خلط اللاعبين عشوائياً (Shuffle)
-      let shuffled = game.players.sort(() => 0.5 - Math.random());
-      
-      // توزيع الفرق 4 و 3 (أو حسب العدد المتوفر للتجربة)
-      const teamA = shuffled.slice(0, Math.ceil(shuffled.length / 2));
-      const teamB = shuffled.slice(Math.ceil(shuffled.length / 2));
-
-      // اختيار كباتن عشوائياً
-      const capA = teamA.length > 0 ? teamA[Math.floor(Math.random() * teamA.length)].uid : null;
-      const capB = teamB.length > 0 ? teamB[Math.floor(Math.random() * teamB.length)].uid : null;
-
-      await updateDoc(gameRef, {
-        status: 'playing',
-        teamA: teamA,
-        teamB: teamB,
-        captains: { teamA: capA, teamB: capB },
-        currentRound: 1,
-        roundState: 'intro'
-      });
-    });
-
-    // 5. Render Match (Scoreboard & Engine)
-    function renderMatch(game) {
-      // تحديث لوحة النتائج (Scoreboard)
-      document.getElementById('scoreTeamA').innerText = game.scores.teamA;
-      document.getElementById('scoreTeamB').innerText = game.scores.teamB;
-      document.getElementById('roundNumber').innerText = game.currentRound;
-
-      // تحديد فريقي لمعرفة الألوان والتفاصيل
-      const myTeam = game.teamA.find(p => p.uid === auth.currentUser.uid) ? 'A' : (game.teamB.find(p => p.uid === auth.currentUser.uid) ? 'B' : 'Spectator');
-      const isCaptain = game.captains.teamA === auth.currentUser.uid || game.captains.teamB === auth.currentUser.uid;
-
-      if(game.roundState === 'intro') {
-        document.getElementById('roundTitle').innerText = "الجولة الأولى: جاوب - اسرق - خدّع";
-        document.getElementById('roundDesc').innerText = "سيتم طرح سؤال. يجب على فريقك التصويت سراً على قرار: إجابة صحيحة، سرقة نقاط الخصم، أو خداعهم بإجابة خاطئة.";
-        
-        // إظهار زر الاستعداد للجميع
-        document.getElementById('btnReady').style.display = 'inline-block';
       }
-      
-      // هنا سنضيف لاحقاً منطق الجولات وتحديث الواجهات...
+    };
+
+    // ==========================================
+    // 7. GAMEPLAY, EVALUATION & TURN ROTATION
+    // ==========================================
+    function renderActiveGame() {
+      switchPanel('gamePanel');
+      const currentGuesser = state.guessers[state.currentTurnIndex];
+      document.getElementById('currentTurnName').innerText = currentGuesser.name;
+      document.getElementById('attemptCounterBadge').innerText = `المحاولة #${state.attempts.length + 1}`;
+      document.getElementById('organizerBadge').innerHTML = `<i class="fa-solid fa-crown"></i> المنظّم: ${state.organizerName}`;
+
+      // Show last attempt feedback if exists
+      const banner = document.getElementById('lastResultBanner');
+      if (state.attempts.length > 0) {
+        const last = state.attempts[state.attempts.length - 1];
+        banner.style.display = 'block';
+        document.getElementById('lastResultPlayer').innerText = `نتيجة محاولة (${last.playerName})`;
+        document.getElementById('lastResultScore').innerText = `${last.correctCount} / ${state.itemCount}`;
+      } else {
+        banner.style.display = 'none';
+      }
+
+      // Check permissions (Local vs Online)
+      const isMyTurn = state.mode === 'local' || (currentGuesser.uid === currentUser.uid);
+      const isOrganizer = state.mode === 'local' || (state.organizerUid === currentUser.uid);
+
+      document.getElementById('organizerControls').style.display = isOrganizer ? 'block' : 'none';
+
+      if (isMyTurn) {
+        document.getElementById('playerBoardArea').style.display = 'block';
+        document.getElementById('onlineWaitTurnArea').style.display = 'none';
+        if (state.attemptSlots.length !== state.itemCount) {
+          state.attemptSlots = Array(state.itemCount).fill(null);
+        }
+        renderBoard('attempt');
+      } else {
+        document.getElementById('playerBoardArea').style.display = 'none';
+        document.getElementById('onlineWaitTurnArea').style.display = 'block';
+        document.getElementById('waitTurnTitle').innerText = `الدور الآن عند: ${currentGuesser.name}`;
+      }
+
+      renderAttemptsHistory('attemptsHistoryList');
     }
 
-    window.leaveLobby = () => {
-      if(gameUnsubscribe) gameUnsubscribe();
-      currentGamePin = null;
-      openPanel('homePanel');
+    // Core Evaluation Algorithm (Exact Position Match Only)
+    function evaluateArrangement(secretArr, attemptArr) {
+      let correctPositions = 0;
+      for (let i = 0; i < secretArr.length; i++) {
+        if (secretArr[i] === attemptArr[i]) {
+          correctPositions++;
+        }
+      }
+      return correctPositions;
+    }
+
+    // Submit Attempt
+    document.getElementById('btnSubmitAttempt').onclick = async () => {
+      if (state.status !== 'playing') return;
+      if (state.attemptSlots.includes(null)) {
+        return toast(`يجب ملء جميع الخانات الـ ${state.itemCount} قبل التأكيد`, 'warning');
+      }
+      if (new Set(state.attemptSlots).size !== state.itemCount) {
+        return toast('يوجد عنصر مكرر، يرجى تصحيح الترتيب', 'error');
+      }
+
+      const currentGuesser = state.guessers[state.currentTurnIndex];
+      const submittedIds = [...state.attemptSlots];
+
+      if (state.mode === 'local') {
+        const correctCount = evaluateArrangement(_localSecretArrangement, submittedIds);
+        const attemptRecord = {
+          attemptNum: state.attempts.length + 1,
+          playerName: currentGuesser.name,
+          playerUid: currentGuesser.uid,
+          arrangementIds: submittedIds,
+          correctCount
+        };
+        state.attempts.push(attemptRecord);
+
+        // Reset slots for next player
+        state.attemptSlots = Array(state.itemCount).fill(null);
+        state.selectedPoolItemId = null;
+        state.selectedSlotIndex = null;
+
+        if (correctCount === state.itemCount) {
+          // WIN!
+          state.status = 'finished';
+          state.winnerName = currentGuesser.name;
+          state.revealedSecretIds = [..._localSecretArrangement];
+          _localSecretArrangement = [];
+          renderWinScreen();
+        } else {
+          // Advance Turn
+          state.currentTurnIndex = (state.currentTurnIndex + 1) % state.guessers.length;
+          const nextPlayer = state.guessers[state.currentTurnIndex];
+          await Swal.fire({
+            title: `النتيجة: ${correctCount} من ${state.itemCount}`,
+            text: `يوجد ${correctCount} عناصر في مواقعها الصحيحة. الدور التالي: ${nextPlayer.name}`,
+            icon: correctCount > 0 ? 'info' : 'warning',
+            background: '#0e0e0e',
+            color: '#c5a059',
+            confirmButtonText: 'متابعة',
+            confirmButtonColor: '#c5a059'
+          });
+          renderActiveGame();
+        }
+      } else {
+        // Online Mode Evaluation
+        try {
+          Swal.fire({ title: 'جاري التحقق...', background: '#0e0e0e', color: '#c5a059', allowOutsideClick: false, didOpen: () => Swal.showLoading() });
+          const vaultSnap = await getDoc(doc(db, "secret_vault", state.roomPin));
+          const secretIds = vaultSnap.data().secretIds;
+          const correctCount = evaluateArrangement(secretIds, submittedIds);
+
+          const attemptRecord = {
+            attemptNum: state.attempts.length + 1,
+            playerName: currentGuesser.name,
+            playerUid: currentGuesser.uid,
+            arrangementIds: submittedIds,
+            correctCount
+          };
+
+          const updatedAttempts = [...state.attempts, attemptRecord];
+          state.attemptSlots = Array(state.itemCount).fill(null);
+
+          if (correctCount === state.itemCount) {
+            await updateDoc(doc(db, "secret_rooms", state.roomPin), {
+              attempts: updatedAttempts,
+              status: 'finished',
+              winnerName: currentGuesser.name,
+              revealedSecretIds: secretIds
+            });
+          } else {
+            const nextIndex = (state.currentTurnIndex + 1) % state.guessers.length;
+            await updateDoc(doc(db, "secret_rooms", state.roomPin), {
+              attempts: updatedAttempts,
+              currentTurnIndex: nextIndex
+            });
+          }
+          Swal.close();
+        } catch (e) {
+          Swal.fire({ background: '#0e0e0e', color: '#ff4d6d', icon: 'error', text: 'حدث خطأ أثناء إرسال المحاولة' });
+        }
+      }
+    };
+
+    // Force End Round by Organizer
+    document.getElementById('btnForceEndRound').onclick = async () => {
+      const res = await Swal.fire({
+        title: 'إنهاء الجولة؟',
+        text: 'سيتم إيقاف المحاولات وكشف الترتيب السري للجميع.',
+        icon: 'warning',
+        showCancelButton: true,
+        confirmButtonText: 'نعم، أنهِ الجولة',
+        cancelButtonText: 'تراجع',
+        background: '#0e0e0e',
+        color: '#c5a059',
+        confirmButtonColor: '#ff4d6d'
+      });
+      if (!res.isConfirmed) return;
+
+      if (state.mode === 'local') {
+        state.status = 'finished';
+        state.winnerName = null;
+        state.revealedSecretIds = [..._localSecretArrangement];
+        _localSecretArrangement = [];
+        renderWinScreen();
+      } else {
+        const vaultSnap = await getDoc(doc(db, "secret_vault", state.roomPin));
+        await updateDoc(doc(db, "secret_rooms", state.roomPin), {
+          status: 'finished',
+          winnerName: null,
+          revealedSecretIds: vaultSnap.data().secretIds
+        });
+      }
+    };
+
+    function renderAttemptsHistory(containerId) {
+      const listEl = document.getElementById(containerId);
+      if (containerId === 'attemptsHistoryList') {
+        document.getElementById('totalAttemptsText').innerText = `${state.attempts.length} محاولات`;
+      }
+
+      if (state.attempts.length === 0) {
+        listEl.innerHTML = `<p style="text-align:center; color:var(--text-muted); font-size:13px; padding:15px;">لا توجد محاولات مسجلة.</p>`;
+        return;
+      }
+
+      // Show latest first
+      const reversed = [...state.attempts].reverse();
+      listEl.innerHTML = reversed.map(att => {
+        const itemsHtml = att.arrangementIds.map((id, i) => {
+          const item = state.activeItems.find(x => x.id === id) || { emoji: '❓', name: id };
+          return `<span class="mini-badge" title="${i + 1}: ${item.name}">${item.emoji} ${item.name}</span>`;
+        }).join('');
+
+        const isPerfect = att.correctCount === state.itemCount;
+        return `
+          <div class="history-card">
+            <div class="history-meta">
+              <div class="history-player">#${att.attemptNum} • ${att.playerName}</div>
+              <div class="history-items">${itemsHtml}</div>
+            </div>
+            <div class="history-score ${isPerfect ? 'perfect' : ''}">${att.correctCount} / ${state.itemCount}</div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    // ==========================================
+    // 8. WIN SCREEN & REPLAY OPTIONS
+    // ==========================================
+    function renderWinScreen() {
+      switchPanel('winPanel');
+      if (state.winnerName) {
+        document.getElementById('winHeadline').innerText = `فاز ${state.winnerName}!`;
+        document.getElementById('winSubtext').innerText = `اكتشف الترتيب السري بالكامل (${state.itemCount}/${state.itemCount}) في المحاولة رقم ${state.attempts.length}`;
+      } else {
+        document.getElementById('winHeadline').innerText = `انتهت الجولة`;
+        document.getElementById('winSubtext').innerText = `قام المنظّم بإنهاء الجولة وكشف الترتيب السري`;
+      }
+
+      const revealEl = document.getElementById('secretRevealContainer');
+      revealEl.innerHTML = state.revealedSecretIds.map((id, idx) => {
+        const item = state.activeItems.find(x => x.id === id) || { emoji: '❓', name: id };
+        return `
+          <div class="reveal-card">
+            <div class="pos">#${idx + 1}</div>
+            <div class="item-emoji" style="margin: 4px 0;">${item.emoji}</div>
+            <div class="item-name">${item.name}</div>
+          </div>
+        `;
+      }).join('');
+
+      renderAttemptsHistory('winHistoryList');
+
+      const canControlReplay = state.mode === 'local' || (state.organizerUid === currentUser.uid);
+      document.getElementById('replayControlsArea').style.display = canControlReplay ? 'block' : 'none';
+    }
+
+    window.replaySameSettings = async () => {
+      if (state.mode === 'local') {
+        openSecretSelectionScreen();
+      } else {
+        await updateDoc(doc(db, "secret_rooms", state.roomPin), {
+          status: 'secret_select',
+          currentTurnIndex: 0,
+          attempts: [],
+          winnerName: null,
+          revealedSecretIds: []
+        });
+      }
+    };
+
+    window.replayEditSetup = async () => {
+      if (state.mode === 'local') {
+        openSetup('local');
+      } else {
+        await updateDoc(doc(db, "secret_rooms", state.roomPin), {
+          status: 'lobby',
+          currentTurnIndex: 0,
+          attempts: [],
+          winnerName: null,
+          revealedSecretIds: []
+        });
+      }
     };
   </script>
 </body>
