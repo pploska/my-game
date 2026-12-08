@@ -1,1106 +1,476 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-  <title>The Arena | اكتشاف الترتيب السري</title>
-  
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-  
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>اكتشاف الترتيب السري</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --bg-color: #050505;
-      --panel-bg: rgba(12, 12, 12, 0.92);
-      --card-bg: #141414;
-      --gold: #c5a059;
-      --gold-light: #e6c685;
-      --gold-muted: rgba(197, 160, 89, 0.35);
-      --text-main: #ffffff;
-      --text-muted: #9a9a9a;
-      --border-color: #262626;
-      --input-bg: #0c0c0c;
-      --success: #2ecc71;
-      --danger: #ff4d6d;
-      --glow-gold: rgba(197, 160, 89, 0.35);
+      --bg: #070709;
+      --surface: #121217;
+      --surface-2: #191922;
+      --border: #282836;
+      --gold: #d4af37;
+      --gold-soft: rgba(212, 175, 55, 0.16);
+      --text: #f5f5f7;
+      --muted: #9b9ba8;
+      --ok: #22c55e;
+      --err: #ef4444;
     }
 
-    *, *::before, *::after {
-      margin: 0;
-      padding: 0;
-      box-sizing: border-box;
-      -webkit-tap-highlight-color: transparent;
-    }
-
-    html, body {
-      width: 100%;
-      max-width: 100%;
-      overflow-x: hidden;
-    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
 
     body {
-      min-height: 100vh;
-      background-image: 
-        linear-gradient(to bottom, rgba(5, 5, 5, 0.55) 0%, rgba(5, 5, 5, 0.85) 100%),
-        url('bg.jpg');
-      background-size: cover;
-      background-position: center center;
-      background-attachment: fixed;
-      background-color: var(--bg-color);
       font-family: 'Cairo', sans-serif;
-      color: var(--text-main);
-      display: flex;
-      flex-direction: column;
-      padding: 16px;
+      background: radial-gradient(circle at top, #1b160b 0%, var(--bg) 55%);
+      color: var(--text);
+      min-height: 100vh;
+      padding: 18px;
     }
 
-    .top-bar {
-      width: 100%;
+    .wrap {
       max-width: 720px;
-      margin: 0 auto 18px auto;
+      margin: 0 auto;
+    }
+
+    .topbar {
       display: none;
       justify-content: space-between;
       align-items: center;
-      background: var(--panel-bg);
-      backdrop-filter: blur(14px);
-      -webkit-backdrop-filter: blur(14px);
-      border: 1px solid var(--border-color);
-      border-radius: 18px;
-      padding: 10px 18px;
-      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.75);
-      z-index: 50;
-    }
-    body.is-logged-in .top-bar { display: flex; }
-
-    .user-profile-trigger {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      cursor: pointer;
-      padding: 4px 8px;
-      border-radius: 12px;
-      transition: 0.25s;
-    }
-    .user-profile-trigger:hover {
-      background: rgba(197, 160, 89, 0.08);
-    }
-    .avatar-crown-wrap {
-      position: relative;
-      display: inline-flex;
-    }
-    .avatar-crown-wrap img {
-      width: 44px;
-      height: 44px;
-      border-radius: 50%;
-      border: 2px solid var(--gold);
-      object-fit: cover;
-      box-shadow: 0 0 12px var(--glow-gold);
-    }
-    .mini-crown {
-      position: absolute;
-      top: -8px;
-      right: -6px;
-      color: var(--gold);
-      font-size: 13px;
-      transform: rotate(18deg);
-      filter: drop-shadow(0 0 4px rgba(0,0,0,0.9));
-    }
-    .user-meta .name {
-      font-weight: 800;
-      font-size: 15px;
-      color: var(--text-main);
-      line-height: 1.2;
-    }
-    .user-meta .tag {
-      font-size: 11px;
-      color: var(--gold);
-    }
-
-    .nav-actions {
-      display: flex;
-      gap: 8px;
-    }
-    .icon-btn {
-      background: var(--input-bg);
-      border: 1px solid var(--border-color);
-      color: var(--text-muted);
-      width: 40px;
-      height: 40px;
-      border-radius: 12px;
-      cursor: pointer;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      transition: 0.25s;
-      font-size: 15px;
-    }
-    .icon-btn:hover {
-      border-color: var(--gold);
-      color: var(--gold);
-      box-shadow: 0 0 12px var(--glow-gold);
-    }
-
-    .app-container {
-      width: 100%;
-      max-width: 720px;
-      margin: auto;
-      position: relative;
-      z-index: 10;
-    }
-
-    .panel {
-      display: none;
-      width: 100%;
-      background: var(--panel-bg);
-      backdrop-filter: blur(16px);
-      -webkit-backdrop-filter: blur(16px);
-      border: 1px solid var(--border-color);
-      border-radius: 24px;
-      padding: 30px 24px;
-      box-shadow: 0 22px 55px rgba(0, 0, 0, 0.88);
-      position: relative;
-    }
-    .panel::before {
-      content: '';
-      position: absolute;
-      top: 0;
-      left: 50%;
-      transform: translateX(-50%);
-      width: 55%;
-      height: 2px;
-      background: linear-gradient(90deg, transparent, var(--gold), transparent);
-    }
-    .panel.show {
-      display: block;
-      animation: panelEnter 0.35s cubic-bezier(0.22, 1, 0.36, 1) forwards;
-    }
-
-    @keyframes panelEnter {
-      from { opacity: 0; transform: translateY(14px); }
-      to { opacity: 1; transform: translateY(0); }
-    }
-
-    .panel-header {
-      text-align: center;
-      margin-bottom: 24px;
-    }
-    .panel-header h1, .panel-header h2 {
-      color: var(--gold);
-      font-size: 26px;
-      font-weight: 800;
-      margin-bottom: 6px;
-      letter-spacing: 0.3px;
-    }
-    .panel-header p {
-      color: var(--text-muted);
-      font-size: 14px;
-    }
-
-    .form-group {
-      margin-bottom: 16px;
-      text-align: right;
-    }
-    .form-group label {
-      display: block;
-      font-size: 13px;
-      color: #cccccc;
-      margin-bottom: 6px;
-      font-weight: 600;
-    }
-    .input-box {
-      display: flex;
-      align-items: center;
-      background: var(--input-bg);
-      border: 1px solid var(--border-color);
-      border-radius: 12px;
-      padding: 0 14px;
-      height: 50px;
-      transition: 0.25s;
-    }
-    .input-box:focus-within {
-      border-color: var(--gold);
-      box-shadow: 0 0 12px rgba(197, 160, 89, 0.14);
-    }
-    .input-box i {
-      color: var(--text-muted);
-      margin-left: 10px;
-      width: 18px;
-      text-align: center;
-    }
-    .input-box input {
-      flex: 1;
-      background: transparent;
-      border: none;
-      color: var(--text-main);
-      font-family: 'Cairo', sans-serif;
-      font-size: 14px;
-      outline: none;
-      width: 100%;
-    }
-
-    .btn-gold {
-      width: 100%;
-      height: 50px;
-      background: linear-gradient(135deg, #d8b467 0%, #9b772e 100%);
-      border: none;
-      border-radius: 12px;
-      color: #050505;
-      font-family: 'Cairo', sans-serif;
-      font-size: 16px;
-      font-weight: 800;
-      cursor: pointer;
-      transition: 0.25s;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
-      margin-top: 12px;
-    }
-    .btn-gold:hover:not(:disabled) {
-      filter: brightness(1.08);
-      transform: translateY(-1px);
-      box-shadow: 0 8px 22px var(--glow-gold);
-    }
-    .btn-gold:disabled {
-      opacity: 0.45;
-      cursor: not-allowed;
-    }
-
-    .btn-outline {
-      width: 100%;
-      height: 48px;
-      background: var(--input-bg);
-      border: 1px solid var(--border-color);
-      border-radius: 12px;
-      color: var(--text-main);
-      font-family: 'Cairo', sans-serif;
-      font-size: 15px;
-      font-weight: 600;
-      cursor: pointer;
-      transition: 0.25s;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
-      margin-top: 10px;
-    }
-    .btn-outline:hover:not(:disabled) {
-      border-color: var(--gold);
-      color: var(--gold);
-    }
-
-    .btn-danger {
-      border-color: rgba(255, 77, 109, 0.35);
-      color: var(--danger);
-    }
-    .btn-danger:hover {
-      background: rgba(255, 77, 109, 0.12);
-      border-color: var(--danger);
-      color: var(--danger);
-    }
-
-    .avatars-grid {
-      display: flex;
-      justify-content: center;
       gap: 10px;
-      margin-bottom: 18px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 10px 14px;
+      margin-bottom: 16px;
       flex-wrap: wrap;
     }
-    .avatar-choice {
-      width: 56px;
-      height: 56px;
-      border-radius: 50%;
-      border: 2px solid var(--border-color);
-      cursor: pointer;
-      overflow: hidden;
-      transition: 0.25s;
-      position: relative;
-    }
-    .avatar-choice img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      filter: grayscale(65%) brightness(0.65);
-      transition: 0.25s;
-    }
-    .avatar-choice.selected {
-      border-color: var(--gold);
-      transform: scale(1.12);
-      box-shadow: 0 0 16px var(--glow-gold);
-    }
-    .avatar-choice.selected img {
-      filter: grayscale(0%) brightness(1.05);
-    }
+    .topbar.show { display: flex; }
 
-    .mode-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 14px;
-      margin-bottom: 14px;
-    }
-    @media (max-width: 540px) {
-      .mode-grid { grid-template-columns: 1fr; }
-    }
-    .mode-card {
-      background: var(--card-bg);
-      border: 1px solid var(--border-color);
-      border-radius: 18px;
-      padding: 22px 16px;
-      text-align: center;
-      cursor: pointer;
-      transition: 0.25s;
-    }
-    .mode-card:hover {
-      border-color: var(--gold);
-      background: rgba(197, 160, 89, 0.07);
-      transform: translateY(-2px);
-    }
-    .mode-card i {
-      font-size: 30px;
-      color: var(--gold);
-      margin-bottom: 10px;
-    }
-    .mode-card h3 {
-      font-size: 16px;
-      font-weight: 800;
-      margin-bottom: 4px;
-    }
-    .mode-card p {
-      font-size: 12px;
-      color: var(--text-muted);
-      line-height: 1.5;
-    }
-
-    .pin-container {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 12px;
-      background: var(--input-bg);
-      border: 1px dashed var(--gold);
-      border-radius: 16px;
-      padding: 14px 18px;
-      margin: 14px 0 20px 0;
-    }
-    .pin-code {
-      font-family: 'Playfair Display', serif;
-      font-size: 36px;
-      font-weight: 700;
-      letter-spacing: 7px;
-      color: var(--gold);
-      direction: ltr;
-    }
-    .copy-pin-btn {
-      background: rgba(197, 160, 89, 0.15);
-      border: 1px solid var(--gold-muted);
-      color: var(--gold);
-      padding: 8px 14px;
-      border-radius: 10px;
-      font-family: 'Cairo', sans-serif;
-      font-size: 13px;
-      font-weight: 700;
-      cursor: pointer;
-      transition: 0.2s;
-    }
-    .copy-pin-btn:hover {
-      background: var(--gold);
-      color: #000;
-    }
-
-    .players-list {
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-      margin-bottom: 16px;
-    }
-    .player-item {
+    .user-info {
       display: flex;
       align-items: center;
       gap: 10px;
-      background: var(--input-bg);
-      border: 1px solid var(--border-color);
-      border-radius: 12px;
-      padding: 8px 12px;
+      font-weight: 700;
+      font-size: 14px;
     }
-    .player-item img {
+
+    .avatar-dot {
       width: 34px;
       height: 34px;
       border-radius: 50%;
-      border: 1px solid var(--gold-muted);
-      object-fit: cover;
-    }
-    .player-item .order-badge {
-      width: 24px;
-      height: 24px;
-      border-radius: 50%;
-      background: rgba(197, 160, 89, 0.15);
+      display: grid;
+      place-items: center;
+      background: var(--gold-soft);
+      border: 1px solid var(--gold);
       color: var(--gold);
-      font-size: 12px;
       font-weight: 800;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      flex-shrink: 0;
     }
-    .player-item input {
-      flex: 1;
-      background: transparent;
-      border: none;
-      color: #fff;
+
+    .card {
+      display: none;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 22px;
+      box-shadow: 0 16px 40px rgba(0, 0, 0, 0.55);
+    }
+    .card.show { display: block; }
+
+    h1, h2, h3 { color: var(--gold); margin-bottom: 8px; }
+    .sub { color: var(--muted); font-size: 14px; margin-bottom: 18px; }
+
+    .field { margin-bottom: 12px; }
+    label { display: block; font-size: 13px; color: #d4d4de; margin-bottom: 5px; font-weight: 600; }
+
+    input, select {
+      width: 100%;
+      padding: 11px 13px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--text);
       font-family: 'Cairo', sans-serif;
       font-size: 14px;
       outline: none;
     }
-    .online-dot {
-      width: 9px;
-      height: 9px;
-      border-radius: 50%;
-      background: var(--success);
-      box-shadow: 0 0 8px var(--success);
-      flex-shrink: 0;
-    }
-    .mini-btn {
-      background: #1a1a1a;
-      border: 1px solid #2e2e2e;
-      color: #ccc;
-      width: 30px;
-      height: 30px;
-      border-radius: 8px;
-      cursor: pointer;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 12px;
-      transition: 0.2s;
-    }
-    .mini-btn:hover { border-color: var(--gold); color: var(--gold); }
-    .mini-btn.active-crown {
-      background: var(--gold);
-      color: #000;
-      border-color: var(--gold);
-    }
+    input:focus, select:focus { border-color: var(--gold); }
 
-    .pills-grid {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 8px;
-      margin-bottom: 14px;
-    }
-    .pills-grid.cols-3 { grid-template-columns: repeat(3, 1fr); }
-    .choice-pill {
-      background: var(--input-bg);
-      border: 1px solid var(--border-color);
-      border-radius: 12px;
-      padding: 10px 8px;
-      text-align: center;
-      cursor: pointer;
-      font-size: 13px;
-      font-weight: 700;
-      transition: 0.2s;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 6px;
-    }
-    .choice-pill.active {
-      border-color: var(--gold);
-      background: rgba(197, 160, 89, 0.14);
-      color: var(--gold);
-    }
-
-    .status-header {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      background: var(--input-bg);
-      border: 1px solid var(--border-color);
-      border-radius: 16px;
-      padding: 12px 16px;
-      margin-bottom: 16px;
-      flex-wrap: wrap;
-      gap: 10px;
-    }
-    .turn-box {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-    }
-    .turn-box img {
-      width: 38px;
-      height: 38px;
-      border-radius: 50%;
-      border: 2px solid var(--success);
-      object-fit: cover;
-    }
-    .pill-tag {
-      background: rgba(197, 160, 89, 0.12);
-      border: 1px solid var(--gold-muted);
-      color: var(--gold);
-      padding: 4px 12px;
-      border-radius: 20px;
-      font-size: 12px;
-      font-weight: 700;
-    }
-
-    .section-row-label {
-      font-size: 13px;
-      color: var(--text-muted);
-      margin-bottom: 8px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-    }
-
-    .slots-grid, .pool-grid {
-      display: grid;
-      gap: 8px;
-      margin-bottom: 18px;
-    }
-    .slots-grid.cols-4, .pool-grid.cols-4 { grid-template-columns: repeat(4, 1fr); }
-    .slots-grid.cols-5, .pool-grid.cols-5 { grid-template-columns: repeat(5, 1fr); }
-    .slots-grid.cols-6, .pool-grid.cols-6 { grid-template-columns: repeat(6, 1fr); }
-
-    @media (max-width: 520px) {
-      .slots-grid.cols-6, .pool-grid.cols-6 { grid-template-columns: repeat(3, 1fr); }
-      .slots-grid.cols-5, .pool-grid.cols-5 { grid-template-columns: repeat(3, 1fr); }
-    }
-
-    .slot-card {
-      aspect-ratio: 1 / 1.12;
-      background: var(--input-bg);
-      border: 2px dashed #333;
-      border-radius: 16px;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      position: relative;
-      cursor: pointer;
-      transition: transform 0.2s, border-color 0.2s, background 0.2s;
-      padding: 8px 4px;
-      user-select: none;
-    }
-    .slot-card.drag-over {
-      border-color: var(--gold);
-      background: rgba(197, 160, 89, 0.15);
-      transform: scale(1.04);
-    }
-    .slot-card.filled {
-      border-style: solid;
-      border-color: var(--gold-muted);
-      background: linear-gradient(160deg, #1b1812 0%, #0f0f0f 100%);
-      box-shadow: 0 6px 16px rgba(0,0,0,0.5);
-    }
-    .slot-card.selected-slot {
-      border-color: #ffffff;
-      box-shadow: 0 0 16px rgba(255, 255, 255, 0.35);
-      transform: translateY(-2px);
-    }
-    .slot-num {
-      position: absolute;
-      top: 6px;
-      right: 8px;
-      font-size: 11px;
-      font-weight: 800;
-      color: var(--gold);
-      opacity: 0.8;
-    }
-    .slot-clear-btn {
-      position: absolute;
-      top: 5px;
-      left: 6px;
-      width: 20px;
-      height: 20px;
-      border-radius: 50%;
-      background: rgba(255, 77, 109, 0.18);
-      color: var(--danger);
-      border: none;
-      font-size: 10px;
-      cursor: pointer;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      transition: 0.2s;
-    }
-    .slot-clear-btn:hover {
-      background: var(--danger);
-      color: #fff;
-    }
-
-    .pool-grid {
-      background: rgba(8, 8, 8, 0.85);
-      border: 1px solid var(--border-color);
-      border-radius: 18px;
-      padding: 12px;
-    }
-    .asset-card {
-      aspect-ratio: 1 / 1.08;
-      background: linear-gradient(145deg, #1a1a1a, #101010);
-      border: 1px solid #2b2b2b;
-      border-radius: 14px;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      cursor: grab;
-      transition: 0.2s;
-      padding: 8px 4px;
-      user-select: none;
-    }
-    .asset-card:hover:not(.in-use) {
-      border-color: var(--gold);
-      transform: translateY(-3px);
-      box-shadow: 0 6px 15px rgba(197, 160, 89, 0.18);
-    }
-    .asset-card.selected-asset {
-      border: 2px solid var(--gold);
-      background: rgba(197, 160, 89, 0.16);
-      box-shadow: 0 0 18px var(--glow-gold);
-      transform: scale(1.05);
-    }
-    .asset-card.in-use {
-      opacity: 0.22;
-      cursor: not-allowed;
-      filter: grayscale(100%);
-    }
-
-    .svg-icon-wrap {
-      width: 38px;
-      height: 38px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      margin-bottom: 4px;
-      filter: drop-shadow(0 4px 6px rgba(0, 0, 0, 0.65));
-    }
-    .svg-icon-wrap svg {
+    .btn {
       width: 100%;
-      height: 100%;
-    }
-    .asset-label {
-      font-size: 11px;
+      padding: 11px 16px;
+      border-radius: 10px;
+      border: 1px solid transparent;
+      font-family: 'Cairo', sans-serif;
+      font-size: 14px;
       font-weight: 700;
-      color: #e5e5e5;
-      text-align: center;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-      max-width: 95%;
+      cursor: pointer;
+      transition: 0.18s;
+      margin-top: 8px;
     }
+    .btn:disabled { opacity: 0.5; cursor: not-allowed; }
+    .btn-gold { background: var(--gold); color: #09090b; }
+    .btn-gold:hover:not(:disabled) { filter: brightness(1.07); }
+    .btn-ghost { background: var(--surface-2); color: var(--text); border-color: var(--border); }
+    .btn-ghost:hover:not(:disabled) { border-color: var(--gold); color: var(--gold); }
+    .btn-danger { background: rgba(239, 68, 68, 0.14); color: #fca5a5; border-color: rgba(239, 68, 68, 0.35); }
+    .btn-sm { width: auto; padding: 7px 12px; font-size: 12px; margin-top: 0; }
 
-    .result-banner {
-      display: none;
-      background: linear-gradient(135deg, rgba(197, 160, 89, 0.2), rgba(14, 14, 14, 0.96));
-      border: 1px solid var(--gold);
-      border-radius: 16px;
-      padding: 14px;
-      text-align: center;
-      margin-bottom: 16px;
-      animation: popScale 0.35s ease;
+    .row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    @media (max-width: 520px) { .row-2 { grid-template-columns: 1fr; } }
+
+    .code-box {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: var(--surface-2);
+      border: 1px dashed var(--gold);
+      border-radius: 12px;
+      padding: 12px 16px;
+      margin: 14px 0;
     }
-    @keyframes popScale {
-      from { transform: scale(0.92); opacity: 0; }
-      to { transform: scale(1); opacity: 1; }
-    }
-    .result-banner .big-num {
-      font-size: 30px;
+    .code-val {
+      font-size: 26px;
       font-weight: 800;
+      letter-spacing: 5px;
       color: var(--gold);
-      line-height: 1.2;
+      direction: ltr;
     }
 
-    .history-box {
-      margin-top: 20px;
-      border-top: 1px solid var(--border-color);
-      padding-top: 16px;
+    .players-box { display: flex; flex-direction: column; gap: 8px; margin: 12px 0 16px; }
+    .player-chip {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 9px 12px;
+      font-size: 14px;
     }
-    .history-scroll {
+    .badge {
+      font-size: 11px;
+      padding: 2px 8px;
+      border-radius: 99px;
+      background: var(--gold-soft);
+      color: var(--gold);
+      font-weight: 700;
+    }
+
+    .slots, .pool {
+      display: grid;
+      gap: 8px;
+      margin: 10px 0 16px;
+    }
+    .cols-4 { grid-template-columns: repeat(4, 1fr); }
+    .cols-5 { grid-template-columns: repeat(5, 1fr); }
+    .cols-6 { grid-template-columns: repeat(6, 1fr); }
+    @media (max-width: 520px) {
+      .cols-5, .cols-6 { grid-template-columns: repeat(3, 1fr); }
+    }
+
+    .slot, .piece {
+      min-height: 82px;
+      border-radius: 12px;
       display: flex;
       flex-direction: column;
-      gap: 10px;
-      max-height: 290px;
-      overflow-y: auto;
-      padding-left: 4px;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      padding: 6px;
+      position: relative;
+      user-select: none;
+      cursor: pointer;
     }
-    .attempt-row {
-      background: var(--input-bg);
-      border: 1px solid var(--border-color);
-      border-radius: 14px;
-      padding: 10px 12px;
+
+    .slot {
+      background: var(--surface-2);
+      border: 2px dashed #343446;
+    }
+    .slot.filled {
+      border-style: solid;
+      border-color: var(--gold);
+      background: #1d190f;
+    }
+    .slot.picked {
+      outline: 2px solid #fff;
+    }
+    .slot-n {
+      position: absolute;
+      top: 4px;
+      right: 7px;
+      font-size: 11px;
+      color: var(--muted);
+      font-weight: 700;
+    }
+
+    .piece {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+    }
+    .piece:hover:not(.used) { border-color: var(--gold); }
+    .piece.picked { border-color: var(--gold); background: var(--gold-soft); }
+    .piece.used { opacity: 0.25; cursor: not-allowed; }
+
+    .piece svg, .slot svg { width: 32px; height: 32px; }
+    .piece-name { font-size: 11px; font-weight: 700; text-align: center; }
+
+    .status-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px 14px;
+      margin-bottom: 14px;
+      font-size: 13px;
+    }
+
+    .attempts-list { display: flex; flex-direction: column; gap: 8px; margin-top: 12px; }
+    .attempt-item {
       display: flex;
       justify-content: space-between;
       align-items: center;
       gap: 10px;
-    }
-    .attempt-user {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      margin-bottom: 6px;
-    }
-    .attempt-user img {
-      width: 24px;
-      height: 24px;
-      border-radius: 50%;
-      border: 1px solid var(--gold-muted);
-      object-fit: cover;
-    }
-    .attempt-user span {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 9px 12px;
       font-size: 13px;
-      font-weight: 700;
-      color: var(--gold);
     }
-    .attempt-sequence {
-      display: flex;
-      gap: 5px;
-      flex-wrap: wrap;
-    }
-    .seq-chip {
-      background: #171717;
-      border: 1px solid #2b2b2b;
-      border-radius: 8px;
-      padding: 3px 7px;
+    .attempt-seq { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 4px; }
+    .seq-tag {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 2px 6px;
       font-size: 11px;
       display: inline-flex;
       align-items: center;
-      gap: 4px;
-      color: #ddd;
+      gap: 3px;
     }
-    .seq-chip svg {
-      width: 14px;
-      height: 14px;
-    }
-    .attempt-score-badge {
-      background: rgba(197, 160, 89, 0.14);
-      border: 1px solid var(--gold-muted);
-      color: var(--gold);
+    .seq-tag svg { width: 13px; height: 13px; }
+    .score-pill {
       font-weight: 800;
-      font-size: 16px;
-      padding: 8px 12px;
-      border-radius: 12px;
+      color: var(--gold);
+      background: var(--gold-soft);
+      padding: 5px 10px;
+      border-radius: 8px;
       white-space: nowrap;
     }
-    .attempt-score-badge.win {
-      background: rgba(46, 204, 113, 0.18);
-      border-color: var(--success);
-      color: var(--success);
-    }
+    .score-pill.win { color: var(--ok); background: rgba(34, 197, 94, 0.15); }
 
-    .reveal-grid {
-      display: flex;
-      justify-content: center;
-      gap: 10px;
-      flex-wrap: wrap;
-      margin: 18px 0;
-    }
-    .reveal-item {
-      background: linear-gradient(160deg, #1f1a10, #0e0e0e);
-      border: 1px solid var(--gold);
-      border-radius: 14px;
+    .msg-box {
       padding: 10px 12px;
-      text-align: center;
-      min-width: 74px;
-      box-shadow: 0 6px 18px rgba(0,0,0,0.6);
+      border-radius: 10px;
+      font-size: 13px;
+      margin-top: 10px;
+      display: none;
+      word-break: break-word;
     }
-
-    ::-webkit-scrollbar { width: 5px; height: 5px; }
-    ::-webkit-scrollbar-track { background: #0a0a0a; }
-    ::-webkit-scrollbar-thumb { background: #333; border-radius: 4px; }
+    .msg-box.err { display: block; background: rgba(239, 68, 68, 0.14); border: 1px solid rgba(239, 68, 68, 0.4); color: #fecaca; }
+    .msg-box.ok { display: block; background: rgba(34, 197, 94, 0.14); border: 1px solid rgba(34, 197, 94, 0.4); color: #bbf7d0; }
   </style>
 </head>
 <body>
+  <div class="wrap">
+    <header class="topbar" id="topbar">
+      <div class="user-info">
+        <div class="avatar-dot" id="topAvatar">م</div>
+        <span id="topName">لاعب</span>
+      </div>
+      <div style="display:flex; gap:6px;">
+        <button class="btn btn-ghost btn-sm" id="btnGoHome">الرئيسية</button>
+        <button class="btn btn-danger btn-sm" id="btnLogout">خروج</button>
+      </div>
+    </header>
 
-  <header class="top-bar" id="topBar">
-    <div class="user-profile-trigger" onclick="openProfileModal()" title="تعديل الاسم والصورة">
-      <div class="avatar-crown-wrap">
-        <i class="fa-solid fa-crown mini-crown"></i>
-        <img id="headerAvatar" src="" alt="Avatar">
-      </div>
-      <div class="user-meta">
-        <div class="name" id="headerUsername">لاعب</div>
-        <div class="tag">تعديل الملف الشخصي</div>
-      </div>
-    </div>
-    <div class="nav-actions">
-      <button class="icon-btn" onclick="goHome()" title="الرئيسية"><i class="fa-solid fa-house"></i></button>
-      <button class="icon-btn" onclick="showRules()" title="قوانين اللعبة"><i class="fa-solid fa-circle-question"></i></button>
-      <button class="icon-btn" onclick="logoutUser()" title="تسجيل الخروج" style="color: var(--danger);"><i class="fa-solid fa-right-from-bracket"></i></button>
-    </div>
-  </header>
+    <!-- 1. تسجيل الدخول / إنشاء حساب -->
+    <section class="card show" id="authCard">
+      <h1>اكتشاف الترتيب السري</h1>
+      <p class="sub">سجّل دخولك أو أنشئ حساباً للعب أونلاين</p>
 
-  <main class="app-container">
+      <div id="loginForm">
+        <div class="field">
+          <label>البريد الإلكتروني</label>
+          <input type="email" id="loginEmail" placeholder="name@example.com" />
+        </div>
+        <div class="field">
+          <label>كلمة المرور</label>
+          <input type="password" id="loginPass" placeholder="••••••••" />
+        </div>
+        <button class="btn btn-gold" id="btnLogin">تسجيل الدخول</button>
+        <button class="btn btn-ghost" id="btnShowSignup">حساب جديد</button>
+      </div>
 
-    <!-- 1. LOGIN PANEL -->
-    <section class="panel show" id="loginPanel">
-      <div class="panel-header">
-        <h1>The Arena</h1>
-        <p>سجّل دخولك لبدء تحدي الترتيب السري</p>
+      <div id="signupForm" style="display:none;">
+        <div class="field">
+          <label>اسم اللاعب</label>
+          <input type="text" id="signupName" placeholder="مثال: أحمد" />
+        </div>
+        <div class="field">
+          <label>البريد الإلكتروني</label>
+          <input type="email" id="signupEmail" placeholder="name@example.com" />
+        </div>
+        <div class="field">
+          <label>كلمة المرور (6 أحرف فأكثر)</label>
+          <input type="password" id="signupPass" placeholder="••••••••" />
+        </div>
+        <button class="btn btn-gold" id="btnSignup">إنشاء الحساب</button>
+        <button class="btn btn-ghost" id="btnShowLogin">العودة للدخول</button>
       </div>
-      <div class="form-group">
-        <label>البريد الإلكتروني</label>
-        <div class="input-box"><i class="fa-regular fa-envelope"></i><input type="email" id="loginEmail" placeholder="example@mail.com"></div>
-      </div>
-      <div class="form-group">
-        <label>كلمة المرور</label>
-        <div class="input-box"><i class="fa-solid fa-lock"></i><input type="password" id="loginPass" placeholder="••••••••"></div>
-      </div>
-      <button class="btn-gold" id="btnLogin"><i class="fa-solid fa-right-to-bracket"></i> تسجيل الدخول</button>
-      <button class="btn-outline" onclick="switchPanel('signupPanel')">إنشاء حساب جديد</button>
+
+      <div class="msg-box" id="authMsg"></div>
     </section>
 
-    <!-- 2. SIGNUP PANEL -->
-    <section class="panel" id="signupPanel">
-      <div class="panel-header">
-        <h2>إنشاء حساب جديد</h2>
-        <p>اختر صورتك الرمزية واسمك المستعار</p>
-      </div>
-      <div class="avatars-grid" id="signupAvatars"></div>
-      <div class="form-group">
-        <label>الاسم المستعار (Nickname)</label>
-        <div class="input-box"><i class="fa-regular fa-user"></i><input type="text" id="regUsername" placeholder="اكتب اسمك في اللعبة"></div>
-      </div>
-      <div class="form-group">
-        <label>البريد الإلكتروني</label>
-        <div class="input-box"><i class="fa-regular fa-envelope"></i><input type="email" id="regEmail" placeholder="example@mail.com"></div>
-      </div>
-      <div class="form-group">
-        <label>كلمة المرور</label>
-        <div class="input-box"><i class="fa-solid fa-lock"></i><input type="password" id="regPass" placeholder="6 أحرف على الأقل"></div>
-      </div>
-      <button class="btn-gold" id="btnSignup">إنشاء الحساب والدخول</button>
-      <button class="btn-outline" onclick="switchPanel('loginPanel')">العودة لتسجيل الدخول</button>
-    </section>
+    <!-- 2. القائمة الرئيسية -->
+    <section class="card" id="homeCard">
+      <h2>غرف اللعب الجماعي</h2>
+      <p class="sub">أنشئ غرفة جديدة أو انضم إلى غرفة بكود</p>
 
-    <!-- 3. HOME PANEL -->
-    <section class="panel" id="homePanel">
-      <div class="panel-header">
-        <h1>اكتشاف الترتيب السري</h1>
-        <p>تحدّي الذكاء والاستنتاج والتعاون بين اللاعبين</p>
-      </div>
-      <div class="mode-grid">
-        <div class="mode-card" onclick="openOnlineMenu()">
-          <i class="fa-solid fa-globe"></i>
-          <h3>اللعب أونلاين (Multiplayer)</h3>
-          <p>أنشئ غرفة خاصة وشارك الرمز مع أصدقائك للعب من أجهزتكم بمزامنة لحظية</p>
-        </div>
-        <div class="mode-card" onclick="openSetup('local')">
-          <i class="fa-solid fa-mobile-screen-button"></i>
-          <h3>لعب محلي (جهاز واحد)</h3>
-          <p>العبوا معاً على نفس الجهاز مع وضع خاص لإخفاء الترتيب السري</p>
-        </div>
-      </div>
-    </section>
-
-    <!-- 3B. ONLINE MULTIPLAYER MENU -->
-    <section class="panel" id="onlineMenuPanel">
-      <div class="panel-header">
-        <h2>اللعب أونلاين</h2>
-        <p>أنشئ غرفة جديدة أو انضم إلى غرفة أصدقائك</p>
-      </div>
-      <div class="mode-grid">
-        <div class="mode-card" onclick="openSetup('online')">
-          <i class="fa-solid fa-plus-circle"></i>
-          <h3>إنشاء غرفة (Create Room)</h3>
-          <p>كن منشئ الغرفة (Host) واحصل على رمز لمشاركته</p>
-        </div>
-        <div class="mode-card" onclick="promptJoinRoom()">
-          <i class="fa-solid fa-key"></i>
-          <h3>الانضمام لغرفة (Join Room)</h3>
-          <p>أدخل رمز الغرفة للانضمام المباشر إلى غرفة الانتظار</p>
-        </div>
-      </div>
-      <button class="btn-outline" onclick="goHome()">رجوع</button>
-    </section>
-
-    <!-- 4. SETUP PANEL -->
-    <section class="panel" id="setupPanel">
-      <div class="panel-header">
-        <h2 id="setupTitle">إعدادات الجولة</h2>
-        <p>حدد عدد العناصر والمجموعة قبل البدء</p>
-      </div>
-
-      <div class="form-group">
-        <label>عدد العناصر في الترتيب السري</label>
-        <div class="pills-grid cols-3">
-          <div class="choice-pill" data-count="4" onclick="selectItemCount(4, this)">4 عناصر</div>
-          <div class="choice-pill" data-count="5" onclick="selectItemCount(5, this)">5 عناصر</div>
-          <div class="choice-pill active" data-count="6" onclick="selectItemCount(6, this)">6 عناصر</div>
-        </div>
-      </div>
-
-      <div class="form-group">
-        <label>مجموعة العناصر</label>
-        <div class="pills-grid" id="categoryGrid"></div>
-      </div>
-
-      <div id="localPlayersSection">
-        <div class="section-row-label">
-          <span>اللاعبون والأدوار (التاج = منظّم التحدي)</span>
-          <button class="mini-btn" style="width:auto; padding:0 10px;" onclick="addLocalPlayer()"><i class="fa-solid fa-user-plus"></i>&nbsp;إضافة</button>
-        </div>
-        <div class="players-list" id="localPlayersList"></div>
-      </div>
-
-      <button class="btn-gold" id="btnProceedSetup"><i class="fa-solid fa-arrow-left"></i> متابعة</button>
-      <button class="btn-outline" onclick="goHome()">إلغاء</button>
-    </section>
-
-    <!-- 5. ONLINE LOBBY PANEL -->
-    <section class="panel" id="onlineLobbyPanel">
-      <div class="panel-header">
-        <h2>غرفة الانتظار (Lobby)</h2>
-        <p>شارك رمز الغرفة مع أصدقائك للانضمام</p>
-      </div>
-
-      <div class="pin-container">
-        <span class="pin-code" id="onlinePinDisplay">------</span>
-        <button class="copy-pin-btn" onclick="copyRoomPin()"><i class="fa-regular fa-copy"></i> نسخ الرمز</button>
-      </div>
-
-      <div class="section-row-label">
-        <span>اللاعبون المتصلون (التاج = منظّم التحدي)</span>
-        <span class="pill-tag" id="onlinePlayersCount">1 لاعب</span>
-      </div>
-      <div class="players-list" id="onlineLobbyPlayers"></div>
-
-      <div id="hostLobbyControls" style="display:none; margin-top: 14px;">
-        <div class="section-row-label"><span>إعدادات الجولة (للمنشئ فقط)</span></div>
-        <div class="pills-grid cols-3" style="margin-bottom: 10px;">
-          <div class="choice-pill lobby-cnt" data-c="4" onclick="hostChangeCount(4)">4 عناصر</div>
-          <div class="choice-pill lobby-cnt" data-c="5" onclick="hostChangeCount(5)">5 عناصر</div>
-          <div class="choice-pill lobby-cnt" data-c="6" onclick="hostChangeCount(6)">6 عناصر</div>
-        </div>
-        <div class="pills-grid" id="lobbyCategoryGrid"></div>
-        <button class="btn-gold" id="btnOnlineStartSecret"><i class="fa-solid fa-play"></i> بدء الجولة واختيار الترتيب السري</button>
-      </div>
-
-      <p id="guestLobbyWaitMsg" style="text-align:center; color:var(--text-muted); font-size:13px; margin-top:14px; display:none;">
-        <i class="fa-solid fa-spinner fa-spin"></i> بانتظار منشئ الغرفة (Host) لبدء الجولة...
-      </p>
-
-      <button class="btn-outline btn-danger" onclick="leaveOnlineRoom()">مغادرة الغرفة</button>
-    </section>
-
-    <!-- 6. SECRET SELECTION PANEL -->
-    <section class="panel" id="secretPanel">
-      <div class="panel-header">
-        <h2>اختيار الترتيب السري</h2>
-        <p id="organizerPrompt">رتّب العناصر سراً بعيداً عن أعين بقية اللاعبين</p>
-      </div>
-
-      <div class="section-row-label">
-        <span>خانات الترتيب السري</span>
-        <button class="mini-btn" style="width:auto; padding:0 10px;" onclick="randomizeSecret()"><i class="fa-solid fa-shuffle"></i>&nbsp;توزيع عشوائي</button>
-      </div>
-      <div class="slots-grid cols-6" id="secretSlots"></div>
-
-      <div class="section-row-label"><span>العناصر المتاحة</span></div>
-      <div class="pool-grid cols-6" id="secretPool"></div>
-
-      <button class="btn-gold" id="btnLockSecret"><i class="fa-solid fa-lock"></i> اعتماد الترتيب السري وبدء اللعب</button>
-      <button class="btn-outline" onclick="clearSecretBoard()">إفراغ الخانات</button>
-    </section>
-
-    <!-- 7. ACTIVE GAMEPLAY PANEL -->
-    <section class="panel" id="gamePanel">
-      <div class="status-header">
-        <div class="turn-box">
-          <img id="turnPlayerAvatar" src="" alt="Player">
-          <div>
-            <div style="font-size: 11px; color: var(--text-muted);">الدور الحالي</div>
-            <div style="font-size: 16px; font-weight: 800; color: var(--gold);" id="currentTurnName">أحمد</div>
+      <div class="row-2">
+        <div>
+          <div class="field">
+            <label>عدد العناصر</label>
+            <select id="setupCount">
+              <option value="4">4 عناصر</option>
+              <option value="5">5 عناصر</option>
+              <option value="6" selected>6 عناصر</option>
+            </select>
           </div>
-        </div>
-        <div style="display: flex; gap: 8px; flex-wrap: wrap;">
-          <span class="pill-tag" id="attemptCounterBadge">المحاولة #1</span>
-          <span class="pill-tag" style="background: transparent;" id="organizerBadge"><i class="fa-solid fa-crown"></i> المنظّم: سارة</span>
-        </div>
-      </div>
-
-      <div class="result-banner" id="lastResultBanner">
-        <div style="font-size: 13px; color: #ddd;" id="lastResultPlayer">نتيجة محاولة أحمد</div>
-        <div class="big-num" id="lastResultScore">2 / 6</div>
-        <div style="font-size: 12px; color: var(--text-muted);">عدد العناصر الموجودة في مواقعها الصحيحة فقط</div>
-      </div>
-
-      <div id="playerBoardArea">
-        <div class="section-row-label">
-          <span>الترتيب المشترك الحالي (عدّل عليه أو بدّل أماكن العناصر)</span>
+          <div class="field">
+            <label>مجموعة العناصر</label>
+            <select id="setupSet">
+              <option value="shapes">أشكال هندسية</option>
+              <option value="drinks">مشروبات</option>
+              <option value="food">أطباق</option>
+            </select>
+          </div>
+          <button class="btn btn-gold" id="btnCreateRoom">إنشاء غرفة</button>
         </div>
 
-        <div class="slots-grid cols-6" id="attemptSlots"></div>
-
-        <div class="section-row-label">
-          <span>العناصر المتاحة (انقر على عنصر ثم خانة، أو اسحب وأفلت للتبديل)</span>
-        </div>
-        <div class="pool-grid cols-6" id="attemptPool"></div>
-
-        <button class="btn-gold" id="btnSubmitAttempt"><i class="fa-solid fa-check-double"></i> تأكيد الترتيب</button>
-      </div>
-
-      <div id="onlineWaitTurnArea" style="display:none; text-align:center; padding: 20px; background: var(--input-bg); border-radius: 16px; border: 1px solid var(--border-color); margin-bottom: 16px;">
-        <div style="margin-bottom: 12px;">
-          <i class="fa-solid fa-hourglass-half fa-spin" style="font-size: 26px; color: var(--gold);"></i>
-        </div>
-        <h3 style="font-size: 16px; margin-bottom: 6px;" id="waitTurnTitle">الدور الآن عند لاعب آخر...</h3>
-        <p style="font-size: 13px; color: var(--text-muted); margin-bottom: 14px;">الترتيب المشترك الحالي المعروض للاعبين:</p>
-        <div class="reveal-grid" id="spectatorSharedPreview" style="margin: 0;"></div>
-      </div>
-
-      <div id="organizerControls" style="margin-top: 12px; display: none;">
-        <button class="btn-outline btn-danger" style="height: 42px; font-size: 13px;" id="btnForceEndRound">
-          <i class="fa-solid fa-flag-checkered"></i> إنهاء الجولة وكشف الترتيب السري
-        </button>
-      </div>
-
-      <div class="history-box">
-        <div class="section-row-label">
-          <span><i class="fa-solid fa-clock-rotate-left"></i> سجل المحاولات السابقة</span>
-          <span id="totalAttemptsText">0 محاولات</span>
-        </div>
-        <div class="history-scroll" id="attemptsHistoryList">
-          <p style="text-align:center; color:var(--text-muted); font-size:13px; padding:14px;">لا توجد محاولات مسجلة بعد.</p>
+        <div style="background:var(--surface-2); border:1px solid var(--border); border-radius:14px; padding:14px;">
+          <h3>الانضمام إلى غرفة</h3>
+          <p class="sub" style="margin-bottom:10px;">أدخل رمز الغرفة المكوّن من 6 أرقام</p>
+          <div class="field">
+            <label>رمز الغرفة</label>
+            <input type="text" id="joinCodeInput" maxlength="6" placeholder="123456" />
+          </div>
+          <button class="btn btn-ghost" id="btnJoinRoom">انضمام للغرفة</button>
         </div>
       </div>
+
+      <div class="msg-box" id="homeMsg"></div>
     </section>
 
-    <!-- 8. WIN / END ROUND PANEL -->
-    <section class="panel" id="winPanel">
-      <div style="text-align: center;">
-        <div style="font-size: 54px; color: var(--gold); margin-bottom: 8px; filter: drop-shadow(0 0 16px var(--glow-gold));">
-          <i class="fa-solid fa-trophy"></i>
+    <!-- 3. غرفة الانتظار -->
+    <section class="card" id="lobbyCard">
+      <h2>غرفة الانتظار</h2>
+      <p class="sub">شارك الرمز مع أصدقائك ثم ابدأ الجولة</p>
+
+      <div class="code-box">
+        <div>
+          <div style="font-size:11px; color:var(--muted);">رمز الغرفة</div>
+          <div class="code-val" id="lobbyCode">------</div>
         </div>
-        <h2 style="color: var(--gold); font-size: 28px; font-weight: 800;" id="winHeadline">مبروك الفوز!</h2>
-        <p style="color: #ddd; font-size: 14px; margin-top: 4px;" id="winSubtext">تم اكتشاف الترتيب السري بالكامل</p>
+        <button class="btn btn-ghost btn-sm" id="btnCopyCode">نسخ الرمز</button>
       </div>
 
-      <div style="margin-top: 20px; text-align: center;">
-        <div style="font-size: 13px; color: var(--gold); font-weight: 700;">الترتيب السري الصحيح:</div>
-        <div class="reveal-grid" id="secretRevealContainer"></div>
+      <div style="display:flex; justify-content:space-between; align-items:center;">
+        <h3>اللاعبون (<span id="lobbyCount">0</span>)</h3>
+        <span class="badge" id="lobbyMeta">6 عناصر</span>
       </div>
+      <div class="players-box" id="lobbyPlayers"></div>
 
-      <div class="history-box" style="margin-top: 12px;">
-        <div class="section-row-label"><span>ملخص محاولات الجولة</span></div>
-        <div class="history-scroll" id="winHistoryList" style="max-height: 200px;"></div>
-      </div>
-
-      <div id="replayControlsArea" style="margin-top: 18px;">
-        <button class="btn-gold" onclick="replaySameSettings()"><i class="fa-solid fa-rotate-right"></i> جولة جديدة (ترتيب سري جديد)</button>
-        <button class="btn-outline" onclick="replayEditSetup()"><i class="fa-solid fa-sliders"></i> العودة للإعدادات / الغرفة</button>
-        <button class="btn-outline" onclick="goHome()">القائمة الرئيسية</button>
-      </div>
+      <button class="btn btn-gold" id="btnStartRound" style="display:none;">بدء الجولة واختيار الترتيب السري</button>
+      <p class="sub" id="waitHostText" style="display:none; text-align:center;">بانتظار منشئ الغرفة لبدء الجولة...</p>
+      <button class="btn btn-danger" id="btnLeaveRoom">مغادرة الغرفة</button>
+      <div class="msg-box" id="lobbyMsg"></div>
     </section>
 
-  </main>
+    <!-- 4. اختيار الترتيب السري (للمنظّم) -->
+    <section class="card" id="secretCard">
+      <h2>اختيار الترتيب السري</h2>
+      <p class="sub">رتّب العناصر سراً بعيداً عن أعين اللاعبين، ثم اعتمد الترتيب</p>
 
-  <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+      <div style="display:flex; justify-content:space-between; align-items:center;">
+        <label>الخانات السرية</label>
+        <button class="btn btn-ghost btn-sm" id="btnRandomSecret">ترتيب عشوائي</button>
+      </div>
+      <div class="slots cols-6" id="secretSlots"></div>
+
+      <label>العناصر المتاحة</label>
+      <div class="pool cols-6" id="secretPool"></div>
+
+      <button class="btn btn-gold" id="btnSaveSecret">اعتماد الترتيب السري وبدء اللعب</button>
+      <div class="msg-box" id="secretMsg"></div>
+    </section>
+
+    <!-- 5. شاشة اللعب -->
+    <section class="card" id="playCard">
+      <div class="status-bar">
+        <div>الدور الحالي: <strong style="color:var(--gold);" id="turnPlayerName">-</strong></div>
+        <div>المحاولة: <strong id="attemptNumLabel">#1</strong></div>
+        <div>المنظّم: <strong id="organizerNameLabel">-</strong></div>
+      </div>
+
+      <div id="turnEditor">
+        <div style="display:flex; justify-content:space-between; align-items:center;">
+          <label>الترتيب المشترك الحالي (عدّل أو بدّل العناصر)</label>
+          <button class="btn btn-ghost btn-sm" id="btnClearAttempt">تفريغ</button>
+        </div>
+        <div class="slots cols-6" id="attemptSlots"></div>
+
+        <label>العناصر المتاحة</label>
+        <div class="pool cols-6" id="attemptPool"></div>
+
+        <button class="btn btn-gold" id="btnConfirmAttempt">تأكيد المحاولة</button>
+      </div>
+
+      <div id="waitTurnBox" style="display:none; text-align:center; padding:16px; background:var(--surface-2); border-radius:12px; margin-bottom:14px;">
+        <p style="font-weight:700; color:var(--gold); margin-bottom:10px;" id="waitTurnText">بانتظار اللاعب الحالي...</p>
+        <div class="slots cols-6" id="previewSlots" style="margin-bottom:0;"></div>
+      </div>
+
+      <button class="btn btn-danger" id="btnEndRound" style="display:none;">إنهاء الجولة وكشف الترتيب</button>
+
+      <h3 style="margin-top:18px;">سجل المحاولات</h3>
+      <div class="attempts-list" id="attemptsList"></div>
+      <div class="msg-box" id="playMsg"></div>
+    </section>
+
+    <!-- 6. نهاية الجولة / الفوز -->
+    <section class="card" id="endCard">
+      <h2 id="endTitle">انتهت الجولة</h2>
+      <p class="sub" id="endSub">-</p>
+
+      <label>الترتيب السري</label>
+      <div class="slots cols-6" id="revealSlots"></div>
+
+      <h3>المحاولات</h3>
+      <div class="attempts-list" id="endAttemptsList"></div>
+
+      <button class="btn btn-gold" id="btnNewRound" style="display:none;">جولة جديدة بنفس الغرفة</button>
+      <button class="btn btn-ghost" id="btnBackHomeEnd">العودة للرئيسية</button>
+    </section>
+  </div>
 
   <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-app.js";
-    import { getAuth, createUserWithEmailAndPassword, signInWithEmailAndPassword, onAuthStateChanged, signOut, setPersistence, browserLocalPersistence } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-auth.js";
-    import { getFirestore, doc, setDoc, getDoc, updateDoc, onSnapshot, arrayUnion, serverTimestamp } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore.js";
+    import {
+      getAuth, onAuthStateChanged,
+      createUserWithEmailAndPassword, signInWithEmailAndPassword, signOut
+    } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-auth.js";
+    import {
+      getFirestore, doc, getDoc, setDoc, updateDoc, deleteDoc,
+      onSnapshot, runTransaction, serverTimestamp
+    } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore.js";
 
     const firebaseConfig = {
       apiKey: "AIzaSyCuSHbu2RqMl7-4DICZf8XyM9B4hzbpdOQ",
@@ -1116,1329 +486,606 @@
     const auth = getAuth(app);
     const db = getFirestore(app);
 
-    setPersistence(auth, browserLocalPersistence).catch((e) => console.error("Persistence error:", e));
-
-    const AVATARS = [
-      "https://cdn.pfps.gg/pfps/5024-dark-aesthetic-anime-profile-avatar.png",
-      "https://i.pinimg.com/736x/35/cd/4d/35cd4dd145c0aaa1027b37d3c910ace3.jpg",
-      "https://i.pinimg.com/736x/b8/6d/61/b86d610fbc909254943f3a262dd400b9.jpg",
-      "https://i.pinimg.com/736x/f7/4d/9c/f74d9c7191428e3a01f8a63739862c44.jpg",
-      "https://i.pinimg.com/736x/22/09/7a/22097abef6a3ebdae64e4811e931fece.jpg"
-    ];
-
-    const ITEM_CATEGORIES = {
-      shapes: {
-        label: "أشكال هندسية ثلاثية",
-        items: [
-          {
-            id: "star", name: "نجمة ذهبية",
-            svg: `<svg viewBox="0 0 64 64"><defs><linearGradient id="gStar" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#FFE27A"/><stop offset="100%" stop-color="#C88A1E"/></linearGradient></defs><polygon points="32,4 40,22 60,24 45,38 49,58 32,48 15,58 19,38 4,24 24,22" fill="url(#gStar)" stroke="#FFF2B2" stroke-width="2"/></svg>`
-          },
-          {
-            id: "circle", name: "كرة ياقوتية",
-            svg: `<svg viewBox="0 0 64 64"><defs><radialGradient id="gCirc" cx="35%" cy="30%" r="65%"><stop offset="0%" stop-color="#FF8A9B"/><stop offset="60%" stop-color="#E11D48"/><stop offset="100%" stop-color="#881337"/></radialGradient></defs><circle cx="32" cy="32" r="26" fill="url(#gCirc)" stroke="#FDA4AF" stroke-width="2"/></svg>`
-          },
-          {
-            id: "triangle", name: "هرم زمردي",
-            svg: `<svg viewBox="0 0 64 64"><defs><linearGradient id="gTri" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#6EE7B7"/><stop offset="100%" stop-color="#047857"/></linearGradient></defs><polygon points="32,6 60,56 4,56" fill="url(#gTri)" stroke="#A7F3D0" stroke-width="2" stroke-linejoin="round"/></svg>`
-          },
-          {
-            id: "square", name: "مكعب لازوردي",
-            svg: `<svg viewBox="0 0 64 64"><defs><linearGradient id="gSq" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#7DD3FC"/><stop offset="100%" stop-color="#0369A1"/></linearGradient></defs><rect x="8" y="8" width="48" height="48" rx="10" fill="url(#gSq)" stroke="#BAE6FD" stroke-width="2"/></svg>`
-          },
-          {
-            id: "diamond", name: "ماسة بنفسجية",
-            svg: `<svg viewBox="0 0 64 64"><defs><linearGradient id="gDia" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#D8B4FE"/><stop offset="100%" stop-color="#6B21A8"/></linearGradient></defs><polygon points="32,4 58,32 32,60 6,32" fill="url(#gDia)" stroke="#F3E8FF" stroke-width="2" stroke-linejoin="round"/></svg>`
-          },
-          {
-            id: "hexagon", name: "سداسي كهرماني",
-            svg: `<svg viewBox="0 0 64 64"><defs><linearGradient id="gHex" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#FDBA74"/><stop offset="100%" stop-color="#C2410C"/></linearGradient></defs><polygon points="32,4 56,18 56,46 32,60 8,46 8,18" fill="url(#gHex)" stroke="#FED7AA" stroke-width="2" stroke-linejoin="round"/></svg>`
-          }
-        ]
-      },
-      drinks: {
-        label: "مشروبات ملكية",
-        items: [
-          {
-            id: "espresso", name: "إسبريسو",
-            svg: `<svg viewBox="0 0 64 64"><path d="M12 20h32v18a14 14 0 0 1-14 14h-4a14 14 0 0 1-14-14V20z" fill="#6F4E37" stroke="#D4AF37" stroke-width="2.5"/><path d="M44 24h6a6 6 0 0 1 0 12h-6" fill="none" stroke="#D4AF37" stroke-width="3"/><path d="M22 10c0 4 4 4 4 8M32 8c0 4 4 4 4 8" stroke="#E5E5E5" stroke-width="2" stroke-linecap="round"/></svg>`
-          },
-          {
-            id: "matcha", name: "ماتشا",
-            svg: `<svg viewBox="0 0 64 64"><rect x="16" y="16" width="32" height="40" rx="6" fill="#4ADE80" stroke="#BBF7D0" stroke-width="2"/><rect x="16" y="16" width="32" height="10" rx="3" fill="#DCFCE7"/><path d="M36 6l-4 14" stroke="#C5A059" stroke-width="3" stroke-linecap="round"/></svg>`
-          },
-          {
-            id: "berry", name: "موهيتو توت",
-            svg: `<svg viewBox="0 0 64 64"><polygon points="14,16 50,16 44,56 20,56" fill="#F43F5E" stroke="#FECDD3" stroke-width="2"/><circle cx="28" cy="30" r="4" fill="#FFE4E6"/><circle cx="36" cy="40" r="3" fill="#FFE4E6"/><path d="M40 8l-6 14" stroke="#38BDF8" stroke-width="3" stroke-linecap="round"/></svg>`
-          },
-          {
-            id: "citrus", name: "عصير حمضيات",
-            svg: `<svg viewBox="0 0 64 64"><rect x="18" y="18" width="28" height="38" rx="8" fill="#F59E0B" stroke="#FDE68A" stroke-width="2"/><circle cx="44" cy="18" r="8" fill="#FBBF24" stroke="#FEF3C7" stroke-width="2"/></svg>`
-          },
-          {
-            id: "tea", name: "شاي ذهبي",
-            svg: `<svg viewBox="0 0 64 64"><path d="M16 22h32l-4 30H20L16 22z" fill="#B45309" stroke="#FCD34D" stroke-width="2"/><ellipse cx="32" cy="22" rx="16" ry="4" fill="#F59E0B" stroke="#FDE68A" stroke-width="1.5"/></svg>`
-          },
-          {
-            id: "iceblue", name: "بلو لاجون",
-            svg: `<svg viewBox="0 0 64 64"><polygon points="16,14 48,14 42,56 22,56" fill="#0284C7" stroke="#7DD3FC" stroke-width="2"/><rect x="24" y="24" width="8" height="8" rx="2" fill="#E0F2FE" opacity="0.8"/><rect x="33" y="34" width="8" height="8" rx="2" fill="#E0F2FE" opacity="0.8"/></svg>`
-          }
-        ]
-      },
-      relics: {
-        label: "رموز الساحة",
-        items: [
-          {
-            id: "crown", name: "التاج",
-            svg: `<svg viewBox="0 0 64 64"><polygon points="8,48 12,18 24,32 32,12 40,32 52,18 56,48" fill="#EAB308" stroke="#FEF08A" stroke-width="2" stroke-linejoin="round"/><rect x="8" y="48" width="48" height="6" rx="2" fill="#CA8A04"/></svg>`
-          },
-          {
-            id: "shield", name: "الدرع",
-            svg: `<svg viewBox="0 0 64 64"><path d="M32 6L54 14v18c0 14-9 22-22 26C19 54 10 46 10 32V14L32 6z" fill="#3B82F6" stroke="#BFDBFE" stroke-width="2"/></svg>`
-          },
-          {
-            id: "sword", name: "السيف",
-            svg: `<svg viewBox="0 0 64 64"><polygon points="48,8 56,16 26,46 18,38" fill="#E2E8F0" stroke="#94A3B8" stroke-width="2"/><path d="M14 34l16 16M10 54l10-10" stroke="#C5A059" stroke-width="4" stroke-linecap="round"/></svg>`
-          },
-          {
-            id: "flame", name: "الشعلة",
-            svg: `<svg viewBox="0 0 64 64"><path d="M32 6c10 14 20 22 20 34a20 20 0 0 1-40 0c0-8 5-16 10-20 0 6 4 10 8 10-2-8 0-16 2-24z" fill="#F97316" stroke="#FED7AA" stroke-width="2"/></svg>`
-          },
-          {
-            id: "bolt", name: "الصاعقة",
-            svg: `<svg viewBox="0 0 64 64"><polygon points="36,4 12,36 30,36 26,60 52,28 34,28" fill="#FACC15" stroke="#FEF9C3" stroke-width="2" stroke-linejoin="round"/></svg>`
-          },
-          {
-            id: "key", name: "المفتاح",
-            svg: `<svg viewBox="0 0 64 64"><circle cx="22" cy="24" r="12" fill="none" stroke="#C5A059" stroke-width="5"/><path d="M32 32l22 22M46 46l-6 6M52 52l-6 6" stroke="#C5A059" stroke-width="5" stroke-linecap="round"/></svg>`
-          }
-        ]
-      }
-    };
-
-    let currentUser = null;
-    let selectedSignupAvatar = AVATARS[2];
-    let _localSecretVault = [];
-
-    const state = {
-      mode: 'online',
-      roomPin: null,
-      unsubRoom: null,
-      isSubmitting: false,
-      itemCount: 6,
-      categoryKey: 'shapes',
-      activeItems: [],
-      localPlayers: [
-        { id: 'p1', name: 'المنظّم', avatarUrl: AVATARS[2], isOrganizer: true },
-        { id: 'p2', name: 'أحمد', avatarUrl: AVATARS[0], isOrganizer: false },
-        { id: 'p3', name: 'خالد', avatarUrl: AVATARS[1], isOrganizer: false },
-        { id: 'p4', name: 'سارة', avatarUrl: AVATARS[3], isOrganizer: false }
+    const ITEM_SETS = {
+      shapes: [
+        { id: "star", name: "نجمة", svg: `<svg viewBox="0 0 24 24" fill="#d4af37"><polygon points="12 2 15 9 22 9 16.5 14 18.5 21 12 17 5.5 21 7.5 14 2 9 9 9"/></svg>` },
+        { id: "circle", name: "دائرة", svg: `<svg viewBox="0 0 24 24" fill="#ef4444"><circle cx="12" cy="12" r="9"/></svg>` },
+        { id: "triangle", name: "مثلث", svg: `<svg viewBox="0 0 24 24" fill="#22c55e"><polygon points="12 3 22 20 2 20"/></svg>` },
+        { id: "square", name: "مربع", svg: `<svg viewBox="0 0 24 24" fill="#3b82f6"><rect x="4" y="4" width="16" height="16" rx="3"/></svg>` },
+        { id: "diamond", name: "معين", svg: `<svg viewBox="0 0 24 24" fill="#a855f7"><polygon points="12 2 21 12 12 22 3 12"/></svg>` },
+        { id: "hex", name: "سداسي", svg: `<svg viewBox="0 0 24 24" fill="#f97316"><polygon points="12 2 20 7 20 17 12 22 4 17 4 7"/></svg>` }
       ],
-      guessers: [],
-      organizerName: '',
-      organizerUid: null,
-      currentTurnIndex: 0,
-      currentArrangement: [],
-      attempts: [],
-      status: 'setup',
-      winnerName: null,
-      revealedSecretIds: [],
-      secretDraftSlots: [],
-      selectedPoolItemId: null,
-      selectedSlotIndex: null
+      drinks: [
+        { id: "coffee", name: "قهوة", svg: `<svg viewBox="0 0 24 24" fill="#b45309"><rect x="4" y="7" width="13" height="11" rx="2"/><path d="M17 9h2a2 2 0 0 1 0 4h-2" fill="none" stroke="#d4af37" stroke-width="2"/></svg>` },
+        { id: "tea", name: "شاي", svg: `<svg viewBox="0 0 24 24" fill="#eab308"><polygon points="5 8 19 8 17 19 7 19"/></svg>` },
+        { id: "juice", name: "عصير", svg: `<svg viewBox="0 0 24 24" fill="#fb923c"><rect x="6" y="6" width="12" height="14" rx="2"/></svg>` },
+        { id: "berry", name: "توت", svg: `<svg viewBox="0 0 24 24" fill="#ec4899"><circle cx="12" cy="13" r="7"/></svg>` },
+        { id: "mint", name: "نعناع", svg: `<svg viewBox="0 0 24 24" fill="#34d399"><rect x="6" y="6" width="12" height="14" rx="3"/></svg>` },
+        { id: "soda", name: "صودا", svg: `<svg viewBox="0 0 24 24" fill="#38bdf8"><polygon points="6 5 18 5 16 20 8 20"/></svg>` }
+      ],
+      food: [
+        { id: "burger", name: "برجر", svg: `<svg viewBox="0 0 24 24" fill="#f59e0b"><rect x="3" y="6" width="18" height="4" rx="2"/><rect x="3" y="14" width="18" height="4" rx="2"/><rect x="4" y="11" width="16" height="2" fill="#22c55e"/></svg>` },
+        { id: "pizza", name: "بيتزا", svg: `<svg viewBox="0 0 24 24" fill="#facc15"><polygon points="12 3 21 20 3 20"/></svg>` },
+        { id: "taco", name: "تاكو", svg: `<svg viewBox="0 0 24 24" fill="#fb7185"><path d="M3 17a9 9 0 0 1 18 0H3z"/></svg>` },
+        { id: "cake", name: "حلوى", svg: `<svg viewBox="0 0 24 24" fill="#c084fc"><rect x="4" y="10" width="16" height="9" rx="2"/></svg>` },
+        { id: "fries", name: "بطاطس", svg: `<svg viewBox="0 0 24 24" fill="#ef4444"><polygon points="6 9 18 9 16 20 8 20"/></svg>` },
+        { id: "donut", name: "دونات", svg: `<svg viewBox="0 0 24 24" fill="#f472b6"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3" fill="#121217"/></svg>` }
+      ]
     };
 
-    function formatFirebaseError(err) {
-      const code = err && err.code ? err.code : 'unknown-error';
-      const message = err && err.message ? err.message : String(err);
-      return `[${code}] ${message}`;
-    }
-
-    // Generate unique 6-digit PIN verified against Firestore
-    async function generateUniqueRoomPin() {
-      for (let attempt = 0; attempt < 10; attempt++) {
-        const candidatePin = Math.floor(100000 + Math.random() * 900000).toString();
-        const existingSnap = await getDoc(doc(db, "secret_rooms", candidatePin));
-        if (!existingSnap.exists()) {
-          return candidatePin;
-        }
-      }
-      return `${Math.floor(10000 + Math.random() * 90000)}${Date.now().toString().slice(-1)}`;
-    }
-
-    // AUTHENTICATION
-    const signupAvatarsEl = document.getElementById('signupAvatars');
-    AVATARS.forEach((url, idx) => {
-      const div = document.createElement('div');
-      div.className = `avatar-choice ${idx === 2 ? 'selected' : ''}`;
-      div.innerHTML = `<img src="${url}" alt="Avatar">`;
-      div.onclick = () => {
-        document.querySelectorAll('#signupAvatars .avatar-choice').forEach(el => el.classList.remove('selected'));
-        div.classList.add('selected');
-        selectedSignupAvatar = url;
-      };
-      signupAvatarsEl.appendChild(div);
-    });
-
-    window.switchPanel = (panelId) => {
-      document.querySelectorAll('.panel').forEach(p => p.classList.remove('show'));
-      const target = document.getElementById(panelId);
-      if (target) target.classList.add('show');
+    const appState = {
+      user: null, // { uid, name }
+      roomId: null,
+      room: null,
+      unsub: null,
+      isSubmitting: false,
+      secretDraft: [],
+      attemptDraft: [],
+      pickedPiece: null,
+      pickedSlot: null
     };
 
-    document.getElementById('btnLogin').onclick = async () => {
-      const email = document.getElementById('loginEmail').value.trim();
-      const pass = document.getElementById('loginPass').value;
-      if (!email || !pass) {
-        return notify('يرجى إدخال البريد الإلكتروني وكلمة المرور', 'warning');
-      }
+    const $ = (id) => document.getElementById(id);
 
-      const btn = document.getElementById('btnLogin');
-      btn.disabled = true;
-      Swal.fire({
-        title: 'جاري تسجيل الدخول...',
-        background: '#0c0c0c',
-        color: '#c5a059',
-        allowOutsideClick: false,
-        didOpen: () => Swal.showLoading()
-      });
+    function showCard(id) {
+      document.querySelectorAll(".card").forEach((c) => c.classList.remove("show"));
+      $(id).classList.add("show");
+    }
 
+    function showMsg(id, text, type = "err") {
+      const el = $(id);
+      el.textContent = text;
+      el.className = `msg-box ${type}`;
+    }
+
+    function clearMsg(id) {
+      const el = $(id);
+      el.className = "msg-box";
+      el.textContent = "";
+    }
+
+    function fbErr(err) {
+      return `${err?.code || "error"}: ${err?.message || String(err)}`;
+    }
+
+    function getSetItems(room) {
+      const base = ITEM_SETS[room.itemSet] || ITEM_SETS.shapes;
+      return base.slice(0, room.itemCount || 6);
+    }
+
+    // ---------- Auth ----------
+    $("btnShowSignup").onclick = () => {
+      $("loginForm").style.display = "none";
+      $("signupForm").style.display = "block";
+      clearMsg("authMsg");
+    };
+
+    $("btnShowLogin").onclick = () => {
+      $("signupForm").style.display = "none";
+      $("loginForm").style.display = "block";
+      clearMsg("authMsg");
+    };
+
+    $("btnLogin").onclick = async () => {
+      clearMsg("authMsg");
+      const email = $("loginEmail").value.trim();
+      const pass = $("loginPass").value;
+      if (!email || !pass) return showMsg("authMsg", "أدخل البريد الإلكتروني وكلمة المرور.");
+      $("btnLogin").disabled = true;
       try {
         await signInWithEmailAndPassword(auth, email, pass);
       } catch (err) {
-        console.error("Login error:", err);
-        Swal.close();
-        btn.disabled = false;
-        Swal.fire({
-          background: '#0c0c0c',
-          color: '#ff4d6d',
-          icon: 'error',
-          title: 'فشل تسجيل الدخول',
-          text: formatFirebaseError(err),
-          confirmButtonColor: '#c5a059'
-        });
+        showMsg("authMsg", fbErr(err));
+      } finally {
+        $("btnLogin").disabled = false;
       }
     };
 
-    document.getElementById('btnSignup').onclick = async () => {
-      const username = document.getElementById('regUsername').value.trim();
-      const email = document.getElementById('regEmail').value.trim();
-      const pass = document.getElementById('regPass').value;
-
-      if (!username || !email || pass.length < 6) {
-        return notify('يرجى إدخال الاسم والبريد وكلمة مرور (6 أحرف على الأقل)', 'warning');
+    $("btnSignup").onclick = async () => {
+      clearMsg("authMsg");
+      const name = $("signupName").value.trim();
+      const email = $("signupEmail").value.trim();
+      const pass = $("signupPass").value;
+      if (!name || !email || pass.length < 6) {
+        return showMsg("authMsg", "أدخل الاسم، البريد، وكلمة مرور 6 أحرف على الأقل.");
       }
-
-      const btn = document.getElementById('btnSignup');
-      btn.disabled = true;
-      Swal.fire({
-        title: 'جاري إنشاء الحساب...',
-        background: '#0c0c0c',
-        color: '#c5a059',
-        allowOutsideClick: false,
-        didOpen: () => Swal.showLoading()
-      });
-
+      $("btnSignup").disabled = true;
       try {
         const cred = await createUserWithEmailAndPassword(auth, email, pass);
         await setDoc(doc(db, "users", cred.user.uid), {
           uid: cred.user.uid,
-          username,
-          email,
-          avatarUrl: selectedSignupAvatar
-        }, { merge: true });
+          name
+        });
       } catch (err) {
-        console.error("Signup error:", err);
-        Swal.close();
-        btn.disabled = false;
-        Swal.fire({
-          background: '#0c0c0c',
-          color: '#ff4d6d',
-          icon: 'error',
-          title: 'فشل إنشاء الحساب',
-          text: formatFirebaseError(err),
-          confirmButtonColor: '#c5a059'
-        });
-      }
-    };
-
-    onAuthStateChanged(auth, async (user) => {
-      const loginBtn = document.getElementById('btnLogin');
-      const signupBtn = document.getElementById('btnSignup');
-      if (loginBtn) loginBtn.disabled = false;
-      if (signupBtn) signupBtn.disabled = false;
-
-      if (user) {
-        try {
-          const snap = await getDoc(doc(db, "users", user.uid));
-          if (snap.exists()) {
-            currentUser = snap.data();
-          } else {
-            currentUser = {
-              uid: user.uid,
-              username: user.displayName || user.email.split('@')[0],
-              email: user.email,
-              avatarUrl: selectedSignupAvatar || AVATARS[2]
-            };
-            await setDoc(doc(db, "users", user.uid), currentUser, { merge: true });
-          }
-        } catch (e) {
-          console.error("User profile fetch error:", e);
-          currentUser = {
-            uid: user.uid,
-            username: user.displayName || user.email.split('@')[0],
-            email: user.email,
-            avatarUrl: AVATARS[2]
-          };
-        }
-
-        Swal.close();
-        document.body.classList.add('is-logged-in');
-        syncHeaderProfile();
-        state.localPlayers[0].name = currentUser.username;
-        state.localPlayers[0].avatarUrl = currentUser.avatarUrl;
-
-        const savedRoom = sessionStorage.getItem('activeSecretRoom');
-        if (savedRoom) {
-          try {
-            const roomSnap = await getDoc(doc(db, "secret_rooms", savedRoom));
-            if (roomSnap.exists() && roomSnap.data().status !== 'finished') {
-              const roomData = roomSnap.data();
-              if (roomData.players.some(p => p.uid === currentUser.uid)) {
-                state.mode = 'online';
-                subscribeOnlineRoom(savedRoom);
-                return;
-              }
-            }
-          } catch (e) {
-            console.error("Reconnect room error:", e);
-          }
-          sessionStorage.removeItem('activeSecretRoom');
-        }
-
-        switchPanel('homePanel');
-      } else {
-        Swal.close();
-        document.body.classList.remove('is-logged-in');
-        switchPanel('loginPanel');
-      }
-    });
-
-    function syncHeaderProfile() {
-      if (!currentUser) return;
-      document.getElementById('headerUsername').innerText = currentUser.username;
-      document.getElementById('headerAvatar').src = currentUser.avatarUrl;
-    }
-
-    window.logoutUser = async () => {
-      if (state.unsubRoom) state.unsubRoom();
-      sessionStorage.removeItem('activeSecretRoom');
-      await signOut(auth);
-      window.location.reload();
-    };
-
-    window.openProfileModal = async () => {
-      if (!currentUser) return;
-      let tempAvatar = currentUser.avatarUrl;
-
-      const avatarsHtml = AVATARS.map(url => `
-        <div class="avatar-choice ${url === tempAvatar ? 'selected' : ''}" data-url="${url}" style="width:48px; height:48px;">
-          <img src="${url}">
-        </div>
-      `).join('');
-
-      const { value: newName } = await Swal.fire({
-        title: 'تعديل الملف الشخصي',
-        html: `
-          <div class="avatars-grid" id="modalAvatarsGrid" style="margin-top:10px;">${avatarsHtml}</div>
-          <input id="modalNicknameInput" class="swal2-input" value="${currentUser.username}" placeholder="الاسم المستعار" style="background:#111; color:#fff; border-color:#333; font-family:'Cairo';">
-        `,
-        background: '#0c0c0c',
-        color: '#c5a059',
-        showCancelButton: true,
-        confirmButtonText: 'حفظ التعديلات',
-        cancelButtonText: 'إلغاء',
-        confirmButtonColor: '#c5a059',
-        didOpen: () => {
-          document.querySelectorAll('#modalAvatarsGrid .avatar-choice').forEach(el => {
-            el.onclick = () => {
-              document.querySelectorAll('#modalAvatarsGrid .avatar-choice').forEach(x => x.classList.remove('selected'));
-              el.classList.add('selected');
-              tempAvatar = el.getAttribute('data-url');
-            };
-          });
-        },
-        preConfirm: () => {
-          const val = document.getElementById('modalNicknameInput').value.trim();
-          if (!val) {
-            Swal.showValidationMessage('يرجى كتابة الاسم المستعار');
-            return false;
-          }
-          return val;
-        }
-      });
-
-      if (newName) {
-        currentUser.username = newName;
-        currentUser.avatarUrl = tempAvatar;
-        syncHeaderProfile();
-        state.localPlayers[0].name = newName;
-        state.localPlayers[0].avatarUrl = tempAvatar;
-        await setDoc(doc(db, "users", currentUser.uid), {
-          username: newName,
-          avatarUrl: tempAvatar
-        }, { merge: true });
-        notify('تم حفظ الاسم والصورة الشخصية بنجاح', 'success');
-      }
-    };
-
-    window.goHome = () => {
-      if (state.unsubRoom) {
-        state.unsubRoom();
-        state.unsubRoom = null;
-      }
-      sessionStorage.removeItem('activeSecretRoom');
-      state.roomPin = null;
-      switchPanel('homePanel');
-    };
-
-    window.showRules = () => {
-      Swal.fire({
-        title: 'قوانين لعبة الترتيب السري',
-        html: `
-          <div style="text-align:right; font-size:14px; line-height:1.9; color:#ddd;">
-            1. يختار <b>منظّم التحدي</b> ترتيباً سرياً للعناصر ويخفيه.<br>
-            2. يبدأ اللاعب الأول بترتيب العناصر وتأكيد محاولته.<br>
-            3. تظهر نتيجة المحاولة وهي <b>عدد العناصر الموجودة في مواقعها الصحيحة فقط</b>.<br>
-            4. <b>الترتيب المشترك:</b> اللاعب التالي يرى نفس الترتيب الذي تركه اللاعب السابق ويعدّل عليه.<br>
-            5. أول لاعب يحقق التطابق الكامل يفوز بالجولة!
-          </div>
-        `,
-        background: '#0c0c0c',
-        color: '#c5a059',
-        confirmButtonText: 'فهمت',
-        confirmButtonColor: '#c5a059'
-      });
-    };
-
-    function notify(msg, icon = 'info') {
-      Swal.fire({
-        toast: true,
-        position: 'top',
-        icon,
-        title: msg,
-        showConfirmButton: false,
-        timer: 2600,
-        background: '#141414',
-        color: '#fff'
-      });
-    }
-
-    // ONLINE MULTIPLAYER MENU & ROOM CREATION / JOINING
-    window.openOnlineMenu = () => {
-      switchPanel('onlineMenuPanel');
-    };
-
-    window.promptJoinRoom = async () => {
-      const { value: pin } = await Swal.fire({
-        title: 'الانضمام إلى غرفة',
-        input: 'text',
-        inputPlaceholder: 'أدخل رمز الغرفة المكون من 6 أرقام',
-        background: '#0c0c0c',
-        color: '#c5a059',
-        showCancelButton: true,
-        confirmButtonText: 'دخول الغرفة',
-        cancelButtonText: 'إلغاء',
-        confirmButtonColor: '#c5a059'
-      });
-
-      if (!pin) return;
-      const cleanPin = pin.trim();
-      if (!cleanPin) return;
-
-      Swal.fire({ title: 'جاري التحقق من الغرفة...', background: '#0c0c0c', color: '#c5a059', allowOutsideClick: false, didOpen: () => Swal.showLoading() });
-
-      try {
-        const roomRef = doc(db, "secret_rooms", cleanPin);
-        const snap = await getDoc(roomRef);
-
-        if (!snap.exists()) {
-          Swal.close();
-          return Swal.fire({ background: '#0c0c0c', color: '#ff4d6d', icon: 'error', text: 'رمز الغرفة غير صحيح أو غير موجود.' });
-        }
-
-        const room = snap.data();
-        const alreadyJoined = room.players.some(p => p.uid === currentUser.uid);
-
-        if (room.status === 'finished') {
-          Swal.close();
-          return Swal.fire({ background: '#0c0c0c', color: '#ff4d6d', icon: 'warning', text: 'هذه الجولة قد انتهت بالفعل.' });
-        }
-
-        if (!alreadyJoined && room.players.length >= 12) {
-          Swal.close();
-          return Swal.fire({ background: '#0c0c0c', color: '#ff4d6d', icon: 'warning', text: 'الغرفة ممتلئة حالياً.' });
-        }
-
-        if (!alreadyJoined && room.status !== 'lobby') {
-          Swal.close();
-          return Swal.fire({ background: '#0c0c0c', color: '#ff4d6d', icon: 'warning', text: 'الجولة قيد اللعب حالياً ولا يمكن الانضمام.' });
-        }
-
-        if (!alreadyJoined) {
-          await updateDoc(roomRef, {
-            players: arrayUnion({
-              uid: currentUser.uid,
-              name: currentUser.username,
-              avatarUrl: currentUser.avatarUrl,
-              online: true
-            })
-          });
-        }
-
-        Swal.close();
-        state.mode = 'online';
-        sessionStorage.setItem('activeSecretRoom', cleanPin);
-        subscribeOnlineRoom(cleanPin);
-      } catch (e) {
-        console.error("Join room error:", e);
-        Swal.close();
-        Swal.fire({
-          background: '#0c0c0c',
-          color: '#ff4d6d',
-          icon: 'error',
-          title: 'تعذر الانضمام إلى الغرفة',
-          text: formatFirebaseError(e)
-        });
-      }
-    };
-
-    window.copyRoomPin = () => {
-      if (!state.roomPin) return;
-      navigator.clipboard.writeText(state.roomPin);
-      notify('تم نسخ رمز الغرفة: ' + state.roomPin, 'success');
-    };
-
-    window.leaveOnlineRoom = async () => {
-      if (state.roomPin && currentUser) {
-        try {
-          const roomRef = doc(db, "secret_rooms", state.roomPin);
-          const snap = await getDoc(roomRef);
-          if (snap.exists()) {
-            const room = snap.data();
-            const updatedPlayers = room.players.filter(p => p.uid !== currentUser.uid);
-            if (room.status === 'lobby') {
-              await updateDoc(roomRef, { players: updatedPlayers });
-            }
-          }
-        } catch (e) {
-          console.error("Leave room error:", e);
-        }
-      }
-      goHome();
-    };
-
-    // SETUP & LOBBY
-    window.openSetup = (mode) => {
-      state.mode = mode;
-      document.getElementById('setupTitle').innerText = mode === 'local' ? 'إعداد الجولة (جهاز واحد)' : 'إنشاء غرفة أونلاين';
-      document.getElementById('localPlayersSection').style.display = mode === 'local' ? 'block' : 'none';
-      renderCategoryGrid('categoryGrid');
-      if (mode === 'local') renderLocalPlayersList();
-      switchPanel('setupPanel');
-    };
-
-    window.selectItemCount = (count, el) => {
-      state.itemCount = count;
-      document.querySelectorAll('#setupPanel .choice-pill[data-count]').forEach(p => p.classList.remove('active'));
-      el.classList.add('active');
-    };
-
-    function renderCategoryGrid(containerId, onSelectOverride = null) {
-      const grid = document.getElementById(containerId);
-      grid.innerHTML = '';
-      Object.entries(ITEM_CATEGORIES).forEach(([key, cat]) => {
-        const div = document.createElement('div');
-        div.className = `choice-pill ${state.categoryKey === key ? 'active' : ''}`;
-        div.innerHTML = `<span style="width:20px; height:20px; display:inline-flex;">${cat.items[0].svg}</span> ${cat.label}`;
-        div.onclick = () => {
-          if (onSelectOverride) {
-            onSelectOverride(key);
-          } else {
-            state.categoryKey = key;
-            renderCategoryGrid(containerId);
-          }
-        };
-        grid.appendChild(div);
-      });
-    }
-
-    function renderLocalPlayersList() {
-      const list = document.getElementById('localPlayersList');
-      list.innerHTML = '';
-      state.localPlayers.forEach((p, idx) => {
-        const row = document.createElement('div');
-        row.className = 'player-item';
-        row.innerHTML = `
-          <span class="order-badge">${idx + 1}</span>
-          <img src="${p.avatarUrl}" alt="avatar">
-          <input type="text" value="${p.name}" onchange="updateLocalPlayerName(${idx}, this.value)" placeholder="اسم اللاعب">
-          <button class="mini-btn ${p.isOrganizer ? 'active-crown' : ''}" onclick="setLocalOrganizer(${idx})" title="منظّم التحدي"><i class="fa-solid fa-crown"></i></button>
-          <button class="mini-btn" onclick="moveLocalPlayer(${idx}, -1)" title="تقديم"><i class="fa-solid fa-arrow-up"></i></button>
-          <button class="mini-btn" onclick="moveLocalPlayer(${idx}, 1)" title="تأخير"><i class="fa-solid fa-arrow-down"></i></button>
-          <button class="mini-btn" onclick="removeLocalPlayer(${idx})" style="color:var(--danger);" title="حذف"><i class="fa-solid fa-trash"></i></button>
-        `;
-        list.appendChild(row);
-      });
-    }
-
-    window.updateLocalPlayerName = (idx, val) => {
-      state.localPlayers[idx].name = val.trim() || `لاعب ${idx + 1}`;
-    };
-    window.setLocalOrganizer = (idx) => {
-      state.localPlayers.forEach((p, i) => p.isOrganizer = (i === idx));
-      renderLocalPlayersList();
-    };
-    window.moveLocalPlayer = (idx, dir) => {
-      const target = idx + dir;
-      if (target < 0 || target >= state.localPlayers.length) return;
-      [state.localPlayers[idx], state.localPlayers[target]] = [state.localPlayers[target], state.localPlayers[idx]];
-      renderLocalPlayersList();
-    };
-    window.addLocalPlayer = () => {
-      if (state.localPlayers.length >= 10) return notify('الحد الأقصى 10 لاعبين', 'warning');
-      const avatar = AVATARS[state.localPlayers.length % AVATARS.length];
-      state.localPlayers.push({ id: 'p_' + Date.now(), name: `لاعب ${state.localPlayers.length + 1}`, avatarUrl: avatar, isOrganizer: false });
-      renderLocalPlayersList();
-    };
-    window.removeLocalPlayer = (idx) => {
-      if (state.localPlayers.length <= 2) return notify('يجب وجود لاعبين على الأقل', 'warning');
-      const wasOrg = state.localPlayers[idx].isOrganizer;
-      state.localPlayers.splice(idx, 1);
-      if (wasOrg) state.localPlayers[0].isOrganizer = true;
-      renderLocalPlayersList();
-    };
-
-    document.getElementById('btnProceedSetup').onclick = async () => {
-      const cat = ITEM_CATEGORIES[state.categoryKey];
-      state.activeItems = cat.items.slice(0, state.itemCount);
-
-      if (state.mode === 'local') {
-        const org = state.localPlayers.find(p => p.isOrganizer) || state.localPlayers[0];
-        const guessers = state.localPlayers.filter(p => !p.isOrganizer);
-        if (guessers.length < 1) return notify('أضف لاعباً واحداً على الأقل لتخمين الترتيب', 'warning');
-
-        state.organizerName = org.name;
-        state.guessers = guessers.map(g => ({ uid: g.id, name: g.name, avatarUrl: g.avatarUrl }));
-        openSecretSelectionScreen();
-      } else {
-        if (!currentUser || !currentUser.uid) {
-          return Swal.fire({
-            background: '#0c0c0c',
-            color: '#ff4d6d',
-            icon: 'error',
-            title: 'خطأ في جلسة المستخدم',
-            text: 'لم يتم العثور على بيانات المستخدم المسجل. أعد تسجيل الدخول.'
-          });
-        }
-
-        const btn = document.getElementById('btnProceedSetup');
-        btn.disabled = true;
-        Swal.fire({
-          title: 'جاري إنشاء الغرفة وتوليد الرمز...',
-          background: '#0c0c0c',
-          color: '#c5a059',
-          allowOutsideClick: false,
-          didOpen: () => Swal.showLoading()
-        });
-
-        try {
-          const pin = await generateUniqueRoomPin();
-          const roomPayload = {
-            pin,
-            hostUid: currentUser.uid,
-            organizerUid: currentUser.uid,
-            itemCount: state.itemCount,
-            categoryKey: state.categoryKey,
-            activeItems: state.activeItems,
-            status: 'lobby',
-            createdAt: serverTimestamp(),
-            players: [{
-              uid: currentUser.uid,
-              name: currentUser.username,
-              avatarUrl: currentUser.avatarUrl,
-              online: true
-            }],
-            guessers: [],
-            currentTurnIndex: 0,
-            currentArrangement: Array(state.itemCount).fill(null),
-            attempts: [],
-            winnerName: null,
-            revealedSecretIds: []
-          };
-
-          await setDoc(doc(db, "secret_rooms", pin), roomPayload);
-          sessionStorage.setItem('activeSecretRoom', pin);
-          Swal.close();
-          btn.disabled = false;
-          subscribeOnlineRoom(pin);
-        } catch (err) {
-          console.error("Create room failed:", err);
-          Swal.close();
-          btn.disabled = false;
-          Swal.fire({
-            background: '#0c0c0c',
-            color: '#ff4d6d',
-            icon: 'error',
-            title: 'فشل إنشاء الغرفة',
-            text: formatFirebaseError(err),
-            confirmButtonColor: '#c5a059'
-          });
-        }
-      }
-    };
-
-    // REAL-TIME ONLINE SYNC
-    function subscribeOnlineRoom(pin) {
-      if (state.unsubRoom) state.unsubRoom();
-      state.roomPin = pin;
-
-      state.unsubRoom = onSnapshot(doc(db, "secret_rooms", pin), (snap) => {
-        if (!snap.exists()) {
-          notify('تم إغلاق الغرفة من قبل المنشئ', 'info');
-          return goHome();
-        }
-        const room = snap.data();
-        state.itemCount = room.itemCount;
-        state.categoryKey = room.categoryKey;
-        state.activeItems = room.activeItems;
-        state.organizerUid = room.organizerUid;
-        state.guessers = room.guessers || [];
-        state.currentTurnIndex = room.currentTurnIndex || 0;
-        state.currentArrangement = (room.currentArrangement && room.currentArrangement.length === room.itemCount)
-          ? [...room.currentArrangement]
-          : Array(room.itemCount).fill(null);
-        state.attempts = room.attempts || [];
-        state.status = room.status;
-        state.winnerName = room.winnerName;
-        state.revealedSecretIds = room.revealedSecretIds || [];
-
-        const orgObj = room.players.find(p => p.uid === room.organizerUid);
-        state.organizerName = orgObj ? orgObj.name : 'المنظّم';
-
-        if (room.status === 'lobby') {
-          Swal.close();
-          renderOnlineLobby(room);
-        } else if (room.status === 'secret_select') {
-          if (currentUser.uid === room.organizerUid) {
-            Swal.close();
-            if (!document.getElementById('secretPanel').classList.contains('show')) {
-              openSecretSelectionScreen();
-            }
-          } else {
-            Swal.fire({
-              title: `بانتظار ${state.organizerName}`,
-              text: 'يقوم منظّم التحدي الآن باختيار الترتيب السري...',
-              background: '#0c0c0c',
-              color: '#c5a059',
-              allowOutsideClick: false,
-              showConfirmButton: false,
-              didOpen: () => Swal.showLoading()
-            });
-          }
-        } else if (room.status === 'playing') {
-          Swal.close();
-          renderActiveGame();
-        } else if (room.status === 'finished') {
-          Swal.close();
-          renderWinScreen();
-        }
-      }, (err) => {
-        console.error("Room snapshot error:", err);
-        Swal.fire({
-          background: '#0c0c0c',
-          color: '#ff4d6d',
-          icon: 'error',
-          title: 'خطأ في مزامنة الغرفة',
-          text: formatFirebaseError(err)
-        });
-      });
-    }
-
-    function renderOnlineLobby(room) {
-      switchPanel('onlineLobbyPanel');
-      document.getElementById('onlinePinDisplay').innerText = room.pin;
-      document.getElementById('onlinePlayersCount').innerText = `${room.players.length} لاعبين`;
-
-      const isHost = currentUser.uid === room.hostUid;
-      document.getElementById('hostLobbyControls').style.display = isHost ? 'block' : 'none';
-      document.getElementById('guestLobbyWaitMsg').style.display = isHost ? 'none' : 'block';
-
-      if (isHost) {
-        document.querySelectorAll('.lobby-cnt').forEach(el => {
-          el.classList.toggle('active', Number(el.getAttribute('data-c')) === room.itemCount);
-        });
-        renderCategoryGrid('lobbyCategoryGrid', async (newCatKey) => {
-          const newItems = ITEM_CATEGORIES[newCatKey].items.slice(0, room.itemCount);
-          await updateDoc(doc(db, "secret_rooms", room.pin), {
-            categoryKey: newCatKey,
-            activeItems: newItems
-          });
-        });
-      }
-
-      const list = document.getElementById('onlineLobbyPlayers');
-      list.innerHTML = '';
-      room.players.forEach((p, idx) => {
-        const isOrg = p.uid === room.organizerUid;
-        const isRoomHost = p.uid === room.hostUid;
-        const row = document.createElement('div');
-        row.className = 'player-item';
-        row.innerHTML = `
-          <span class="order-badge">${idx + 1}</span>
-          <img src="${p.avatarUrl}" alt="avatar">
-          <div style="flex:1;">
-            <div style="font-size:14px; font-weight:700;">
-              ${p.name}
-              ${isRoomHost ? '<span style="font-size:11px; color:var(--gold); margin-right:4px;">[Host]</span>' : ''}
-              ${isOrg ? '<span style="font-size:11px; color:var(--success); margin-right:4px;">(منظّم الترتيب)</span>' : ''}
-            </div>
-          </div>
-          <span class="online-dot" title="متصل"></span>
-          ${isHost ? `
-            <button class="mini-btn ${isOrg ? 'active-crown' : ''}" onclick="setOnlineOrganizer('${p.uid}')" title="تعيين كمنظّم للترتيب السري"><i class="fa-solid fa-crown"></i></button>
-            <button class="mini-btn" onclick="moveOnlinePlayer(${idx}, -1)" title="تقديم"><i class="fa-solid fa-arrow-up"></i></button>
-            <button class="mini-btn" onclick="moveOnlinePlayer(${idx}, 1)" title="تأخير"><i class="fa-solid fa-arrow-down"></i></button>
-          ` : ''}
-        `;
-        list.appendChild(row);
-      });
-    }
-
-    window.hostChangeCount = async (newCount) => {
-      const newItems = ITEM_CATEGORIES[state.categoryKey].items.slice(0, newCount);
-      await updateDoc(doc(db, "secret_rooms", state.roomPin), {
-        itemCount: newCount,
-        activeItems: newItems
-      });
-    };
-
-    window.setOnlineOrganizer = async (uid) => {
-      await updateDoc(doc(db, "secret_rooms", state.roomPin), { organizerUid: uid });
-    };
-
-    window.moveOnlinePlayer = async (idx, dir) => {
-      const roomRef = doc(db, "secret_rooms", state.roomPin);
-      const snap = await getDoc(roomRef);
-      const players = [...snap.data().players];
-      const target = idx + dir;
-      if (target < 0 || target >= players.length) return;
-      [players[idx], players[target]] = [players[target], players[idx]];
-      await updateDoc(roomRef, { players });
-    };
-
-    document.getElementById('btnOnlineStartSecret').onclick = async () => {
-      const roomRef = doc(db, "secret_rooms", state.roomPin);
-      const snap = await getDoc(roomRef);
-      const room = snap.data();
-      const guessers = room.players
-        .filter(p => p.uid !== room.organizerUid)
-        .map(p => ({ uid: p.uid, name: p.name, avatarUrl: p.avatarUrl }));
-
-      if (guessers.length < 1) {
-        return notify('يجب انضمام لاعب واحد على الأقل لتخمين الترتيب', 'warning');
-      }
-
-      await updateDoc(roomRef, {
-        status: 'secret_select',
-        guessers,
-        currentTurnIndex: 0,
-        currentArrangement: Array(room.itemCount).fill(null),
-        attempts: [],
-        winnerName: null,
-        revealedSecretIds: []
-      });
-    };
-
-    // INTERACTIVE BOARD
-    function openSecretSelectionScreen() {
-      state.secretDraftSlots = Array(state.itemCount).fill(null);
-      state.selectedPoolItemId = null;
-      state.selectedSlotIndex = null;
-      document.getElementById('organizerPrompt').innerText = `دور المنظّم (${state.organizerName}): رتّب العناصر سراً وأخفها عن البقية`;
-      renderBoard('secret');
-      switchPanel('secretPanel');
-    }
-
-    window.randomizeSecret = () => {
-      state.secretDraftSlots = state.activeItems.map(i => i.id).sort(() => Math.random() - 0.5);
-      state.selectedPoolItemId = null;
-      state.selectedSlotIndex = null;
-      renderBoard('secret');
-    };
-
-    window.clearSecretBoard = () => {
-      state.secretDraftSlots = Array(state.itemCount).fill(null);
-      state.selectedPoolItemId = null;
-      state.selectedSlotIndex = null;
-      renderBoard('secret');
-    };
-
-    function renderBoard(boardType) {
-      const slotsArr = boardType === 'secret' ? state.secretDraftSlots : state.currentArrangement;
-      const slotsEl = document.getElementById(boardType === 'secret' ? 'secretSlots' : 'attemptSlots');
-      const poolEl = document.getElementById(boardType === 'secret' ? 'secretPool' : 'attemptPool');
-
-      slotsEl.className = `slots-grid cols-${state.itemCount}`;
-      poolEl.className = `pool-grid cols-${state.itemCount}`;
-
-      slotsEl.innerHTML = '';
-      slotsArr.forEach((itemId, slotIdx) => {
-        const slotDiv = document.createElement('div');
-        const item = state.activeItems.find(i => i.id === itemId);
-        slotDiv.className = `slot-card ${item ? 'filled' : ''} ${state.selectedSlotIndex === slotIdx ? 'selected-slot' : ''}`;
-
-        if (item) {
-          slotDiv.draggable = true;
-          slotDiv.innerHTML = `
-            <span class="slot-num">${slotIdx + 1}</span>
-            <button class="slot-clear-btn" title="إزالة"><i class="fa-solid fa-xmark"></i></button>
-            <div class="svg-icon-wrap">${item.svg}</div>
-            <div class="asset-label">${item.name}</div>
-          `;
-          slotDiv.querySelector('.slot-clear-btn').onclick = (e) => {
-            e.stopPropagation();
-            slotsArr[slotIdx] = null;
-            state.selectedSlotIndex = null;
-            renderBoard(boardType);
-          };
-          slotDiv.ondragstart = (e) => {
-            e.dataTransfer.setData('text/plain', JSON.stringify({ source: 'slot', index: slotIdx, itemId: item.id }));
-          };
-        } else {
-          slotDiv.innerHTML = `
-            <span class="slot-num">${slotIdx + 1}</span>
-            <i class="fa-solid fa-plus" style="color:#383838; font-size:18px;"></i>
-          `;
-        }
-
-        slotDiv.ondragover = (e) => {
-          e.preventDefault();
-          slotDiv.classList.add('drag-over');
-        };
-        slotDiv.ondragleave = () => slotDiv.classList.remove('drag-over');
-        slotDiv.ondrop = (e) => {
-          e.preventDefault();
-          slotDiv.classList.remove('drag-over');
-          const raw = e.dataTransfer.getData('text/plain');
-          if (!raw) return;
-          const payload = JSON.parse(raw);
-
-          if (payload.source === 'pool') {
-            const oldIdx = slotsArr.indexOf(payload.itemId);
-            if (oldIdx !== -1) slotsArr[oldIdx] = null;
-            slotsArr[slotIdx] = payload.itemId;
-          } else if (payload.source === 'slot') {
-            const tmp = slotsArr[slotIdx];
-            slotsArr[slotIdx] = slotsArr[payload.index];
-            slotsArr[payload.index] = tmp;
-          }
-          state.selectedPoolItemId = null;
-          state.selectedSlotIndex = null;
-          renderBoard(boardType);
-        };
-
-        slotDiv.onclick = () => {
-          if (state.selectedPoolItemId) {
-            const oldIdx = slotsArr.indexOf(state.selectedPoolItemId);
-            if (oldIdx !== -1) slotsArr[oldIdx] = null;
-            slotsArr[slotIdx] = state.selectedPoolItemId;
-            state.selectedPoolItemId = null;
-            state.selectedSlotIndex = null;
-          } else if (state.selectedSlotIndex !== null) {
-            const tmp = slotsArr[slotIdx];
-            slotsArr[slotIdx] = slotsArr[state.selectedSlotIndex];
-            slotsArr[state.selectedSlotIndex] = tmp;
-            state.selectedSlotIndex = null;
-          } else if (item) {
-            state.selectedSlotIndex = slotIdx;
-          }
-          renderBoard(boardType);
-        };
-
-        slotsEl.appendChild(slotDiv);
-      });
-
-      poolEl.innerHTML = '';
-      state.activeItems.forEach((item) => {
-        const isUsed = slotsArr.includes(item.id);
-        const card = document.createElement('div');
-        card.className = `asset-card ${isUsed ? 'in-use' : ''} ${state.selectedPoolItemId === item.id ? 'selected-asset' : ''}`;
-        card.innerHTML = `
-          <div class="svg-icon-wrap">${item.svg}</div>
-          <div class="asset-label">${item.name}</div>
-        `;
-
-        if (!isUsed) {
-          card.draggable = true;
-          card.ondragstart = (e) => {
-            e.dataTransfer.setData('text/plain', JSON.stringify({ source: 'pool', itemId: item.id }));
-          };
-          card.onclick = () => {
-            state.selectedSlotIndex = null;
-            const firstEmpty = slotsArr.indexOf(null);
-            if (firstEmpty !== -1) {
-              slotsArr[firstEmpty] = item.id;
-              state.selectedPoolItemId = null;
-            } else {
-              state.selectedPoolItemId = (state.selectedPoolItemId === item.id) ? null : item.id;
-            }
-            renderBoard(boardType);
-          };
-        }
-
-        poolEl.appendChild(card);
-      });
-    }
-
-    document.getElementById('btnLockSecret').onclick = async () => {
-      if (state.secretDraftSlots.includes(null)) {
-        return notify(`يجب ملء جميع الخانات الـ ${state.itemCount} قبل الاعتماد`, 'warning');
-      }
-      if (new Set(state.secretDraftSlots).size !== state.itemCount) {
-        return notify('لا يجوز تكرار العنصر نفسه', 'error');
-      }
-
-      const chosenSecret = [...state.secretDraftSlots];
-      state.secretDraftSlots = Array(state.itemCount).fill(null);
-      document.getElementById('secretSlots').innerHTML = '';
-
-      const initialSharedArrangement = Array(state.itemCount).fill(null);
-
-      if (state.mode === 'local') {
-        _localSecretVault = chosenSecret;
-        state.currentArrangement = initialSharedArrangement;
-        state.attempts = [];
-        state.currentTurnIndex = 0;
-        state.status = 'playing';
-        state.winnerName = null;
-        state.revealedSecretIds = [];
-
-        await Swal.fire({
-          icon: 'success',
-          title: 'تم اعتماد الترتيب السري وإخفاؤه!',
-          text: `مرّر الجهاز الآن إلى اللاعب الأول: ${state.guessers[0].name}`,
-          background: '#0c0c0c',
-          color: '#c5a059',
-          confirmButtonText: 'ابدأ الجولة',
-          confirmButtonColor: '#c5a059'
-        });
-
-        renderActiveGame();
-      } else {
-        try {
-          Swal.fire({ title: 'جاري حفظ الترتيب السري...', background: '#0c0c0c', color: '#c5a059', allowOutsideClick: false, didOpen: () => Swal.showLoading() });
-          await setDoc(doc(db, "secret_vault", state.roomPin), {
-            secretIds: chosenSecret
-          });
-          await updateDoc(doc(db, "secret_rooms", state.roomPin), {
-            status: 'playing',
-            currentTurnIndex: 0,
-            currentArrangement: initialSharedArrangement,
-            attempts: [],
-            winnerName: null,
-            revealedSecretIds: []
-          });
-          Swal.close();
-        } catch (e) {
-          console.error("Lock secret error:", e);
-          Swal.close();
-          Swal.fire({ background: '#0c0c0c', color: '#ff4d6d', icon: 'error', text: formatFirebaseError(e) });
-        }
-      }
-    };
-
-    // GAMEPLAY & SHARED ARRANGEMENT
-    function renderActiveGame() {
-      switchPanel('gamePanel');
-      const currentGuesser = state.guessers[state.currentTurnIndex];
-      document.getElementById('currentTurnName').innerText = currentGuesser.name;
-      document.getElementById('turnPlayerAvatar').src = currentGuesser.avatarUrl || AVATARS[2];
-      document.getElementById('attemptCounterBadge').innerText = `المحاولة #${state.attempts.length + 1}`;
-      document.getElementById('organizerBadge').innerHTML = `<i class="fa-solid fa-crown"></i> المنظّم: ${state.organizerName}`;
-
-      const banner = document.getElementById('lastResultBanner');
-      if (state.attempts.length > 0) {
-        const last = state.attempts[state.attempts.length - 1];
-        banner.style.display = 'block';
-        document.getElementById('lastResultPlayer').innerText = `نتيجة محاولة (${last.playerName})`;
-        document.getElementById('lastResultScore').innerText = `${last.correctCount} / ${state.itemCount}`;
-      } else {
-        banner.style.display = 'none';
-      }
-
-      const isMyTurn = state.mode === 'local' || (currentGuesser.uid === currentUser.uid);
-      const isOrganizer = state.mode === 'local' || (state.organizerUid === currentUser.uid);
-
-      document.getElementById('organizerControls').style.display = isOrganizer ? 'block' : 'none';
-
-      if (isMyTurn) {
-        document.getElementById('playerBoardArea').style.display = 'block';
-        document.getElementById('onlineWaitTurnArea').style.display = 'none';
-        renderBoard('attempt');
-      } else {
-        document.getElementById('playerBoardArea').style.display = 'none';
-        document.getElementById('onlineWaitTurnArea').style.display = 'block';
-        document.getElementById('waitTurnTitle').innerText = `الدور الآن عند: ${currentGuesser.name}`;
-
-        const previewEl = document.getElementById('spectatorSharedPreview');
-        previewEl.innerHTML = state.currentArrangement.map((id, idx) => {
-          const item = state.activeItems.find(x => x.id === id);
-          if (!item) {
-            return `<div class="reveal-item" style="border-color:#333; min-width:56px;"><div style="font-size:10px; color:#777;">#${idx + 1}</div><div style="font-size:18px; color:#444;">?</div></div>`;
-          }
-          return `
-            <div class="reveal-item" style="border-color:#333; min-width:56px; padding:8px;">
-              <div style="font-size:10px; color:var(--gold);">#${idx + 1}</div>
-              <div class="svg-icon-wrap" style="width:28px; height:28px; margin:4px auto;">${item.svg}</div>
-              <div class="asset-label" style="font-size:10px;">${item.name}</div>
-            </div>
-          `;
-        }).join('');
-      }
-
-      renderAttemptsHistory('attemptsHistoryList');
-    }
-
-    function evaluateExactMatches(secretArr, attemptArr) {
-      let correctPositions = 0;
-      for (let i = 0; i < secretArr.length; i++) {
-        if (secretArr[i] === attemptArr[i]) {
-          correctPositions++;
-        }
-      }
-      return correctPositions;
-    }
-
-    document.getElementById('btnSubmitAttempt').onclick = async () => {
-      if (state.status !== 'playing' || state.isSubmitting) return;
-
-      if (state.currentArrangement.includes(null)) {
-        return notify(`يجب ملء جميع الخانات الـ ${state.itemCount} قبل التأكيد`, 'warning');
-      }
-      if (new Set(state.currentArrangement).size !== state.itemCount) {
-        return notify('لا يجوز تكرار العنصر نفسه', 'error');
-      }
-
-      state.isSubmitting = true;
-      const submitBtn = document.getElementById('btnSubmitAttempt');
-      submitBtn.disabled = true;
-
-      const currentGuesser = state.guessers[state.currentTurnIndex];
-      const submittedSnapshot = [...state.currentArrangement];
-      state.selectedPoolItemId = null;
-      state.selectedSlotIndex = null;
-
-      try {
-        if (state.mode === 'local') {
-          const correctCount = evaluateExactMatches(_localSecretVault, submittedSnapshot);
-          const record = {
-            attemptNum: state.attempts.length + 1,
-            playerName: currentGuesser.name,
-            playerAvatar: currentGuesser.avatarUrl,
-            arrangementIds: submittedSnapshot,
-            correctCount
-          };
-          state.attempts.push(record);
-          state.currentArrangement = [...submittedSnapshot];
-
-          if (correctCount === state.itemCount) {
-            state.status = 'finished';
-            state.winnerName = currentGuesser.name;
-            state.revealedSecretIds = [..._localSecretVault];
-            _localSecretVault = [];
-            renderWinScreen();
-          } else {
-            state.currentTurnIndex = (state.currentTurnIndex + 1) % state.guessers.length;
-            const nextGuesser = state.guessers[state.currentTurnIndex];
-            await Swal.fire({
-              title: `النتيجة: ${correctCount} من ${state.itemCount}`,
-              text: `يوجد ${correctCount} عناصر في مواقعها الصحيحة فقط. الدور التالي: ${nextGuesser.name} (سيكمل على نفس الترتيب)`,
-              icon: correctCount > 0 ? 'info' : 'warning',
-              background: '#0c0c0c',
-              color: '#c5a059',
-              confirmButtonText: 'متابعة',
-              confirmButtonColor: '#c5a059'
-            });
-            renderActiveGame();
-          }
-        } else {
-          Swal.fire({ title: 'جاري اعتماد المحاولة...', background: '#0c0c0c', color: '#c5a059', allowOutsideClick: false, didOpen: () => Swal.showLoading() });
-          const vaultSnap = await getDoc(doc(db, "secret_vault", state.roomPin));
-          const secretIds = vaultSnap.data().secretIds;
-          const correctCount = evaluateExactMatches(secretIds, submittedSnapshot);
-
-          const record = {
-            attemptNum: state.attempts.length + 1,
-            playerName: currentGuesser.name,
-            playerAvatar: currentGuesser.avatarUrl || AVATARS[2],
-            arrangementIds: submittedSnapshot,
-            correctCount
-          };
-
-          const updatedAttempts = [...state.attempts, record];
-
-          if (correctCount === state.itemCount) {
-            await updateDoc(doc(db, "secret_rooms", state.roomPin), {
-              currentArrangement: submittedSnapshot,
-              attempts: updatedAttempts,
-              status: 'finished',
-              winnerName: currentGuesser.name,
-              revealedSecretIds: secretIds
-            });
-          } else {
-            const nextIdx = (state.currentTurnIndex + 1) % state.guessers.length;
-            await updateDoc(doc(db, "secret_rooms", state.roomPin), {
-              currentArrangement: submittedSnapshot,
-              attempts: updatedAttempts,
-              currentTurnIndex: nextIdx
-            });
-          }
-          Swal.close();
-        }
-      } catch (e) {
-        console.error("Submit attempt error:", e);
-        Swal.close();
-        Swal.fire({ background: '#0c0c0c', color: '#ff4d6d', icon: 'error', text: formatFirebaseError(e) });
+        showMsg("authMsg", fbErr(err));
       } finally {
-        state.isSubmitting = false;
-        submitBtn.disabled = false;
+        $("btnSignup").disabled = false;
       }
     };
 
-    document.getElementById('btnForceEndRound').onclick = async () => {
-      const res = await Swal.fire({
-        title: 'إنهاء الجولة وكشف الترتيب؟',
-        text: 'سيتم إيقاف الجولة الحالية وإظهار الترتيب السري للجميع.',
-        icon: 'warning',
-        showCancelButton: true,
-        confirmButtonText: 'نعم، أنهِ الجولة',
-        cancelButtonText: 'تراجع',
-        background: '#0c0c0c',
-        color: '#c5a059',
-        confirmButtonColor: '#ff4d6d'
-      });
-      if (!res.isConfirmed) return;
-
-      if (state.mode === 'local') {
-        state.status = 'finished';
-        state.winnerName = null;
-        state.revealedSecretIds = [..._localSecretVault];
-        _localSecretVault = [];
-        renderWinScreen();
-      } else {
-        const vaultSnap = await getDoc(doc(db, "secret_vault", state.roomPin));
-        await updateDoc(doc(db, "secret_rooms", state.roomPin), {
-          status: 'finished',
-          winnerName: null,
-          revealedSecretIds: vaultSnap.data().secretIds
-        });
-      }
+    $("btnLogout").onclick = async () => {
+      if (appState.unsub) appState.unsub();
+      await signOut(auth);
     };
 
-    function renderAttemptsHistory(containerId) {
-      const listEl = document.getElementById(containerId);
-      if (containerId === 'attemptsHistoryList') {
-        document.getElementById('totalAttemptsText').innerText = `${state.attempts.length} محاولات`;
-      }
+    $("btnGoHome").onclick = () => {
+      if (appState.unsub) { appState.unsub(); appState.unsub = null; }
+      appState.roomId = null;
+      appState.room = null;
+      showCard("homeCard");
+    };
 
-      if (state.attempts.length === 0) {
-        listEl.innerHTML = `<p style="text-align:center; color:var(--text-muted); font-size:13px; padding:14px;">لا توجد محاولات مسجلة بعد.</p>`;
+    onAuthStateChanged(auth, async (fbUser) => {
+      if (!fbUser) {
+        appState.user = null;
+        $("topbar").classList.remove("show");
+        showCard("authCard");
         return;
       }
 
-      const reversed = [...state.attempts].reverse();
-      listEl.innerHTML = reversed.map(att => {
-        const seqHtml = att.arrangementIds.map((id, idx) => {
-          const item = state.activeItems.find(x => x.id === id);
-          if (!item) return `<span class="seq-chip">${id}</span>`;
-          return `<span class="seq-chip" title="${idx + 1}: ${item.name}">${item.svg} ${item.name}</span>`;
-        }).join('');
+      let name = fbUser.email.split("@")[0];
+      try {
+        const uSnap = await getDoc(doc(db, "users", fbUser.uid));
+        if (uSnap.exists() && uSnap.data().name) name = uSnap.data().name;
+      } catch (_) {}
 
-        const isPerfect = att.correctCount === state.itemCount;
-        return `
-          <div class="attempt-row">
-            <div>
-              <div class="attempt-user">
-                <img src="${att.playerAvatar || AVATARS[2]}" alt="avatar">
-                <span>#${att.attemptNum} • ${att.playerName}</span>
-              </div>
-              <div class="attempt-sequence">${seqHtml}</div>
-            </div>
-            <div class="attempt-score-badge ${isPerfect ? 'win' : ''}">${att.correctCount} / ${state.itemCount}</div>
-          </div>
-        `;
-      }).join('');
-    }
+      appState.user = { uid: fbUser.uid, name };
+      $("topName").textContent = name;
+      $("topAvatar").textContent = name.charAt(0).toUpperCase();
+      $("topbar").classList.add("show");
+      clearMsg("homeMsg");
+      showCard("homeCard");
+    });
 
-    function renderWinScreen() {
-      switchPanel('winPanel');
-      if (state.winnerName) {
-        document.getElementById('winHeadline').innerText = `فاز ${state.winnerName}!`;
-        document.getElementById('winSubtext').innerText = `تم اكتشاف الترتيب السري بالكامل (${state.itemCount}/${state.itemCount}) في المحاولة رقم ${state.attempts.length}`;
-      } else {
-        document.getElementById('winHeadline').innerText = `انتهت الجولة`;
-        document.getElementById('winSubtext').innerText = `تم إنهاء الجولة وكشف الترتيب السري`;
+    // ---------- Create & Join Room ----------
+    async function generateUniqueCode() {
+      for (let i = 0; i < 8; i++) {
+        const code = String(Math.floor(100000 + Math.random() * 900000));
+        const snap = await getDoc(doc(db, "rooms", code));
+        if (!snap.exists()) return code;
       }
-
-      const revealEl = document.getElementById('secretRevealContainer');
-      revealEl.innerHTML = state.revealedSecretIds.map((id, idx) => {
-        const item = state.activeItems.find(x => x.id === id);
-        if (!item) return '';
-        return `
-          <div class="reveal-item">
-            <div style="font-size:11px; color:var(--gold); font-weight:800;">#${idx + 1}</div>
-            <div class="svg-icon-wrap" style="margin: 6px auto;">${item.svg}</div>
-            <div class="asset-label">${item.name}</div>
-          </div>
-        `;
-      }).join('');
-
-      renderAttemptsHistory('winHistoryList');
-
-      const canControl = state.mode === 'local' || (state.organizerUid === currentUser.uid);
-      document.getElementById('replayControlsArea').style.display = canControl ? 'block' : 'none';
+      throw new Error("تعذر توليد رمز غرفة فريد.");
     }
 
-    window.replaySameSettings = async () => {
-      if (state.mode === 'local') {
-        openSecretSelectionScreen();
-      } else {
-        await updateDoc(doc(db, "secret_rooms", state.roomPin), {
-          status: 'secret_select',
-          currentTurnIndex: 0,
-          currentArrangement: Array(state.itemCount).fill(null),
+    $("btnCreateRoom").onclick = async () => {
+      clearMsg("homeMsg");
+      if (!appState.user) return showMsg("homeMsg", "يجب تسجيل الدخول أولاً.");
+
+      const itemCount = Number($("setupCount").value);
+      const itemSet = $("setupSet").value;
+      const btn = $("btnCreateRoom");
+      btn.disabled = true;
+
+      try {
+        const roomCode = await generateUniqueCode();
+        const roomData = {
+          roomCode,
+          hostId: appState.user.uid,
+          itemCount,
+          itemSet,
+          status: "waiting", // waiting | playing | finished
+          players: [{ uid: appState.user.uid, name: appState.user.name }],
+          currentPlayerIndex: 0,
+          currentArrangement: Array(itemCount).fill(null),
+          secretArrangement: [],
           attempts: [],
           winnerName: null,
-          revealedSecretIds: []
-        });
+          createdAt: serverTimestamp()
+        };
+
+        await setDoc(doc(db, "rooms", roomCode), roomData);
+        attachRoomListener(roomCode);
+      } catch (err) {
+        showMsg("homeMsg", fbErr(err));
+      } finally {
+        btn.disabled = false;
       }
     };
 
-    window.replayEditSetup = async () => {
-      if (state.mode === 'local') {
-        openSetup('local');
-      } else {
-        await updateDoc(doc(db, "secret_rooms", state.roomPin), {
-          status: 'lobby',
-          currentTurnIndex: 0,
-          currentArrangement: Array(state.itemCount).fill(null),
-          attempts: [],
-          winnerName: null,
-          revealedSecretIds: []
+    $("btnJoinRoom").onclick = async () => {
+      clearMsg("homeMsg");
+      if (!appState.user) return showMsg("homeMsg", "يجب تسجيل الدخول أولاً.");
+      const code = $("joinCodeInput").value.trim();
+      if (!code) return showMsg("homeMsg", "أدخل رمز الغرفة.");
+
+      const btn = $("btnJoinRoom");
+      btn.disabled = true;
+
+      try {
+        const roomRef = doc(db, "rooms", code);
+        await runTransaction(db, async (tx) => {
+          const snap = await tx.get(roomRef);
+          if (!snap.exists()) throw new Error("الغرفة غير موجودة.");
+          const data = snap.data();
+          const exists = data.players.some((p) => p.uid === appState.user.uid);
+          if (!exists && data.status !== "waiting") {
+            throw new Error("الجولة بدأت بالفعل ولا يمكن الانضمام.");
+          }
+          if (!exists) {
+            tx.update(roomRef, {
+              players: [...data.players, { uid: appState.user.uid, name: appState.user.name }]
+            });
+          }
         });
+        attachRoomListener(code);
+      } catch (err) {
+        showMsg("homeMsg", err.message || fbErr(err));
+      } finally {
+        btn.disabled = false;
       }
     };
+
+    $("btnCopyCode").onclick = () => {
+      if (!appState.roomId) return;
+      navigator.clipboard?.writeText(appState.roomId);
+      showMsg("lobbyMsg", "تم نسخ الرمز: " + appState.roomId, "ok");
+    };
+
+    $("btnLeaveRoom").onclick = async () => {
+      if (!appState.roomId || !appState.user) return;
+      const roomRef = doc(db, "rooms", appState.roomId);
+      try {
+        await runTransaction(db, async (tx) => {
+          const snap = await tx.get(roomRef);
+          if (!snap.exists()) return;
+          const data = snap.data();
+          const remaining = data.players.filter((p) => p.uid !== appState.user.uid);
+          if (remaining.length === 0) {
+            tx.delete(roomRef);
+          } else {
+            const newHost = data.hostId === appState.user.uid ? remaining[0].uid : data.hostId;
+            tx.update(roomRef, { players: remaining, hostId: newHost });
+          }
+        });
+      } catch (_) {}
+      if (appState.unsub) { appState.unsub(); appState.unsub = null; }
+      appState.roomId = null;
+      appState.room = null;
+      showCard("homeCard");
+    };
+
+    // ---------- Realtime Room Listener ----------
+    function attachRoomListener(roomId) {
+      if (appState.unsub) appState.unsub();
+      appState.roomId = roomId;
+
+      appState.unsub = onSnapshot(doc(db, "rooms", roomId), (snap) => {
+        if (!snap.exists()) {
+          appState.roomId = null;
+          appState.room = null;
+          showCard("homeCard");
+          return;
+        }
+        const room = snap.data();
+        appState.room = room;
+        routeRoomState(room);
+      }, (err) => {
+        showMsg("homeMsg", fbErr(err));
+      });
+    }
+
+    function routeRoomState(room) {
+      const isHost = room.hostId === appState.user.uid;
+
+      if (room.status === "waiting") {
+        showCard("lobbyCard");
+        $("lobbyCode").textContent = room.roomCode;
+        $("lobbyCount").textContent = room.players.length;
+        $("lobbyMeta").textContent = `${room.itemCount} عناصر`;
+        $("lobbyPlayers").innerHTML = room.players.map((p, idx) => `
+          <div class="player-chip">
+            <span>${idx + 1}. ${p.name}</span>
+            ${p.uid === room.hostId ? `<span class="badge">المنشئ</span>` : ""}
+          </div>
+        `).join("");
+
+        $("btnStartRound").style.display = isHost ? "block" : "none";
+        $("waitHostText").style.display = isHost ? "none" : "block";
+        return;
+      }
+
+      if (room.status === "playing") {
+        // إذا لم يُحدد الترتيب السري بعد، يختاره المنشئ
+        if (!room.secretArrangement || room.secretArrangement.length !== room.itemCount) {
+          if (isHost) {
+            showCard("secretCard");
+            if (appState.secretDraft.length !== room.itemCount) {
+              appState.secretDraft = Array(room.itemCount).fill(null);
+            }
+            renderBoard("secret", appState.secretDraft, "secretSlots", "secretPool", room);
+          } else {
+            showCard("playCard");
+            $("turnEditor").style.display = "none";
+            $("waitTurnBox").style.display = "block";
+            $("waitTurnText").textContent = "يقوم منشئ الغرفة الآن باختيار الترتيب السري...";
+            $("turnPlayerName").textContent = "-";
+            $("attemptNumLabel").textContent = "#1";
+            const hostObj = room.players.find((p) => p.uid === room.hostId);
+            $("organizerNameLabel").textContent = hostObj ? hostObj.name : "المنشئ";
+            renderAttempts("attemptsList", room);
+          }
+          return;
+        }
+
+        // الجولة جارية
+        showCard("playCard");
+        const currentPlayer = room.players[room.currentPlayerIndex] || room.players[0];
+        const hostObj = room.players.find((p) => p.uid === room.hostId);
+        $("turnPlayerName").textContent = currentPlayer.name;
+        $("attemptNumLabel").textContent = `#${room.attempts.length + 1}`;
+        $("organizerNameLabel").textContent = hostObj ? hostObj.name : "المنشئ";
+        $("btnEndRound").style.display = isHost ? "block" : "none";
+
+        const isMyTurn = currentPlayer.uid === appState.user.uid;
+        if (isMyTurn) {
+          $("turnEditor").style.display = "block";
+          $("waitTurnBox").style.display = "none";
+          // استمرار الترتيب المشترك الحالي كما هو
+          appState.attemptDraft = [...room.currentArrangement];
+          renderBoard("attempt", appState.attemptDraft, "attemptSlots", "attemptPool", room);
+        } else {
+          $("turnEditor").style.display = "none";
+          $("waitTurnBox").style.display = "block";
+          $("waitTurnText").textContent = `الدور الآن عند: ${currentPlayer.name}`;
+          renderPreviewOnly("previewSlots", room.currentArrangement, room);
+        }
+
+        renderAttempts("attemptsList", room);
+        return;
+      }
+
+      if (room.status === "finished") {
+        showCard("endCard");
+        $("endTitle").textContent = room.winnerName ? `فاز ${room.winnerName}!` : "انتهت الجولة";
+        $("endSub").textContent = room.winnerName
+          ? `تم اكتشاف الترتيب السري في المحاولة رقم ${room.attempts.length}`
+          : "تم إنهاء الجولة وكشف الترتيب السري";
+        renderPreviewOnly("revealSlots", room.secretArrangement || [], room);
+        renderAttempts("endAttemptsList", room);
+        $("btnNewRound").style.display = isHost ? "block" : "none";
+      }
+    }
+
+    // ---------- Start & Secret Arrangement ----------
+    $("btnStartRound").onclick = async () => {
+      clearMsg("lobbyMsg");
+      if (!appState.room || appState.room.players.length < 2) {
+        return showMsg("lobbyMsg", "يلزم وجود لاعبين على الأقل لبدء الجولة.");
+      }
+      try {
+        await updateDoc(doc(db, "rooms", appState.roomId), {
+          status: "playing",
+          currentPlayerIndex: 0,
+          currentArrangement: Array(appState.room.itemCount).fill(null),
+          secretArrangement: [],
+          attempts: [],
+          winnerName: null
+        });
+      } catch (err) {
+        showMsg("lobbyMsg", fbErr(err));
+      }
+    };
+
+    $("btnRandomSecret").onclick = () => {
+      if (!appState.room) return;
+      const ids = getSetItems(appState.room).map((x) => x.id);
+      for (let i = ids.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [ids[i], ids[j]] = [ids[j], ids[i]];
+      }
+      appState.secretDraft = ids;
+      appState.pickedPiece = null;
+      appState.pickedSlot = null;
+      renderBoard("secret", appState.secretDraft, "secretSlots", "secretPool", appState.room);
+    };
+
+    $("btnSaveSecret").onclick = async () => {
+      clearMsg("secretMsg");
+      const room = appState.room;
+      const draft = appState.secretDraft;
+      if (draft.length !== room.itemCount || draft.includes(null) || new Set(draft).size !== room.itemCount) {
+        return showMsg("secretMsg", "يجب وضع جميع العناصر دون تكرار أو فراغ.");
+      }
+      try {
+        await updateDoc(doc(db, "rooms", appState.roomId), {
+          secretArrangement: [...draft],
+          currentArrangement: Array(room.itemCount).fill(null),
+          currentPlayerIndex: 0,
+          attempts: []
+        });
+        appState.secretDraft = [];
+      } catch (err) {
+        showMsg("secretMsg", fbErr(err));
+      }
+    };
+
+    // ---------- Interactive Board ----------
+    function renderBoard(mode, arr, slotsId, poolId, room) {
+      const items = getSetItems(room);
+      const colsClass = `cols-${room.itemCount}`;
+      const slotsEl = $(slotsId);
+      const poolEl = $(poolId);
+      slotsEl.className = `slots ${colsClass}`;
+      poolEl.className = `pool ${colsClass}`;
+
+      slotsEl.innerHTML = "";
+      arr.forEach((itemId, idx) => {
+        const item = items.find((x) => x.id === itemId);
+        const slot = document.createElement("div");
+        slot.className = `slot ${item ? "filled" : ""} ${appState.pickedSlot === idx ? "picked" : ""}`;
+        slot.innerHTML = `<span class="slot-n">${idx + 1}</span>` + (item
+          ? `${item.svg}<span class="piece-name">${item.name}</span>`
+          : `<span style="color:var(--muted);font-size:12px;">فارغ</span>`);
+
+        slot.onclick = () => {
+          if (appState.pickedPiece) {
+            const prevIdx = arr.indexOf(appState.pickedPiece);
+            if (prevIdx !== -1) arr[prevIdx] = null;
+            arr[idx] = appState.pickedPiece;
+            appState.pickedPiece = null;
+            appState.pickedSlot = null;
+          } else if (appState.pickedSlot !== null) {
+            [arr[idx], arr[appState.pickedSlot]] = [arr[appState.pickedSlot], arr[idx]];
+            appState.pickedSlot = null;
+          } else if (item) {
+            appState.pickedSlot = idx;
+          }
+          renderBoard(mode, arr, slotsId, poolId, room);
+        };
+        slotsEl.appendChild(slot);
+      });
+
+      poolEl.innerHTML = "";
+      items.forEach((item) => {
+        const used = arr.includes(item.id);
+        const piece = document.createElement("div");
+        piece.className = `piece ${used ? "used" : ""} ${appState.pickedPiece === item.id ? "picked" : ""}`;
+        piece.innerHTML = `${item.svg}<span class="piece-name">${item.name}</span>`;
+        if (!used) {
+          piece.onclick = () => {
+            appState.pickedSlot = null;
+            const emptyIdx = arr.indexOf(null);
+            if (emptyIdx !== -1) {
+              arr[emptyIdx] = item.id;
+              appState.pickedPiece = null;
+            } else {
+              appState.pickedPiece = appState.pickedPiece === item.id ? null : item.id;
+            }
+            renderBoard(mode, arr, slotsId, poolId, room);
+          };
+        }
+        poolEl.appendChild(piece);
+      });
+    }
+
+    function renderPreviewOnly(targetId, arr, room) {
+      const items = getSetItems(room);
+      const el = $(targetId);
+      el.className = `slots cols-${room.itemCount || 6}`;
+      el.innerHTML = arr.map((id, idx) => {
+        const item = items.find((x) => x.id === id);
+        return `<div class="slot ${item ? "filled" : ""}">
+          <span class="slot-n">${idx + 1}</span>
+          ${item ? `${item.svg}<span class="piece-name">${item.name}</span>` : `<span style="color:var(--muted);">?</span>`}
+        </div>`;
+      }).join("");
+    }
+
+    $("btnClearAttempt").onclick = () => {
+      if (!appState.room) return;
+      appState.attemptDraft = Array(appState.room.itemCount).fill(null);
+      appState.pickedPiece = null;
+      appState.pickedSlot = null;
+      renderBoard("attempt", appState.attemptDraft, "attemptSlots", "attemptPool", appState.room);
+    };
+
+    // ---------- Submit Attempt (Transaction) ----------
+    $("btnConfirmAttempt").onclick = async () => {
+      clearMsg("playMsg");
+      if (appState.isSubmitting || !appState.room) return;
+
+      const draft = [...appState.attemptDraft];
+      const count = appState.room.itemCount;
+      if (draft.length !== count || draft.includes(null) || new Set(draft).size !== count) {
+        return showMsg("playMsg", "أكمل جميع الخانات دون تكرار قبل التأكيد.");
+      }
+
+      appState.isSubmitting = true;
+      $("btnConfirmAttempt").disabled = true;
+
+      try {
+        const roomRef = doc(db, "rooms", appState.roomId);
+        await runTransaction(db, async (tx) => {
+          const snap = await tx.get(roomRef);
+          if (!snap.exists()) throw new Error("الغرفة غير موجودة.");
+          const room = snap.data();
+          if (room.status !== "playing") throw new Error("الجولة منتهية.");
+
+          const turnPlayer = room.players[room.currentPlayerIndex];
+          if (!turnPlayer || turnPlayer.uid !== appState.user.uid) {
+            throw new Error("ليس دورك الآن.");
+          }
+
+          let correctCount = 0;
+          for (let i = 0; i < count; i++) {
+            if (room.secretArrangement[i] === draft[i]) correctCount++;
+          }
+
+          const newAttempt = {
+            number: room.attempts.length + 1,
+            playerName: turnPlayer.name,
+            arrangement: draft,
+            correctCount
+          };
+
+          const attempts = [...room.attempts, newAttempt];
+          const won = correctCount === count;
+
+          tx.update(roomRef, {
+            currentArrangement: draft,
+            attempts,
+            currentPlayerIndex: won ? room.currentPlayerIndex : (room.currentPlayerIndex + 1) % room.players.length,
+            status: won ? "finished" : "playing",
+            winnerName: won ? turnPlayer.name : null
+          });
+        });
+      } catch (err) {
+        showMsg("playMsg", err.message || fbErr(err));
+      } finally {
+        appState.isSubmitting = false;
+        $("btnConfirmAttempt").disabled = false;
+      }
+    };
+
+    $("btnEndRound").onclick = async () => {
+      if (!appState.room || appState.room.hostId !== appState.user.uid) return;
+      try {
+        await updateDoc(doc(db, "rooms", appState.roomId), { status: "finished" });
+      } catch (err) {
+        showMsg("playMsg", fbErr(err));
+      }
+    };
+
+    $("btnNewRound").onclick = async () => {
+      if (!appState.room || appState.room.hostId !== appState.user.uid) return;
+      const count = appState.room.itemCount;
+      appState.secretDraft = Array(count).fill(null);
+      try {
+        await updateDoc(doc(db, "rooms", appState.roomId), {
+          status: "playing",
+          currentPlayerIndex: 0,
+          currentArrangement: Array(count).fill(null),
+          secretArrangement: [],
+          attempts: [],
+          winnerName: null
+        });
+      } catch (_) {}
+    };
+
+    $("btnBackHomeEnd").onclick = () => $("btnGoHome").click();
+
+    function renderAttempts(targetId, room) {
+      const items = getSetItems(room);
+      const list = $(targetId);
+      if (!room.attempts || room.attempts.length === 0) {
+        list.innerHTML = `<p class="sub" style="margin:0;">لا توجد محاولات بعد.</p>`;
+        return;
+      }
+      list.innerHTML = [...room.attempts].reverse().map((att) => {
+        const tags = (att.arrangement || []).map((id) => {
+          const it = items.find((x) => x.id === id);
+          return `<span class="seq-tag">${it ? it.svg + it.name : id}</span>`;
+        }).join("");
+        const isWin = att.correctCount === room.itemCount;
+        return `<div class="attempt-item">
+          <div>
+            <strong>#${att.number} - ${att.playerName}</strong>
+            <div class="attempt-seq">${tags}</div>
+          </div>
+          <span class="score-pill ${isWin ? "win" : ""}">${att.correctCount}/${room.itemCount}</span>
+        </div>`;
+      }).join("");
+    }
   </script>
 </body>
 </html>
