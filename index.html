@@ -56,9 +56,6 @@
       padding: 16px;
     }
 
-    /* ========================================= */
-    /* TOP HEADER BAR                            */
-    /* ========================================= */
     .top-bar {
       width: 100%;
       max-width: 720px;
@@ -145,9 +142,6 @@
       box-shadow: 0 0 12px var(--glow-gold);
     }
 
-    /* ========================================= */
-    /* MAIN CONTAINER & GLASS PANELS             */
-    /* ========================================= */
     .app-container {
       width: 100%;
       max-width: 720px;
@@ -204,9 +198,6 @@
       font-size: 14px;
     }
 
-    /* ========================================= */
-    /* FORMS, INPUTS & BUTTONS                   */
-    /* ========================================= */
     .form-group {
       margin-bottom: 16px;
       text-align: right;
@@ -310,9 +301,6 @@
       color: var(--danger);
     }
 
-    /* ========================================= */
-    /* AVATAR SELECTOR                           */
-    /* ========================================= */
     .avatars-grid {
       display: flex;
       justify-content: center;
@@ -346,9 +334,6 @@
       filter: grayscale(0%) brightness(1.05);
     }
 
-    /* ========================================= */
-    /* MODE & LOBBY CARDS                        */
-    /* ========================================= */
     .mode-grid {
       display: grid;
       grid-template-columns: 1fr 1fr;
@@ -388,7 +373,6 @@
       line-height: 1.5;
     }
 
-    /* PIN Box & Copy */
     .pin-container {
       display: flex;
       align-items: center;
@@ -425,7 +409,6 @@
       color: #000;
     }
 
-    /* Players List in Setup & Lobby */
     .players-list {
       display: flex;
       flex-direction: column;
@@ -499,7 +482,6 @@
       border-color: var(--gold);
     }
 
-    /* Category & Count Pills */
     .pills-grid {
       display: grid;
       grid-template-columns: repeat(2, 1fr);
@@ -528,9 +510,6 @@
       color: var(--gold);
     }
 
-    /* ========================================= */
-    /* GAMEPLAY BOARD, SLOTS & SVG ASSETS        */
-    /* ========================================= */
     .status-header {
       display: flex;
       justify-content: space-between;
@@ -711,7 +690,6 @@
       max-width: 95%;
     }
 
-    /* Result Feedback Banner */
     .result-banner {
       display: none;
       background: linear-gradient(135deg, rgba(197, 160, 89, 0.2), rgba(14, 14, 14, 0.96));
@@ -733,7 +711,6 @@
       line-height: 1.2;
     }
 
-    /* Attempts Log */
     .history-box {
       margin-top: 20px;
       border-top: 1px solid var(--border-color);
@@ -811,7 +788,6 @@
       color: var(--success);
     }
 
-    /* Win Reveal */
     .reveal-grid {
       display: flex;
       justify-content: center;
@@ -836,7 +812,6 @@
 </head>
 <body>
 
-  <!-- Top Header Bar -->
   <header class="top-bar" id="topBar">
     <div class="user-profile-trigger" onclick="openProfileModal()" title="تعديل الاسم والصورة">
       <div class="avatar-crown-wrap">
@@ -859,7 +834,7 @@
 
     <!-- 1. LOGIN PANEL -->
     <section class="panel show" id="loginPanel">
-      <div class="panel-title">
+      <div class="panel-header">
         <h1>The Arena</h1>
         <p>سجّل دخولك لبدء تحدي الترتيب السري</p>
       </div>
@@ -877,7 +852,7 @@
 
     <!-- 2. SIGNUP PANEL -->
     <section class="panel" id="signupPanel">
-      <div class="panel-title">
+      <div class="panel-header">
         <h2>إنشاء حساب جديد</h2>
         <p>اختر صورتك الرمزية واسمك المستعار</p>
       </div>
@@ -900,7 +875,7 @@
 
     <!-- 3. HOME PANEL -->
     <section class="panel" id="homePanel">
-      <div class="panel-title">
+      <div class="panel-header">
         <h1>اكتشاف الترتيب السري</h1>
         <p>تحدّي الذكاء والاستنتاج والتعاون بين اللاعبين</p>
       </div>
@@ -918,9 +893,9 @@
       </div>
     </section>
 
-    <!-- 3B. ONLINE MULTIPLAYER MENU (CREATE OR JOIN) -->
+    <!-- 3B. ONLINE MULTIPLAYER MENU -->
     <section class="panel" id="onlineMenuPanel">
-      <div class="panel-title">
+      <div class="panel-header">
         <h2>اللعب أونلاين</h2>
         <p>أنشئ غرفة جديدة أو انضم إلى غرفة أصدقائك</p>
       </div>
@@ -941,7 +916,7 @@
 
     <!-- 4. SETUP PANEL -->
     <section class="panel" id="setupPanel">
-      <div class="panel-title">
+      <div class="panel-header">
         <h2 id="setupTitle">إعدادات الجولة</h2>
         <p>حدد عدد العناصر والمجموعة قبل البدء</p>
       </div>
@@ -960,11 +935,10 @@
         <div class="pills-grid" id="categoryGrid"></div>
       </div>
 
-      <!-- Local Players Editor -->
       <div id="localPlayersSection">
         <div class="section-row-label">
           <span>اللاعبون والأدوار (التاج = منظّم التحدي)</span>
-          <button class="mini-btn" style="width:auto; padding:0 10px;" onclick="addLocalPlayer()"><i class="fa-solid fa-user-plus"></i> إضافة</button>
+          <button class="mini-btn" style="width:auto; padding:0 10px;" onclick="addLocalPlayer()"><i class="fa-solid fa-user-plus"></i>&nbsp;إضافة</button>
         </div>
         <div class="players-list" id="localPlayersList"></div>
       </div>
@@ -975,7 +949,7 @@
 
     <!-- 5. ONLINE LOBBY PANEL -->
     <section class="panel" id="onlineLobbyPanel">
-      <div class="panel-title">
+      <div class="panel-header">
         <h2>غرفة الانتظار (Lobby)</h2>
         <p>شارك رمز الغرفة مع أصدقائك للانضمام</p>
       </div>
@@ -991,7 +965,6 @@
       </div>
       <div class="players-list" id="onlineLobbyPlayers"></div>
 
-      <!-- Host Settings & Start -->
       <div id="hostLobbyControls" style="display:none; margin-top: 14px;">
         <div class="section-row-label"><span>إعدادات الجولة (للمنشئ فقط)</span></div>
         <div class="pills-grid cols-3" style="margin-bottom: 10px;">
@@ -1010,16 +983,16 @@
       <button class="btn-outline btn-danger" onclick="leaveOnlineRoom()">مغادرة الغرفة</button>
     </section>
 
-    <!-- 6. SECRET SELECTION PANEL (ORGANIZER ONLY) -->
+    <!-- 6. SECRET SELECTION PANEL -->
     <section class="panel" id="secretPanel">
-      <div class="panel-title">
+      <div class="panel-header">
         <h2>اختيار الترتيب السري</h2>
         <p id="organizerPrompt">رتّب العناصر سراً بعيداً عن أعين بقية اللاعبين</p>
       </div>
 
       <div class="section-row-label">
         <span>خانات الترتيب السري</span>
-        <button class="mini-btn" style="width:auto; padding:0 10px;" onclick="randomizeSecret()"><i class="fa-solid fa-shuffle"></i> توزيع عشوائي</button>
+        <button class="mini-btn" style="width:auto; padding:0 10px;" onclick="randomizeSecret()"><i class="fa-solid fa-shuffle"></i>&nbsp;توزيع عشوائي</button>
       </div>
       <div class="slots-grid cols-6" id="secretSlots"></div>
 
@@ -1046,14 +1019,12 @@
         </div>
       </div>
 
-      <!-- Last Attempt Result Banner -->
       <div class="result-banner" id="lastResultBanner">
         <div style="font-size: 13px; color: #ddd;" id="lastResultPlayer">نتيجة محاولة أحمد</div>
         <div class="big-num" id="lastResultScore">2 / 6</div>
         <div style="font-size: 12px; color: var(--text-muted);">عدد العناصر الموجودة في مواقعها الصحيحة فقط</div>
       </div>
 
-      <!-- Shared Arrangement Board -->
       <div id="playerBoardArea">
         <div class="section-row-label">
           <span>الترتيب المشترك الحالي (عدّل عليه أو بدّل أماكن العناصر)</span>
@@ -1069,7 +1040,6 @@
         <button class="btn-gold" id="btnSubmitAttempt"><i class="fa-solid fa-check-double"></i> تأكيد الترتيب</button>
       </div>
 
-      <!-- Spectator / Other Players View during Online Turn -->
       <div id="onlineWaitTurnArea" style="display:none; text-align:center; padding: 20px; background: var(--input-bg); border-radius: 16px; border: 1px solid var(--border-color); margin-bottom: 16px;">
         <div style="margin-bottom: 12px;">
           <i class="fa-solid fa-hourglass-half fa-spin" style="font-size: 26px; color: var(--gold);"></i>
@@ -1079,14 +1049,12 @@
         <div class="reveal-grid" id="spectatorSharedPreview" style="margin: 0;"></div>
       </div>
 
-      <!-- Organizer Force End Button -->
       <div id="organizerControls" style="margin-top: 12px; display: none;">
         <button class="btn-outline btn-danger" style="height: 42px; font-size: 13px;" id="btnForceEndRound">
           <i class="fa-solid fa-flag-checkered"></i> إنهاء الجولة وكشف الترتيب السري
         </button>
       </div>
 
-      <!-- Attempts Log -->
       <div class="history-box">
         <div class="section-row-label">
           <span><i class="fa-solid fa-clock-rotate-left"></i> سجل المحاولات السابقة</span>
@@ -1132,7 +1100,7 @@
   <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-app.js";
     import { getAuth, createUserWithEmailAndPassword, signInWithEmailAndPassword, onAuthStateChanged, signOut, setPersistence, browserLocalPersistence } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-auth.js";
-    import { getFirestore, doc, setDoc, getDoc, updateDoc, onSnapshot, arrayUnion } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore.js";
+    import { getFirestore, doc, setDoc, getDoc, updateDoc, onSnapshot, arrayUnion, serverTimestamp } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore.js";
 
     const firebaseConfig = {
       apiKey: "AIzaSyCuSHbu2RqMl7-4DICZf8XyM9B4hzbpdOQ",
@@ -1148,19 +1116,14 @@
     const auth = getAuth(app);
     const db = getFirestore(app);
 
-    // Ensure session persists across page reloads
-    setPersistence(auth, browserLocalPersistence).catch(() => {});
+    setPersistence(auth, browserLocalPersistence).catch((e) => console.error("Persistence error:", e));
 
-    // ==========================================
-    // 1. CUSTOM SVG ASSETS LIBRARY (NO EMOJIS)
-    // ==========================================
     const AVATARS = [
       "https://cdn.pfps.gg/pfps/5024-dark-aesthetic-anime-profile-avatar.png",
       "https://i.pinimg.com/736x/35/cd/4d/35cd4dd145c0aaa1027b37d3c910ace3.jpg",
       "https://i.pinimg.com/736x/b8/6d/61/b86d610fbc909254943f3a262dd400b9.jpg",
       "https://i.pinimg.com/736x/f7/4d/9c/f74d9c7191428e3a01f8a63739862c44.jpg",
-      "https://i.pinimg.com/736x/22/09/7a/22097abef6a3ebdae64e4811e931fece.jpg",
-      "https://i.pinimg.com/736x/8c/4e/1d/8c4e1d2a7b9f8c2a6b5e9d4f3a1c8b7e.jpg"
+      "https://i.pinimg.com/736x/22/09/7a/22097abef6a3ebdae64e4811e931fece.jpg"
     ];
 
     const ITEM_CATEGORIES = {
@@ -1253,48 +1216,57 @@
       }
     };
 
-    // ==========================================
-    // 2. GAME STATE & CLOSURE VAULT
-    // ==========================================
     let currentUser = null;
     let selectedSignupAvatar = AVATARS[2];
-    let _localSecretVault = []; // Protected closure array for local play
+    let _localSecretVault = [];
 
     const state = {
-      mode: 'online', // 'online' | 'local'
+      mode: 'online',
       roomPin: null,
       unsubRoom: null,
       isSubmitting: false,
       itemCount: 6,
       categoryKey: 'shapes',
       activeItems: [],
-      // Local mode players
       localPlayers: [
         { id: 'p1', name: 'المنظّم', avatarUrl: AVATARS[2], isOrganizer: true },
         { id: 'p2', name: 'أحمد', avatarUrl: AVATARS[0], isOrganizer: false },
         { id: 'p3', name: 'خالد', avatarUrl: AVATARS[1], isOrganizer: false },
         { id: 'p4', name: 'سارة', avatarUrl: AVATARS[3], isOrganizer: false }
       ],
-      // Active match state
       guessers: [],
       organizerName: '',
       organizerUid: null,
       currentTurnIndex: 0,
-      // CRITICAL: Shared arrangement persisted across turns!
       currentArrangement: [],
       attempts: [],
       status: 'setup',
       winnerName: null,
       revealedSecretIds: [],
-      // UI interaction pointers
       secretDraftSlots: [],
       selectedPoolItemId: null,
       selectedSlotIndex: null
     };
 
-    // ==========================================
-    // 3. AUTHENTICATION (FIXED & PERSISTENT)
-    // ==========================================
+    function formatFirebaseError(err) {
+      const code = err && err.code ? err.code : 'unknown-error';
+      const message = err && err.message ? err.message : String(err);
+      return `[${code}] ${message}`;
+    }
+
+    // Generate unique 6-digit PIN verified against Firestore
+    async function generateUniqueRoomPin() {
+      for (let attempt = 0; attempt < 10; attempt++) {
+        const candidatePin = Math.floor(100000 + Math.random() * 900000).toString();
+        const existingSnap = await getDoc(doc(db, "secret_rooms", candidatePin));
+        if (!existingSnap.exists()) {
+          return candidatePin;
+        }
+      }
+      return `${Math.floor(10000 + Math.random() * 90000)}${Date.now().toString().slice(-1)}`;
+    }
+
+    // AUTHENTICATION
     const signupAvatarsEl = document.getElementById('signupAvatars');
     AVATARS.forEach((url, idx) => {
       const div = document.createElement('div');
@@ -1333,17 +1305,18 @@
 
       try {
         await signInWithEmailAndPassword(auth, email, pass);
-        // onAuthStateChanged will close Swal and transition to homePanel
       } catch (err) {
+        console.error("Login error:", err);
         Swal.close();
         btn.disabled = false;
-        let msg = 'فشل تسجيل الدخول. تأكد من البريد الإلكتروني وكلمة المرور.';
-        if (err.code === 'auth/user-not-found' || err.code === 'auth/invalid-credential') {
-          msg = 'بيانات الدخول غير صحيحة أو الحساب غير مسجل.';
-        } else if (err.code === 'auth/too-many-requests') {
-          msg = 'تم حظر المحاولات مؤقتاً لكثرة المحاولات الخاطئة.';
-        }
-        Swal.fire({ background: '#0c0c0c', color: '#ff4d6d', icon: 'error', text: msg, confirmButtonColor: '#c5a059' });
+        Swal.fire({
+          background: '#0c0c0c',
+          color: '#ff4d6d',
+          icon: 'error',
+          title: 'فشل تسجيل الدخول',
+          text: formatFirebaseError(err),
+          confirmButtonColor: '#c5a059'
+        });
       }
     };
 
@@ -1375,9 +1348,17 @@
           avatarUrl: selectedSignupAvatar
         }, { merge: true });
       } catch (err) {
+        console.error("Signup error:", err);
         Swal.close();
         btn.disabled = false;
-        Swal.fire({ background: '#0c0c0c', color: '#ff4d6d', icon: 'error', text: err.message, confirmButtonColor: '#c5a059' });
+        Swal.fire({
+          background: '#0c0c0c',
+          color: '#ff4d6d',
+          icon: 'error',
+          title: 'فشل إنشاء الحساب',
+          text: formatFirebaseError(err),
+          confirmButtonColor: '#c5a059'
+        });
       }
     };
 
@@ -1402,9 +1383,11 @@
             await setDoc(doc(db, "users", user.uid), currentUser, { merge: true });
           }
         } catch (e) {
+          console.error("User profile fetch error:", e);
           currentUser = {
             uid: user.uid,
-            username: user.email.split('@')[0],
+            username: user.displayName || user.email.split('@')[0],
+            email: user.email,
             avatarUrl: AVATARS[2]
           };
         }
@@ -1415,17 +1398,20 @@
         state.localPlayers[0].name = currentUser.username;
         state.localPlayers[0].avatarUrl = currentUser.avatarUrl;
 
-        // Check if user had an active room in sessionStorage for reconnection
         const savedRoom = sessionStorage.getItem('activeSecretRoom');
         if (savedRoom) {
-          const roomSnap = await getDoc(doc(db, "secret_rooms", savedRoom));
-          if (roomSnap.exists() && roomSnap.data().status !== 'finished') {
-            const roomData = roomSnap.data();
-            if (roomData.players.some(p => p.uid === currentUser.uid)) {
-              state.mode = 'online';
-              subscribeOnlineRoom(savedRoom);
-              return;
+          try {
+            const roomSnap = await getDoc(doc(db, "secret_rooms", savedRoom));
+            if (roomSnap.exists() && roomSnap.data().status !== 'finished') {
+              const roomData = roomSnap.data();
+              if (roomData.players.some(p => p.uid === currentUser.uid)) {
+                state.mode = 'online';
+                subscribeOnlineRoom(savedRoom);
+                return;
+              }
             }
+          } catch (e) {
+            console.error("Reconnect room error:", e);
           }
           sessionStorage.removeItem('activeSecretRoom');
         }
@@ -1451,7 +1437,6 @@
       window.location.reload();
     };
 
-    // Profile Editor (Nickname & Avatar)
     window.openProfileModal = async () => {
       if (!currentUser) return;
       let tempAvatar = currentUser.avatarUrl;
@@ -1549,9 +1534,7 @@
       });
     }
 
-    // ==========================================
-    // 4. ONLINE MULTIPLAYER MENU & ROOMS
-    // ==========================================
+    // ONLINE MULTIPLAYER MENU & ROOM CREATION / JOINING
     window.openOnlineMenu = () => {
       switchPanel('onlineMenuPanel');
     };
@@ -1618,8 +1601,15 @@
         sessionStorage.setItem('activeSecretRoom', cleanPin);
         subscribeOnlineRoom(cleanPin);
       } catch (e) {
+        console.error("Join room error:", e);
         Swal.close();
-        Swal.fire({ background: '#0c0c0c', color: '#ff4d6d', icon: 'error', text: 'حدث خطأ أثناء الاتصال بالغرفة.' });
+        Swal.fire({
+          background: '#0c0c0c',
+          color: '#ff4d6d',
+          icon: 'error',
+          title: 'تعذر الانضمام إلى الغرفة',
+          text: formatFirebaseError(e)
+        });
       }
     };
 
@@ -1641,14 +1631,14 @@
               await updateDoc(roomRef, { players: updatedPlayers });
             }
           }
-        } catch (e) {}
+        } catch (e) {
+          console.error("Leave room error:", e);
+        }
       }
       goHome();
     };
 
-    // ==========================================
-    // 5. SETUP & LOBBY MANAGEMENT
-    // ==========================================
+    // SETUP & LOBBY
     window.openSetup = (mode) => {
       state.mode = mode;
       document.getElementById('setupTitle').innerText = mode === 'local' ? 'إعداد الجولة (جهاز واحد)' : 'إنشاء غرفة أونلاين';
@@ -1742,11 +1732,29 @@
         state.guessers = guessers.map(g => ({ uid: g.id, name: g.name, avatarUrl: g.avatarUrl }));
         openSecretSelectionScreen();
       } else {
-        const pin = Math.floor(100000 + Math.random() * 900000).toString();
-        Swal.fire({ title: 'جاري إنشاء الغرفة...', background: '#0c0c0c', color: '#c5a059', allowOutsideClick: false, didOpen: () => Swal.showLoading() });
+        if (!currentUser || !currentUser.uid) {
+          return Swal.fire({
+            background: '#0c0c0c',
+            color: '#ff4d6d',
+            icon: 'error',
+            title: 'خطأ في جلسة المستخدم',
+            text: 'لم يتم العثور على بيانات المستخدم المسجل. أعد تسجيل الدخول.'
+          });
+        }
+
+        const btn = document.getElementById('btnProceedSetup');
+        btn.disabled = true;
+        Swal.fire({
+          title: 'جاري إنشاء الغرفة وتوليد الرمز...',
+          background: '#0c0c0c',
+          color: '#c5a059',
+          allowOutsideClick: false,
+          didOpen: () => Swal.showLoading()
+        });
 
         try {
-          await setDoc(doc(db, "secret_rooms", pin), {
+          const pin = await generateUniqueRoomPin();
+          const roomPayload = {
             pin,
             hostUid: currentUser.uid,
             organizerUid: currentUser.uid,
@@ -1754,6 +1762,7 @@
             categoryKey: state.categoryKey,
             activeItems: state.activeItems,
             status: 'lobby',
+            createdAt: serverTimestamp(),
             players: [{
               uid: currentUser.uid,
               name: currentUser.username,
@@ -1766,20 +1775,30 @@
             attempts: [],
             winnerName: null,
             revealedSecretIds: []
-          });
-          Swal.close();
+          };
+
+          await setDoc(doc(db, "secret_rooms", pin), roomPayload);
           sessionStorage.setItem('activeSecretRoom', pin);
-          subscribeOnlineRoom(pin);
-        } catch (e) {
           Swal.close();
-          Swal.fire({ background: '#0c0c0c', color: '#ff4d6d', icon: 'error', text: 'فشل إنشاء الغرفة' });
+          btn.disabled = false;
+          subscribeOnlineRoom(pin);
+        } catch (err) {
+          console.error("Create room failed:", err);
+          Swal.close();
+          btn.disabled = false;
+          Swal.fire({
+            background: '#0c0c0c',
+            color: '#ff4d6d',
+            icon: 'error',
+            title: 'فشل إنشاء الغرفة',
+            text: formatFirebaseError(err),
+            confirmButtonColor: '#c5a059'
+          });
         }
       }
     };
 
-    // ==========================================
-    // 6. REAL-TIME ONLINE SYNC (onSnapshot)
-    // ==========================================
+    // REAL-TIME ONLINE SYNC
     function subscribeOnlineRoom(pin) {
       if (state.unsubRoom) state.unsubRoom();
       state.roomPin = pin;
@@ -1796,7 +1815,6 @@
         state.organizerUid = room.organizerUid;
         state.guessers = room.guessers || [];
         state.currentTurnIndex = room.currentTurnIndex || 0;
-        // CRITICAL: Sync the shared arrangement across all clients
         state.currentArrangement = (room.currentArrangement && room.currentArrangement.length === room.itemCount)
           ? [...room.currentArrangement]
           : Array(room.itemCount).fill(null);
@@ -1835,6 +1853,15 @@
           Swal.close();
           renderWinScreen();
         }
+      }, (err) => {
+        console.error("Room snapshot error:", err);
+        Swal.fire({
+          background: '#0c0c0c',
+          color: '#ff4d6d',
+          icon: 'error',
+          title: 'خطأ في مزامنة الغرفة',
+          text: formatFirebaseError(err)
+        });
       });
     }
 
@@ -1933,9 +1960,7 @@
       });
     };
 
-    // ==========================================
-    // 7. INTERACTIVE ARRANGEMENT BOARD (SVG)
-    // ==========================================
+    // INTERACTIVE BOARD
     function openSecretSelectionScreen() {
       state.secretDraftSlots = Array(state.itemCount).fill(null);
       state.selectedPoolItemId = null;
@@ -1960,8 +1985,6 @@
     };
 
     function renderBoard(boardType) {
-      // boardType === 'secret' uses secretDraftSlots
-      // boardType === 'attempt' uses state.currentArrangement (NEVER reset between turns!)
       const slotsArr = boardType === 'secret' ? state.secretDraftSlots : state.currentArrangement;
       const slotsEl = document.getElementById(boardType === 'secret' ? 'secretSlots' : 'attemptSlots');
       const poolEl = document.getElementById(boardType === 'secret' ? 'secretPool' : 'attemptPool');
@@ -1999,7 +2022,6 @@
           `;
         }
 
-        // Drag & Drop handlers
         slotDiv.ondragover = (e) => {
           e.preventDefault();
           slotDiv.classList.add('drag-over');
@@ -2026,7 +2048,6 @@
           renderBoard(boardType);
         };
 
-        // Tap / Click Swap & Place
         slotDiv.onclick = () => {
           if (state.selectedPoolItemId) {
             const oldIdx = slotsArr.indexOf(state.selectedPoolItemId);
@@ -2048,7 +2069,6 @@
         slotsEl.appendChild(slotDiv);
       });
 
-      // Render Pool
       poolEl.innerHTML = '';
       state.activeItems.forEach((item) => {
         const isUsed = slotsArr.includes(item.id);
@@ -2081,7 +2101,6 @@
       });
     }
 
-    // Lock Secret Arrangement
     document.getElementById('btnLockSecret').onclick = async () => {
       if (state.secretDraftSlots.includes(null)) {
         return notify(`يجب ملء جميع الخانات الـ ${state.itemCount} قبل الاعتماد`, 'warning');
@@ -2091,11 +2110,9 @@
       }
 
       const chosenSecret = [...state.secretDraftSlots];
-      // Wipe draft from memory & DOM immediately
       state.secretDraftSlots = Array(state.itemCount).fill(null);
       document.getElementById('secretSlots').innerHTML = '';
 
-      // Initialize Shared Arrangement as empty slots ONLY ONCE at start of round
       const initialSharedArrangement = Array(state.itemCount).fill(null);
 
       if (state.mode === 'local') {
@@ -2134,15 +2151,14 @@
           });
           Swal.close();
         } catch (e) {
+          console.error("Lock secret error:", e);
           Swal.close();
-          Swal.fire({ background: '#0c0c0c', color: '#ff4d6d', icon: 'error', text: 'تعذر حفظ الترتيب السري' });
+          Swal.fire({ background: '#0c0c0c', color: '#ff4d6d', icon: 'error', text: formatFirebaseError(e) });
         }
       }
     };
 
-    // ==========================================
-    // 8. SHARED ARRANGEMENT GAMEPLAY & TURNS
-    // ==========================================
+    // GAMEPLAY & SHARED ARRANGEMENT
     function renderActiveGame() {
       switchPanel('gamePanel');
       const currentGuesser = state.guessers[state.currentTurnIndex];
@@ -2151,7 +2167,6 @@
       document.getElementById('attemptCounterBadge').innerText = `المحاولة #${state.attempts.length + 1}`;
       document.getElementById('organizerBadge').innerHTML = `<i class="fa-solid fa-crown"></i> المنظّم: ${state.organizerName}`;
 
-      // Show latest attempt result banner
       const banner = document.getElementById('lastResultBanner');
       if (state.attempts.length > 0) {
         const last = state.attempts[state.attempts.length - 1];
@@ -2170,14 +2185,12 @@
       if (isMyTurn) {
         document.getElementById('playerBoardArea').style.display = 'block';
         document.getElementById('onlineWaitTurnArea').style.display = 'none';
-        // Render state.currentArrangement directly (preserves previous player's arrangement!)
         renderBoard('attempt');
       } else {
         document.getElementById('playerBoardArea').style.display = 'none';
         document.getElementById('onlineWaitTurnArea').style.display = 'block';
         document.getElementById('waitTurnTitle').innerText = `الدور الآن عند: ${currentGuesser.name}`;
 
-        // Show live read-only preview of currentArrangement to waiting players
         const previewEl = document.getElementById('spectatorSharedPreview');
         previewEl.innerHTML = state.currentArrangement.map((id, idx) => {
           const item = state.activeItems.find(x => x.id === id);
@@ -2222,7 +2235,6 @@
       submitBtn.disabled = true;
 
       const currentGuesser = state.guessers[state.currentTurnIndex];
-      // Snapshot of this attempt (deep copy so future edits don't mutate history)
       const submittedSnapshot = [...state.currentArrangement];
       state.selectedPoolItemId = null;
       state.selectedSlotIndex = null;
@@ -2238,7 +2250,6 @@
             correctCount
           };
           state.attempts.push(record);
-          // Keep currentArrangement updated with submittedSnapshot for the next player!
           state.currentArrangement = [...submittedSnapshot];
 
           if (correctCount === state.itemCount) {
@@ -2262,7 +2273,6 @@
             renderActiveGame();
           }
         } else {
-          // Online Mode
           Swal.fire({ title: 'جاري اعتماد المحاولة...', background: '#0c0c0c', color: '#c5a059', allowOutsideClick: false, didOpen: () => Swal.showLoading() });
           const vaultSnap = await getDoc(doc(db, "secret_vault", state.roomPin));
           const secretIds = vaultSnap.data().secretIds;
@@ -2297,8 +2307,9 @@
           Swal.close();
         }
       } catch (e) {
+        console.error("Submit attempt error:", e);
         Swal.close();
-        Swal.fire({ background: '#0c0c0c', color: '#ff4d6d', icon: 'error', text: 'حدث خطأ أثناء إرسال المحاولة' });
+        Swal.fire({ background: '#0c0c0c', color: '#ff4d6d', icon: 'error', text: formatFirebaseError(e) });
       } finally {
         state.isSubmitting = false;
         submitBtn.disabled = false;
@@ -2370,9 +2381,6 @@
       }).join('');
     }
 
-    // ==========================================
-    // 9. WIN SCREEN & REPLAY
-    // ==========================================
     function renderWinScreen() {
       switchPanel('winPanel');
       if (state.winnerName) {
